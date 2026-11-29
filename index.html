@@ -735,6 +735,21 @@ a:focus-visible{
 .char-sticker.draggable{cursor:grab}
 .char-sticker.dragging{cursor:grabbing}
 .char-sticker.dragging .char-sticker-float{animation-play-state:paused}
+.char-sticker.rotating .char-sticker-float{animation-play-state:paused}
+/* STICKER ROTATE HANDLE (ステッカーの上に出る↻のつまみ。
+   押したまま動かすとエフェクトの飛ぶ角度が変わる) */
+.char-sticker-rotate{
+  position:absolute;z-index:5;
+  left:50%;top:-16px;
+  width:32px;height:32px;margin-left:-16px;
+  border:2px solid #111;border-radius:50%;
+  background:#fff;box-shadow:2px 2px 0 #000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;color:#111;
+  cursor:grab;touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.char-sticker-rotate:active{cursor:grabbing}
 
 /* STICKER FX (タップで飛び出す小さなパーツ) */
 .sticker-fx{
@@ -2723,7 +2738,6 @@ img{filter:none}
       </div>
 
       <div class="detail-pane" data-pane="profile">
-        <h3 id="characterProfileTitle">PROFILE</h3>
         <dl class="profile-fields" id="characterFields"></dl>
         <div class="profile-section" id="secAppearanceWrap" hidden>
           <h3>容姿</h3>
@@ -2748,7 +2762,6 @@ img{filter:none}
       </div>
 
       <div class="detail-pane" data-pane="prompt" hidden>
-        <h3>PROMPT</h3>
         <div class="prompt-box" id="characterPromptBox">
           <p id="characterPrompt"></p>
           <button class="prompt-copy" id="copyPromptBtn" type="button">⧉ コピー</button>
@@ -2757,7 +2770,6 @@ img{filter:none}
       </div>
 
       <div class="detail-pane" data-pane="gallery" hidden>
-        <h3>GALLERY</h3>
         <div class="gallery-grid" id="characterGalleryGrid"></div>
         <p class="admin-note" id="characterGalleryEmpty" hidden>ギャラリーはまだありません。</p>
         <div class="admin-actions admin-hidden" id="galleryAddWrap">
@@ -2768,7 +2780,6 @@ img{filter:none}
       </div>
 
       <div class="detail-pane" data-pane="talk" hidden>
-        <h3>TALK</h3>
         <div class="talk-list" id="characterTalkList"></div>
         <p class="admin-note" id="characterTalkEmpty" hidden>セリフはまだありません。</p>
         <div class="talk-add admin-hidden" id="talkAddWrap">
@@ -3639,11 +3650,6 @@ img{filter:none}
         <input id="ecFxColor" class="fx-color" type="color" value="#FF6EC7">
       </label>
 
-      <label class="admin-field">
-        エフェクトの飛ぶ角度（0〜360・270が上）
-        <input id="ecFxAngle" type="number" min="0" max="360" step="1" value="270">
-      </label>
-
       <div class="admin-actions">
         <button class="admin-btn secondary"
           id="ecClearSticker" type="button">
@@ -3820,11 +3826,6 @@ img{filter:none}
       <label class="admin-field">
         エフェクトの色
         <input id="eoFxColor" class="fx-color" type="color" value="#FF6EC7">
-      </label>
-
-      <label class="admin-field">
-        エフェクトの飛ぶ角度（0〜360・270が上）
-        <input id="eoFxAngle" type="number" min="0" max="360" step="1" value="270">
       </label>
 
       <div class="admin-actions">
@@ -4873,6 +4874,9 @@ function stickerBurst(cover,btn,fx){
 /* CHARACTER STICKER: 詳細画像の右下に置く、ふわふわ浮く画像。
    タップするとポヨンと跳ねる。画像がなければ何も表示しない。
    ログイン中はドラッグで位置を自由に変えられて、キャラごとに保存される。
+   ログイン中はステッカーの上に出る↻のつまみを押したまま動かすと、
+   ステッカーそのものが回ってエフェクトの飛ぶ角度が変わる。
+   離した時に角度が保存される。
    ポヨンは画像だけを動かすので、ふわふわの動きが止まらず戻りも滑らか。 */
 function attachSticker(cover,imagePath,charId){
   if(!imagePath)return;
@@ -4891,6 +4895,14 @@ function attachSticker(cover,imagePath,charId){
     btn.style.top=savedPos.y+"%";
     btn.style.right="auto";
     btn.style.bottom="auto";
+  }
+
+  const savedRot=charId
+    ?normalizeStickerRot(characterStickerRotMap[charId])
+    :0;
+
+  if(savedRot){
+    btn.style.transform=`rotate(${savedRot}deg)`;
   }
 
   const floater=document.createElement("span");
@@ -4942,27 +4954,20 @@ function attachSticker(cover,imagePath,charId){
     let origLeft=0;
     let origTop=0;
 
-    btn.addEventListener("pointerdown",e=>{
+    const beginDrag=e=>{
       if(e.button!==undefined&&e.button!==0)return;
-
-      const coverRect=cover.getBoundingClientRect();
-      const btnRect=btn.getBoundingClientRect();
 
       dragging=true;
       moved=false;
       startX=e.clientX;
       startY=e.clientY;
-      origLeft=btnRect.left-coverRect.left;
-      origTop=btnRect.top-coverRect.top;
-
-      try{
-        btn.setPointerCapture(e.pointerId);
-      }catch(_){}
+      origLeft=btn.offsetLeft;
+      origTop=btn.offsetTop;
 
       btn.classList.add("dragging");
-    });
+    };
 
-    btn.addEventListener("pointermove",e=>{
+    const moveDrag=e=>{
       if(!dragging)return;
 
       const dx=e.clientX-startX;
@@ -4990,7 +4995,7 @@ function attachSticker(cover,imagePath,charId){
       btn.style.top=(top/coverRect.height*100)+"%";
       btn.style.right="auto";
       btn.style.bottom="auto";
-    });
+    };
 
     const endDrag=async ()=>{
       if(!dragging)return;
@@ -5015,8 +5020,153 @@ function attachSticker(cover,imagePath,charId){
       }
     };
 
+    btn.addEventListener("pointerdown",e=>{
+      beginDrag(e);
+
+      if(!dragging)return;
+
+      try{
+        btn.setPointerCapture(e.pointerId);
+      }catch(_){}
+    });
+
+    btn.addEventListener("pointermove",moveDrag);
     btn.addEventListener("pointerup",endDrag);
     btn.addEventListener("pointercancel",endDrag);
+
+    /* ROTATE HANDLE: ステッカーの上に↻のつまみを出す。
+       ↻は回らない。押したまま動かすとステッカーそのものが回って、
+       離した時にその角度が保存される。 */
+    const rotateHandle=document.createElement("span");
+    rotateHandle.className="char-sticker-rotate";
+    rotateHandle.setAttribute("role","button");
+    rotateHandle.setAttribute("aria-label","エフェクトの角度");
+    rotateHandle.textContent="↻";
+
+    /* 回転は指の動きの差分を少しずつ積み上げる。
+       中心の近くでは角度が跳ねるので無視して、
+       1回の動きで変わる角度にも上限をつける。
+       表示は目標に少し遅れて追いつくので、カクつかない。 */
+    let rotating=false;
+    let rotateAngle=normalizeStickerRot(characterStickerRotMap[charId]);
+    let shownAngle=rotateAngle;
+    let lastPointerAngle=0;
+    let rotateRaf=0;
+
+    const stopRotateRaf=()=>{
+      if(rotateRaf){
+        cancelAnimationFrame(rotateRaf);
+        rotateRaf=0;
+      }
+    };
+
+    const renderRotate=()=>{
+      rotateRaf=0;
+
+      const diff=rotateAngle-shownAngle;
+      shownAngle+=diff*0.35;
+
+      if(Math.abs(diff)<0.05){
+        shownAngle=rotateAngle;
+      }
+
+      btn.style.transform=`rotate(${shownAngle}deg)`;
+
+      if(rotating||Math.abs(rotateAngle-shownAngle)>=0.05){
+        rotateRaf=requestAnimationFrame(renderRotate);
+      }
+    };
+
+    const queueRotate=()=>{
+      if(!rotateRaf){
+        rotateRaf=requestAnimationFrame(renderRotate);
+      }
+    };
+
+    const pointerAngle=e=>{
+      const btnRect=btn.getBoundingClientRect();
+      const cx=btnRect.left+btnRect.width/2;
+      const cy=btnRect.top+btnRect.height/2;
+      const dx=e.clientX-cx;
+      const dy=e.clientY-cy;
+
+      if(Math.hypot(dx,dy)<24)return null;
+
+      return Math.atan2(dy,dx)*180/Math.PI;
+    };
+
+    const angleDelta=(next,prev)=>{
+      let d=next-prev;
+
+      while(d>180)d-=360;
+      while(d<-180)d+=360;
+
+      return Math.max(-20,Math.min(20,d));
+    };
+
+    rotateHandle.addEventListener("pointerdown",e=>{
+      e.stopPropagation();
+      if(e.button!==undefined&&e.button!==0)return;
+
+      const a=pointerAngle(e);
+      if(a===null)return;
+
+      rotating=true;
+      rotateAngle=normalizeStickerRot(characterStickerRotMap[charId]);
+      shownAngle=rotateAngle;
+      lastPointerAngle=a;
+      btn.classList.add("rotating");
+
+      try{
+        rotateHandle.setPointerCapture(e.pointerId);
+      }catch(_){}
+    });
+
+    rotateHandle.addEventListener("pointermove",e=>{
+      if(!rotating)return;
+
+      const a=pointerAngle(e);
+      if(a===null)return;
+
+      rotateAngle+=angleDelta(a,lastPointerAngle);
+      lastPointerAngle=a;
+      queueRotate();
+    });
+
+    const endRotate=async ()=>{
+      if(!rotating)return;
+
+      rotating=false;
+      btn.classList.remove("rotating");
+      stopRotateRaf();
+
+      const finalAngle=((Math.round(shownAngle)%360)+360)%360;
+      btn.style.transform=
+        finalAngle?`rotate(${finalAngle}deg)`:"";
+
+      const current=normalizeStickerFx(characterStickerFxMap[charId])
+        ||DEFAULT_STICKER_FX;
+      const next={...current,angle:finalAngle};
+
+      try{
+        await saveStickerFxAngle(charId,next.angle);
+        await saveCharacterStickerRot(charId,next.angle);
+        stickerBurst(cover,btn,next);
+      }catch(err){
+        console.warn(
+          "エフェクト角度の保存エラー:",
+          err&&err.message
+        );
+      }
+    };
+
+    rotateHandle.addEventListener("pointerup",endRotate);
+    rotateHandle.addEventListener("pointercancel",endRotate);
+    rotateHandle.addEventListener("click",e=>{
+      e.stopPropagation();
+    });
+
+    btn.appendChild(rotateHandle);
   }
 
   cover.appendChild(btn);
@@ -6570,6 +6720,7 @@ async function loadPublishedPlots(force=false){
     await refreshCharacterGender();
     await refreshCharacterStickers();
     await refreshCharacterStickerPos();
+    await refreshCharacterStickerRot();
     await refreshCharacterGalleries();
     await refreshCharacterProfileSections();
     await refreshCharacterTalk();
@@ -7577,6 +7728,93 @@ async function saveCharacterStickerPos(id,pos){
   characterStickerPosMap=map;
 }
 
+/* CHARACTER STICKER ROTATION VIA SITE SETTINGS
+   (つまみで決めたステッカーの角度をキャラID→角度で保存する。
+   0なら回転なし。角度の既定値は上(270)だが、
+   回転はユーザーがつまみで決めた時だけつける。) */
+let characterStickerRotMap={};
+let stickerRotLoadPromise=null;
+
+async function loadCharacterStickerRot(){
+  checkDB();
+
+  const {data,error}=await db
+    .from(SETTINGS_TABLE)
+    .select("value")
+    .eq("key","character_sticker_rot")
+    .maybeSingle();
+
+  if(error)throw error;
+
+  let parsed={};
+
+  try{
+    parsed=JSON.parse(data?.value||"{}")||{};
+  }catch(_){
+    parsed={};
+  }
+
+  if(
+    typeof parsed!=="object"||
+    Array.isArray(parsed)
+  ){
+    parsed={};
+  }
+
+  characterStickerRotMap=parsed;
+  return characterStickerRotMap;
+}
+
+function refreshCharacterStickerRot(){
+  if(stickerRotLoadPromise){
+    return stickerRotLoadPromise;
+  }
+
+  stickerRotLoadPromise=loadCharacterStickerRot()
+    .catch(error=>{
+      console.warn(
+        "ステッカー角度取得エラー:",
+        error.message
+      );
+    })
+    .finally(()=>{
+      stickerRotLoadPromise=null;
+    });
+
+  return stickerRotLoadPromise;
+}
+
+function normalizeStickerRot(v){
+  const n=Number(v);
+
+  if(!Number.isFinite(n))return 0;
+
+  return ((n%360)+360)%360;
+}
+
+async function saveCharacterStickerRot(id,angle){
+  checkDB();
+
+  const map={...characterStickerRotMap};
+  map[id]=normalizeStickerRot(angle);
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_sticker_rot",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterStickerRotMap=map;
+}
+
 /* CHARACTER GALLERIES VIA SITE SETTINGS
    (ステッカーと同じ仕組み。キャラID→画像URLの配列の対応表を
    site_settings の character_gallery に保存する。) */
@@ -8079,6 +8317,28 @@ async function saveCharacterStickerFx(plots,ocs){
   if(result.error){
     throw result.error;
   }
+
+  characterStickerFxMap=map;
+}
+
+/* 回転つまみで変えた角度だけを保存する。 */
+async function saveStickerFxAngle(charId,angle){
+  checkDB();
+
+  const current=normalizeStickerFx(characterStickerFxMap[charId])
+    ||DEFAULT_STICKER_FX;
+  const next={...current,angle};
+
+  const map={...characterStickerFxMap,[charId]:next};
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {key:"character_sticker_fx",value:JSON.stringify(map)},
+      {onConflict:"key"}
+    );
+
+  if(result.error)throw result.error;
 
   characterStickerFxMap=map;
 }
@@ -8602,6 +8862,7 @@ async function loadOCCharacters(){
 
   await refreshCharacterStickers();
   await refreshCharacterStickerPos();
+  await refreshCharacterStickerRot();
   applyStickersToOCs();
   await refreshCharacterGalleries();
   applyGalleriesToOCs();
@@ -9424,7 +9685,6 @@ function openOCEditor(index){
   const eoFx=normalizeStickerFx(c?c.fx:null)||DEFAULT_STICKER_FX;
   $("eoFxType").value=eoFx.type;
   $("eoFxColor").value=eoFx.color;
-  $("eoFxAngle").value=String(eoFx.angle);
   $("eoDeleteOC").style.display=c?"":"none";
   adminMessage("eoSaveStatus","");
 
@@ -9541,7 +9801,8 @@ $("eoSaveOC").addEventListener(
         fx:normalizeStickerFx({
           type:$("eoFxType").value,
           color:$("eoFxColor").value,
-          angle:Number($("eoFxAngle").value)
+          angle:(normalizeStickerFx(characterStickerFxMap[oc.id])
+            ||DEFAULT_STICKER_FX).angle
         })
       };
 
@@ -11497,7 +11758,6 @@ function openCharacterEditor(index){
   const ecFx=normalizeStickerFx(c.fx)||DEFAULT_STICKER_FX;
   $("ecFxType").value=ecFx.type;
   $("ecFxColor").value=ecFx.color;
-  $("ecFxAngle").value=String(ecFx.angle);
 
   $("editCharacterScroll").scrollTop=0;
   changeScreen("editCharacter");
@@ -11590,7 +11850,7 @@ $("ecSticker").addEventListener("input",()=>{
   );
 });
 
-for(const id of ["ecFxType","ecFxColor","ecFxAngle"]){
+for(const id of ["ecFxType","ecFxColor"]){
   $(id).addEventListener("input",()=>{
     const c=getEditedCharacter();
     if(!c)return;
@@ -11598,7 +11858,7 @@ for(const id of ["ecFxType","ecFxColor","ecFxAngle"]){
     c.fx=normalizeStickerFx({
       type:$("ecFxType").value,
       color:$("ecFxColor").value,
-      angle:Number($("ecFxAngle").value)
+      angle:(normalizeStickerFx(c.fx)||DEFAULT_STICKER_FX).angle
     });
   });
 }
