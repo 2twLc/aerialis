@@ -695,12 +695,145 @@ a:focus-visible{
   gap:4px;margin-top:5px;
   color:#5fa3c6;font:700 11px var(--raj);
 }
+/* カードの名前の下のふりがな */
+.character-card-info .card-ruby{
+  display:block;margin-top:2px;
+  color:#8da9b9;font:600 11px/1.5 var(--jp);
+  letter-spacing:.18em;overflow-wrap:anywhere;
+}
 .profile-cover{
   width:100%;aspect-ratio:1/1;
   margin-top:18px;
   border:1px solid #fff;border-radius:17px;
 }
 .profile-cover img{object-fit:cover}
+
+/* CHARACTER STICKER (詳細画像の右下・ふわふわ) */
+.char-sticker{
+  position:absolute;z-index:3;
+  right:4%;bottom:4%;
+  width:clamp(80px,28%,128px);
+  aspect-ratio:1;border:0;background:none;
+  padding:0;cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.char-sticker-float{
+  display:block;width:100%;height:100%;
+  animation:stickerFloat 3.2s ease-in-out infinite;
+  transform-origin:50% 80%;
+  filter:drop-shadow(0 8px 8px rgba(0,0,0,.18));
+}
+.profile-cover .char-sticker img{
+  position:static;width:100%;height:100%;
+  object-fit:contain;display:block;
+  pointer-events:none;-webkit-user-drag:none;
+}
+.char-sticker.poyon .char-sticker-float{
+  animation:stickerPoyon .55s ease;
+}
+@keyframes stickerFloat{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-8px) rotate(2deg)}
+}
+@keyframes stickerPoyon{
+  0%{transform:scale(1,1)}
+  30%{transform:scale(1.18,.82)}
+  55%{transform:scale(.92,1.12)}
+  75%{transform:scale(1.06,.95)}
+  100%{transform:scale(1,1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .char-sticker-float{animation:none}
+}
+
+/* DETAIL TABS (PROFILE / PROMPT / GALLERY) */
+.detail-tabs{
+  display:flex;gap:8px;margin-bottom:14px;
+}
+.detail-tab{
+  flex:1;padding:9px 4px;
+  border:1.5px solid #111;border-radius:6px;
+  background:#fff;color:#111;
+  font:700 12px var(--jp);letter-spacing:.08em;
+  cursor:pointer;box-shadow:3px 3px 0 #000;
+}
+.detail-tab.active{background:#111;color:#fff}
+.detail-pane[hidden]{display:none}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;margin-top:4px;
+}
+.gallery-item{
+  position:relative;aspect-ratio:1/1;
+  border:1.5px solid #111;border-radius:8px;
+  overflow:hidden;background:#f4f4f2;
+  padding:0;cursor:pointer;
+}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.gallery-del{
+  position:absolute;top:6px;right:6px;
+  width:26px;height:26px;
+  border:1.5px solid #111;border-radius:6px;
+  background:#fff;color:#111;
+  font:700 14px/1 var(--jp);cursor:pointer;
+}
+#galleryLightbox{
+  position:fixed;inset:0;z-index:99;
+  display:grid;place-items:center;
+  background:rgba(0,0,0,.82);padding:20px;
+  cursor:pointer;
+}
+#galleryLightbox[hidden]{display:none}
+#galleryLightbox img{
+  max-width:100%;max-height:90vh;
+  object-fit:contain;border-radius:8px;
+}
+
+/* PROFILE SECTIONS (縦並びの5欄) */
+.profile-section{margin-top:18px}
+.profile-section h3{margin:0 0 6px}
+.profile-section p{margin:0;white-space:pre-wrap}
+
+/* TALK (左から出る吹き出し) */
+.talk-list{
+  display:flex;flex-direction:column;
+  align-items:flex-start;gap:14px;
+  padding:4px 0 4px 10px;
+}
+.talk-bubble{
+  position:relative;max-width:88%;
+  background:#fff;border:2px solid #111;
+  border-radius:12px;padding:10px 12px;
+  box-shadow:3px 3px 0 #111;
+  white-space:pre-wrap;word-break:break-word;
+}
+.talk-bubble::before{
+  content:"";position:absolute;left:-7px;top:14px;
+  width:12px;height:12px;background:#fff;
+  border-left:2px solid #111;
+  border-bottom:2px solid #111;
+  transform:rotate(45deg);
+}
+.talk-del{
+  position:absolute;top:-9px;right:-9px;
+  width:22px;height:22px;border:2px solid #111;
+  border-radius:50%;background:#fff;
+  font-size:13px;line-height:1;cursor:pointer;padding:0;
+}
+.talk-add{display:flex;gap:8px;margin-top:14px}
+.talk-add input{
+  flex:1;min-width:0;border:2px solid #111;
+  padding:8px 10px;font:inherit;background:#fff;
+}
+.talk-add button{
+  background:#111;color:#fff;border:2px solid #111;
+  padding:8px 14px;font:inherit;cursor:pointer;
+}
 .profile-panel{margin-top:17px}
 .profile-fields{
   display:grid;grid-template-columns:1fr 1fr;
@@ -1173,6 +1306,27 @@ a:focus-visible{
 .admin-move-tools button:disabled{
   opacity:.3;cursor:default;
 }
+
+/* ===== INLINE ADMIN (その場編集) =====
+   ログイン中だけ公開画面に出る ＋ ↑↓ ✎ 🗑。
+   ログアウト中は作られないので、公開画面の見た目は変わらない。 */
+.inline-add{margin-left:8px;vertical-align:middle;flex:none}
+.card-wrap{position:relative;min-width:0}
+.inline-tools{position:absolute;z-index:5;right:6px;bottom:6px;display:flex;gap:4px}
+.inline-tools-static{position:static;display:inline-flex;gap:4px;margin-left:auto;flex:none}
+.inline-btn{width:26px;height:26px;padding:0;border:1.5px solid #111;border-radius:6px;background:#fff;color:#111;font:700 13px/1 "DotGothic16",sans-serif;box-shadow:2px 2px 0 #000;cursor:pointer;flex:none}
+.inline-btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #000}
+.inline-btn:disabled{opacity:.3;cursor:default}
+.inline-btn.danger{color:#c16f85}
+.inline-rename-input{width:100%;min-width:0;border:1.5px solid #111;border-radius:6px;padding:6px 8px;font:700 14px "Noto Sans JP",sans-serif;color:#111;background:#fff;box-shadow:2px 2px 0 #000}
+.novel-row-wrap{display:flex;align-items:center;gap:8px;margin:9px 0}
+.novel-row-wrap .novel-row{flex:1;min-width:0;margin:0}
+.novel-row-wrap .inline-tools{position:static;flex:none}
+.qa-item-wrap{position:relative}
+.qa-item-tools-row{display:flex;justify-content:flex-end;gap:4px;margin:0 2px 6px}
+.qa-item-tools-row .inline-tools{position:static}
+.plot-group-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.guidelines-inline-btn{margin:10px 0 2px}
 .admin-image-preview{
   width:100%;aspect-ratio:1/1;
   object-fit:cover;border-radius:12px;
@@ -2074,7 +2228,7 @@ img{filter:none}
 #adminPlotList .admin-thumb{display:none}
 
 /* ===== v126 ===== */
-#characterBio[hidden],#characterNotes[hidden],#characterProfileTitle[hidden],#characterNotesTitle[hidden],#characterFields[hidden]{display:none!important}
+#characterProfileTitle[hidden],#characterFields[hidden]{display:none!important}
 
 /* ===== v125 ===== */
 #plots .plots-tabs{display:none!important}
@@ -2329,6 +2483,11 @@ img{filter:none}
       <p class="page-description"
         id="plotTotal">プロット数：2件</p>
 
+      <button class="admin-btn inline-add admin-hidden"
+        id="plotsInlineAdd" type="button">
+        ＋ OCを追加
+      </button>
+
       <div class="plots-tabs">
         <button class="plots-tab active"
           type="button" id="toggleCharacters">
@@ -2398,6 +2557,10 @@ img{filter:none}
     <h2 class="page-title">NOVELS</h2>
     <p class="page-description"
       id="novelTotal">小説数：0件</p>
+    <button class="admin-btn inline-add admin-hidden"
+      id="novelsInlineAdd" type="button">
+      ＋ 小説を追加
+    </button>
     <div class="section-line"></div>
 
     <div id="novelList"></div>
@@ -2481,6 +2644,10 @@ img{filter:none}
     <div class="inner-section-heading">
       CHARACTERS
       <small id="characterCount">00 PEOPLE</small>
+      <button class="admin-btn inline-add admin-hidden"
+        id="plotCharInlineAdd" type="button">
+        ＋ キャラクターを追加
+      </button>
     </div>
 
     <div class="character-grid" id="characterGrid"></div>
@@ -2522,17 +2689,67 @@ img{filter:none}
     <div class="profile-cover" id="characterPortrait"></div>
 
     <article class="profile-panel">
-      <h3 id="characterProfileTitle">PROFILE</h3>
-      <dl class="profile-fields" id="characterFields"></dl>
-      <p id="characterBio"></p>
-      <h3 id="characterNotesTitle">PERSONALITY / NOTES</h3>
-      <p id="characterNotes"></p>
-      <div id="characterPromptSection" hidden>
+      <div class="detail-tabs" role="tablist">
+        <button class="detail-tab active" type="button" data-detail-tab="profile">PROFILE</button>
+        <button class="detail-tab" type="button" data-detail-tab="prompt">PROMPT</button>
+        <button class="detail-tab" type="button" data-detail-tab="gallery">GALLERY</button>
+        <button class="detail-tab" type="button" data-detail-tab="talk">TALK</button>
+      </div>
+
+      <div class="detail-pane" data-pane="profile">
+        <h3 id="characterProfileTitle">PROFILE</h3>
+        <dl class="profile-fields" id="characterFields"></dl>
+        <div class="profile-section" id="secAppearanceWrap" hidden>
+          <h3>容姿</h3>
+          <p id="secAppearance"></p>
+        </div>
+        <div class="profile-section" id="secPersonalityWrap" hidden>
+          <h3>性格 / 詳細</h3>
+          <p id="secPersonality"></p>
+        </div>
+        <div class="profile-section" id="secToUserWrap" hidden>
+          <h3>USERに対して</h3>
+          <p id="secToUser"></p>
+        </div>
+        <div class="profile-section" id="secBehindWrap" hidden>
+          <h3>裏話</h3>
+          <p id="secBehind"></p>
+        </div>
+        <div class="profile-section" id="secOtherWrap" hidden>
+          <h3>その他</h3>
+          <p id="secOther"></p>
+        </div>
+      </div>
+
+      <div class="detail-pane" data-pane="prompt" hidden>
         <h3>PROMPT</h3>
-        <div class="prompt-box">
+        <div class="prompt-box" id="characterPromptBox">
           <p id="characterPrompt"></p>
           <button class="prompt-copy" id="copyPromptBtn" type="button">⧉ コピー</button>
         </div>
+        <p class="admin-note" id="characterPromptEmpty" hidden>プロンプトはまだ登録されていません。</p>
+      </div>
+
+      <div class="detail-pane" data-pane="gallery" hidden>
+        <h3>GALLERY</h3>
+        <div class="gallery-grid" id="characterGalleryGrid"></div>
+        <p class="admin-note" id="characterGalleryEmpty" hidden>ギャラリーはまだありません。</p>
+        <div class="admin-actions admin-hidden" id="galleryAddWrap">
+          <button class="admin-btn" id="galleryAddBtn" type="button">＋ 画像を追加</button>
+          <input id="galleryFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" hidden>
+        </div>
+        <p class="admin-status" id="galleryStatus" role="status"></p>
+      </div>
+
+      <div class="detail-pane" data-pane="talk" hidden>
+        <h3>TALK</h3>
+        <div class="talk-list" id="characterTalkList"></div>
+        <p class="admin-note" id="characterTalkEmpty" hidden>セリフはまだありません。</p>
+        <div class="talk-add admin-hidden" id="talkAddWrap">
+          <input id="talkInput" type="text" placeholder="セリフを入力…" maxlength="200">
+          <button id="talkAddBtn" type="button">追加</button>
+        </div>
+        <p class="admin-status" id="talkStatus" role="status"></p>
       </div>
     </article>
   </main>
@@ -2738,6 +2955,10 @@ img{filter:none}
     <div class="qa-section-heading">
       <strong>ANSWERED QUESTIONS</strong>
       <small id="qaCount">00 ENTRIES</small>
+      <button class="admin-btn inline-add admin-hidden"
+        id="qaInlineAdd" type="button">
+        ＋ Q&Aを追加
+      </button>
     </div>
 
     <div class="qa-list" id="qaPublishedList">
@@ -2805,6 +3026,10 @@ img{filter:none}
 
     <div class="page-kicker" id="detailKicker"></div>
     <h2 class="page-title" id="detailTitle"></h2>
+    <button class="admin-btn guidelines-inline-btn admin-hidden"
+      id="guidelinesInlineBtn" type="button">
+      ✎ ガイドラインを編集
+    </button>
     <p class="page-description" id="detailSubtitle"></p>
 
     <div id="detailBody"></div>
@@ -2841,6 +3066,13 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll">
+    <label class="game-name-label" for="gmName">PLAYER NAME</label>
+    <div class="game-name-row">
+      <input id="gmName" type="text" maxlength="10" placeholder="10文字以内" autocomplete="off">
+      <button id="gmNameSave" class="admin-btn" type="button">保存</button>
+    </div>
+    <p class="game-name-note" id="gmNameNote">名前を保存しておくと、ゲームオーバー時にその名前でランキングに登録されます。</p>
+
     <div class="game-links">
       <button class="game-link-btn" id="gmRankBtn" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0V4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 5H4a3 3 0 0 0 3.5 3.6M17 5h3a3 3 0 0 1-3.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 15v2.5M8.5 20.5h7M10 17.5h4v3h-4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -2874,6 +3106,14 @@ img{filter:none}
       <button class="gm-modal-close" id="gmModalClose" type="button">閉じる</button>
     </div>
   </div>
+
+  <div class="gm-modal" id="gmDupModal" hidden>
+    <div class="gm-modal-card">
+      <p class="gm-modal-text">同じ名前の人がいます。<br>その名前の記録が更新されます。</p>
+      <label style="display:flex;gap:8px;align-items:center;justify-content:center;font:600 12px 'Noto Sans JP',sans-serif;color:#555;margin:0 0 16px"><input type="checkbox" id="gmDupNoMore"> 今後表示しない</label>
+      <button class="admin-btn gm-modal-write" id="gmDupClose" type="button">閉じる</button>
+    </div>
+  </div>
 </section>
 
 <section class="screen" id="gameRank" aria-hidden="true">
@@ -2902,13 +3142,6 @@ img{filter:none}
     <h2 class="page-title">RANKING</h2>
     <p class="page-description">SCORE RANKING</p>
     <div class="section-line"></div>
-
-<label class="game-name-label" for="gmName">PLAYER NAME</label>
-    <div class="game-name-row">
-      <input id="gmName" type="text" maxlength="10" placeholder="なまえ" autocomplete="off">
-      <button id="gmNameSave" class="admin-btn" type="button">保存</button>
-    </div>
-    <p class="game-name-note" id="gmNameNote">名前を保存すると、ゲームオーバーでランキングに登録されるよ</p>
 
       <div class="game-rank">
         <div class="game-rank-title">RANKING（みんなの記録）</div>
@@ -3303,13 +3536,28 @@ img{filter:none}
       </label>
 
       <label class="admin-field">
-        プロフィール
-        <textarea id="ecProfile" rows="6"></textarea>
+        容姿
+        <textarea id="ecAppearance" rows="6"></textarea>
       </label>
 
       <label class="admin-field">
-        性格・設定・関係性
+        性格 / 詳細
         <textarea id="ecPersonality" rows="6"></textarea>
+      </label>
+
+      <label class="admin-field">
+        USERに対して
+        <textarea id="ecToUser" rows="6"></textarea>
+      </label>
+
+      <label class="admin-field">
+        裏話
+        <textarea id="ecBehind" rows="6"></textarea>
+      </label>
+
+      <label class="admin-field">
+        その他
+        <textarea id="ecOther" rows="6"></textarea>
       </label>
       <label class="admin-field">
         プロンプト（コピー用）
@@ -3334,7 +3582,30 @@ img{filter:none}
           accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
       </label>
 
+      <label class="admin-field">
+        右下のふわふわ画像（ステッカー）のパス・URL
+        <input id="ecSticker"
+          type="text"
+          placeholder="./sticker.png">
+      </label>
+
+      <img class="admin-image-preview"
+        id="ecStickerPreview"
+        alt="ステッカーのプレビュー">
+
+      <label class="admin-field">
+        ステッカーの画像を選択（公開・保存時にアップロード）
+        <input id="ecStickerFile"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
+      </label>
+
       <div class="admin-actions">
+        <button class="admin-btn secondary"
+          id="ecClearSticker" type="button">
+          ステッカーを外す
+        </button>
+
         <button class="admin-btn secondary"
           id="ecClearImage" type="button">
           画像を外す
@@ -3426,13 +3697,28 @@ img{filter:none}
       </label>
 
       <label class="admin-field">
-        プロフィール
-        <textarea id="eoProfile" rows="6"></textarea>
+        容姿
+        <textarea id="eoAppearance" rows="6"></textarea>
       </label>
 
       <label class="admin-field">
-        性格・設定・関係性
+        性格 / 詳細
         <textarea id="eoPersonality" rows="6"></textarea>
+      </label>
+
+      <label class="admin-field">
+        USERに対して
+        <textarea id="eoToUser" rows="6"></textarea>
+      </label>
+
+      <label class="admin-field">
+        裏話
+        <textarea id="eoBehind" rows="6"></textarea>
+      </label>
+
+      <label class="admin-field">
+        その他
+        <textarea id="eoOther" rows="6"></textarea>
       </label>
       <label class="admin-field">
         プロンプト（コピー用）
@@ -3457,7 +3743,30 @@ img{filter:none}
           accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
       </label>
 
+      <label class="admin-field">
+        右下のふわふわ画像（ステッカー）のパス・URL
+        <input id="eoSticker"
+          type="text"
+          placeholder="./sticker.png">
+      </label>
+
+      <img class="admin-image-preview"
+        id="eoStickerPreview"
+        alt="ステッカーのプレビュー">
+
+      <label class="admin-field">
+        ステッカーの画像を選択（保存時にアップロード）
+        <input id="eoStickerFile"
+          type="file"
+          accept="image/png,image/jpeg,image/webp,image/gif,image/avif">
+      </label>
+
       <div class="admin-actions">
+        <button class="admin-btn secondary"
+          id="eoClearSticker" type="button">
+          ステッカーを外す
+        </button>
+
         <button class="admin-btn secondary"
           id="eoClearImage" type="button">
           画像を外す
@@ -3673,10 +3982,54 @@ img{filter:none}
         <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
       </button>
     </div>
+
+    <div class="admin-panel" id="settingsLoginPanel">
+      <h3>LOGIN</h3>
+      <p class="admin-note">
+        管理者ログインです。ここから入ると編集できます。
+      </p>
+
+      <label class="admin-field">
+        EMAIL
+        <input id="settingsAdminEmail"
+          type="email"
+          autocomplete="username"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="メールアドレス">
+      </label>
+
+      <label class="admin-field">
+        PASSWORD
+        <input id="settingsAdminPassword"
+          type="password"
+          autocomplete="current-password"
+          placeholder="パスワード">
+      </label>
+
+      <div class="admin-actions">
+        <button class="admin-btn"
+          id="settingsAdminLoginBtn" type="button">
+          認証して編集
+        </button>
+        <button class="admin-btn secondary admin-hidden"
+          id="settingsAdminLogoutBtn" type="button">
+          ログアウト
+        </button>
+      </div>
+
+      <p class="admin-status"
+        id="settingsLoginStatus"
+        role="status"></p>
+    </div>
 </main>
 </section>
 
 <div id="softWipe"></div>
+</div>
+
+<div id="galleryLightbox" hidden>
+  <img id="galleryLightboxImg" alt="">
 </div>
 
 <script>
@@ -4047,7 +4400,15 @@ function normalizedPlots(items){
       profile:String(c.profile||""),
       personality:String(c.personality||""),
       ruby:String(c.ruby||""),
-      gender:String(c.gender||"")
+      gender:String(c.gender||""),
+      sticker:String(c.sticker||""),
+      sections:c.sections&&typeof c.sections==="object"
+        ?normalizeSections(c.sections)
+        :null,
+      talk:normalizeTalkLines(c.talk),
+      gallery:Array.isArray(c.gallery)
+        ?c.gallery.map(String)
+        :[]
     }))
   }));
 }
@@ -4243,6 +4604,8 @@ function setScreen(name){
   if(name==="detail"&&adminUser){
     refreshGuidelines();
   }
+
+  syncGuidelinesInlineBtn();
 }
 
 function changeScreen(name){
@@ -4398,6 +4761,437 @@ function coverElement(cls,imagePath,label){
   return root;
 }
 
+/* CHARACTER STICKER: 詳細画像の右下に置く、ふわふわ浮く画像。
+   タップするとポヨンと跳ねる。画像がなければ何も表示しない。 */
+function attachSticker(cover,imagePath){
+  if(!imagePath)return;
+
+  const btn=document.createElement("button");
+  btn.type="button";
+  btn.className="char-sticker";
+  btn.setAttribute("aria-label","ステッカー");
+
+  const floater=document.createElement("span");
+  floater.className="char-sticker-float";
+
+  const img=document.createElement("img");
+  img.alt="";
+  img.loading="lazy";
+  img.decoding="async";
+
+  img.addEventListener(
+    "error",
+    ()=>{
+      btn.hidden=true;
+    },
+    {once:true}
+  );
+
+  floater.appendChild(img);
+  btn.appendChild(floater);
+
+  btn.addEventListener("click",e=>{
+    e.stopPropagation();
+    btn.classList.remove("poyon");
+    void btn.offsetWidth;
+    btn.classList.add("poyon");
+  });
+
+  btn.addEventListener("animationend",e=>{
+    if(e.target===floater){
+      btn.classList.remove("poyon");
+    }
+  });
+
+  cover.appendChild(btn);
+  img.src=imagePath;
+}
+
+/* カードの名前の下に出すふりがな。読み方がなければ何も出さない。 */
+function cardRuby(character){
+  const ruby=String(character.ruby||"").trim();
+  if(!ruby)return null;
+
+  const el=document.createElement("small");
+  el.className="card-ruby";
+  el.textContent=ruby;
+  return el;
+}
+
+/* DETAIL TABS + GALLERY */
+let galleryCharacter=null;
+
+function setDetailTab(name){
+  document.querySelectorAll("[data-detail-tab]")
+    .forEach(btn=>{
+      btn.classList.toggle(
+        "active",
+        btn.dataset.detailTab===name
+      );
+    });
+
+  document.querySelectorAll(".detail-pane")
+    .forEach(pane=>{
+      pane.hidden=pane.dataset.pane!==name;
+    });
+}
+
+/* 書いてない欄はタブごと消す。プロンプトがなければPROMPTタブを消し、
+   ギャラリーが空なら管理者以外にはGALLERYタブを消す
+   （管理者には画像を追加できるよう残す）。 */
+function syncDetailTabs(character){
+  const promptText=String(character?.prompt||"").trim();
+
+  const promptTab=document.querySelector(
+    '[data-detail-tab="prompt"]'
+  );
+  if(promptTab)promptTab.hidden=!promptText;
+
+  const galleryList=Array.isArray(character?.gallery)
+    ?character.gallery.filter(Boolean)
+    :[];
+
+  const galleryTab=document.querySelector(
+    '[data-detail-tab="gallery"]'
+  );
+  if(galleryTab){
+    galleryTab.hidden=!galleryList.length&&!adminUser;
+  }
+
+  const talkList=Array.isArray(character?.talk)
+    ?character.talk.filter(Boolean)
+    :[];
+  const talkTab=document.querySelector(
+    '[data-detail-tab="talk"]'
+  );
+  if(talkTab){
+    talkTab.hidden=!talkList.length&&!adminUser;
+  }
+
+  const active=document.querySelector(
+    ".detail-tab.active"
+  );
+  if(active&&active.hidden){
+    setDetailTab("profile");
+  }
+}
+
+/* PROFILEの5欄を表示する。新しい欄がまだ保存されていない子は、
+   今までのプロフィール文章を容姿に、性格・設定・関係性を
+   性格/詳細にそのまま出して、文章が消えないようにする。 */
+function getProfileSections(character){
+  if(character?.sections){
+    return normalizeSections(character.sections);
+  }
+
+  return {
+    appearance:String(character?.profile||"").trim(),
+    personality:String(character?.personality||"").trim(),
+    toUser:"",
+    behind:"",
+    other:""
+  };
+}
+
+function renderProfileSections(character){
+  const sections=getProfileSections(character);
+  let shown=0;
+
+  for(const [key,wrapId,textId] of [
+    ["appearance","secAppearanceWrap","secAppearance"],
+    ["personality","secPersonalityWrap","secPersonality"],
+    ["toUser","secToUserWrap","secToUser"],
+    ["behind","secBehindWrap","secBehind"],
+    ["other","secOtherWrap","secOther"]
+  ]){
+    const text=sections[key];
+    $(textId).textContent=text;
+    $(wrapId).hidden=!text;
+    if(text)shown++;
+  }
+
+  return shown;
+}
+
+function renderCharacterGallery(character){
+  galleryCharacter=character||null;
+
+  const grid=$("characterGalleryGrid");
+  if(!grid)return;
+
+  grid.replaceChildren();
+
+  const list=Array.isArray(character?.gallery)
+    ?character.gallery.filter(Boolean)
+    :[];
+
+  $("characterGalleryEmpty").hidden=list.length>0;
+
+  $("galleryAddWrap").classList.toggle(
+    "admin-hidden",
+    !adminUser
+  );
+
+  adminMessage("galleryStatus","");
+
+  list.forEach((url,idx)=>{
+    const item=document.createElement("button");
+    item.type="button";
+    item.className="gallery-item";
+
+    const img=document.createElement("img");
+    img.alt="";
+    img.loading="lazy";
+    img.decoding="async";
+
+    img.addEventListener(
+      "error",
+      ()=>{
+        item.hidden=true;
+      },
+      {once:true}
+    );
+
+    item.appendChild(img);
+    img.src=url;
+
+    item.addEventListener("click",()=>{
+      $("galleryLightboxImg").src=url;
+      $("galleryLightbox").hidden=false;
+    });
+
+    if(adminUser){
+      const del=document.createElement("button");
+      del.type="button";
+      del.className="gallery-del";
+      del.textContent="×";
+      del.setAttribute("aria-label","この画像を削除");
+
+      del.addEventListener("click",e=>{
+        e.stopPropagation();
+        deleteGalleryImage(idx);
+      });
+
+      item.appendChild(del);
+    }
+
+    grid.appendChild(item);
+  });
+}
+
+async function deleteGalleryImage(idx){
+  const character=galleryCharacter;
+  if(!character||!adminUser)return;
+  if(!Array.isArray(character.gallery))return;
+
+  const url=character.gallery[idx];
+  if(!url)return;
+
+  if(!confirm("この画像をギャラリーから削除しますか？"))return;
+
+  character.gallery.splice(idx,1);
+  renderCharacterGallery(character);
+
+  try{
+    await saveCharacterGalleries(draftPlots,OC_DATA);
+    await deleteGalleryStorage(url);
+  }catch(error){
+    console.warn(
+      "ギャラリー削除エラー:",
+      error.message
+    );
+  }
+}
+
+async function deleteGalleryStorage(url){
+  try{
+    const path=String(url||"")
+      .split("/aerialis-images/")[1];
+
+    if(!path)return;
+
+    await db.storage
+      .from(STORAGE_BUCKET)
+      .remove([decodeURIComponent(path)]);
+  }catch(_){}
+}
+
+/* TALK (セリフの吹き出し) */
+let talkCharacter=null;
+
+function renderCharacterTalk(character){
+  talkCharacter=character;
+
+  const list=$("characterTalkList");
+  list.replaceChildren();
+
+  const lines=Array.isArray(character?.talk)
+    ?character.talk.filter(Boolean)
+    :[];
+
+  $("characterTalkEmpty").hidden=lines.length>0;
+  $("talkAddWrap").classList.toggle(
+    "admin-hidden",
+    !adminUser
+  );
+
+  lines.forEach((line,i)=>{
+    const bubble=document.createElement("div");
+    bubble.className="talk-bubble";
+
+    const text=document.createElement("span");
+    text.textContent=line;
+    bubble.appendChild(text);
+
+    if(adminUser){
+      const del=document.createElement("button");
+      del.type="button";
+      del.className="talk-del";
+      del.textContent="×";
+      del.addEventListener("click",async()=>{
+        if(!confirm("このセリフを消すよ？"))return;
+        await deleteTalkLine(i);
+      });
+      bubble.appendChild(del);
+    }
+
+    list.appendChild(bubble);
+  });
+}
+
+async function deleteTalkLine(idx){
+  const character=talkCharacter;
+  if(!character||!adminUser)return;
+
+  const lines=Array.isArray(character.talk)
+    ?character.talk
+    :[];
+  if(idx<0||idx>=lines.length)return;
+
+  lines.splice(idx,1);
+  character.talk=lines;
+
+  await saveCharacterTalk(draftPlots,OC_DATA);
+  renderCharacterTalk(character);
+  syncDetailTabs(character);
+}
+
+async function addTalkLine(){
+  const character=talkCharacter;
+  if(!character||!adminUser)return;
+
+  const input=$("talkInput");
+  const line=input.value.trim();
+  if(!line)return;
+
+  try{
+    await checkAdminAuth();
+
+    if(!Array.isArray(character.talk)){
+      character.talk=[];
+    }
+
+    character.talk.push(line);
+
+    await saveCharacterTalk(draftPlots,OC_DATA);
+    input.value="";
+    renderCharacterTalk(character);
+    syncDetailTabs(character);
+    adminMessage("talkStatus","追加しました。");
+  }catch(error){
+    adminMessage(
+      "talkStatus",
+      "追加できませんでした："+error.message
+    );
+  }
+}
+
+document.querySelectorAll("[data-detail-tab]")
+  .forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      setDetailTab(btn.dataset.detailTab);
+    });
+  });
+
+$("galleryLightbox").addEventListener("click",()=>{
+  $("galleryLightbox").hidden=true;
+  $("galleryLightboxImg").src="";
+});
+
+$("galleryAddBtn").addEventListener("click",()=>{
+  $("galleryFileInput").click();
+});
+
+$("galleryFileInput").addEventListener(
+  "change",
+  async()=>{
+    const character=galleryCharacter;
+
+    const file=$("galleryFileInput").files&&
+      $("galleryFileInput").files[0];
+
+    $("galleryFileInput").value="";
+
+    if(!character||!file||!adminUser)return;
+
+    const list=Array.isArray(character.gallery)
+      ?character.gallery
+      :[];
+
+    if(list.length>=8){
+      adminMessage(
+        "galleryStatus",
+        "ギャラリーは1キャラ8枚までだよ。"
+      );
+      return;
+    }
+
+    adminMessage(
+      "galleryStatus",
+      "アップロードしています…"
+    );
+
+    try{
+      await checkAdminAuth();
+
+      const url=await uploadGalleryImage(
+        file,
+        character.id
+      );
+
+      if(!Array.isArray(character.gallery)){
+        character.gallery=[];
+      }
+
+      character.gallery.push(url);
+
+      await saveCharacterGalleries(draftPlots,OC_DATA);
+      renderCharacterGallery(character);
+
+      adminMessage(
+        "galleryStatus",
+        "追加しました。"
+      );
+    }catch(error){
+      adminMessage(
+        "galleryStatus",
+        "追加できませんでした："+error.message
+      );
+    }
+  }
+);
+
+$("talkAddBtn").addEventListener("click",()=>{
+  addTalkLine();
+});
+
+$("talkInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){
+    e.preventDefault();
+    addTalkLine();
+  }
+});
+
 /* TAG MARQUEE */
 function tagsViewport(tags){
   const text=tags.join("　");
@@ -4510,6 +5304,20 @@ function renderPlotGrid(){
     cnt.className="plot-group-count";
     cnt.textContent=plot.characters.length+"人";
     head.appendChild(cnt);
+
+    if(adminUser){
+      head.appendChild(
+        inlineHeadTools(pi,PLOT_DATA.length,{
+          onMove:o=>movePlot(pi,o),
+          onEdit:()=>{
+            ensureDraftPlot(pi);
+            openPlotEditor(editPlotIndex);
+          },
+          onDelete:()=>deletePlotDirect(pi)
+        })
+      );
+    }
+
     grid.appendChild(head);
 
     const g=document.createElement("div");
@@ -4524,6 +5332,9 @@ function renderPlotGrid(){
 
     plot.characters.forEach((character,ci)=>{
       charNo++;
+      const wrap=document.createElement("div");
+      wrap.className="card-wrap";
+
       const button=document.createElement("button");
       button.type="button";
       button.className="character-card";
@@ -4553,8 +5364,15 @@ function renderPlotGrid(){
           .filter(v=>String(v||"").trim()&&String(v).trim()!=="未設定")
           .join(" / ");
 
-      if(from.textContent)info.append(no,title,from);
-      else info.append(no,title);
+      const rubyEl=cardRuby(character);
+      if(from.textContent){
+        info.append(no,title);
+        if(rubyEl)info.append(rubyEl);
+        info.append(from);
+      }else{
+        info.append(no,title);
+        if(rubyEl)info.append(rubyEl);
+      }
       button.appendChild(info);
 
       button.addEventListener("click",()=>{
@@ -4566,7 +5384,22 @@ function renderPlotGrid(){
         changeScreen("character");
       });
 
-      g.appendChild(button);
+      wrap.appendChild(button);
+
+      if(adminUser){
+        wrap.appendChild(
+          inlineCardTools(ci,plot.characters.length,{
+            onMove:o=>movePlotCharacter(pi,ci,o),
+            onEdit:()=>{
+              ensureDraftPlot(pi);
+              openCharacterEditor(ci);
+            },
+            onDelete:()=>deletePlotCharacterDirect(pi,ci)
+          })
+        );
+      }
+
+      g.appendChild(wrap);
     });
 
     if(!plot.characters.length){
@@ -4612,7 +5445,28 @@ function applyPlotsViewMode(){
     $("plotTotal").textContent=
       `プロット数：${PLOT_DATA.length}件`;
   }
+
+  const addBtn=$("plotsInlineAdd");
+  if(addBtn){
+    addBtn.classList.toggle("admin-hidden",!adminUser);
+    addBtn.textContent=charMode
+      ?"＋ OCを追加"
+      :"＋ プロットを追加";
+  }
 }
+
+$("plotsInlineAdd").addEventListener(
+  "click",
+  ()=>{
+    if(!adminUser)return;
+
+    if(plotsViewMode==="characters"){
+      openOCEditor(-1);
+    }else{
+      createNewPlot();
+    }
+  }
+);
 
 function setPlotsViewMode(mode){
   plotsViewMode=mode;
@@ -4637,6 +5491,9 @@ function renderAllCharacters(){
 
   OC_DATA.forEach((character,ci)=>{
     const charNo=ci+1;
+    const wrap=document.createElement("div");
+    wrap.className="card-wrap";
+
     const button=document.createElement("button");
     button.type="button";
     button.className="character-card";
@@ -4666,15 +5523,56 @@ function renderAllCharacters(){
         .filter(v=>String(v||"").trim()&&String(v).trim()!=="未設定")
         .join(" / ");
 
-    if(from.textContent)info.append(no,title,from);
-    else info.append(no,title);
+    const rubyEl=cardRuby(character);
+    if(from.textContent){
+      info.append(no,title);
+      if(rubyEl)info.append(rubyEl);
+      info.append(from);
+    }else{
+      info.append(no,title);
+      if(rubyEl)info.append(rubyEl);
+    }
     button.appendChild(info);
 
     button.addEventListener("click",()=>{
       openOCDetail(ci);
     });
 
-    grid.appendChild(button);
+    wrap.appendChild(button);
+
+    if(adminUser){
+      const rename=()=>{
+        startInlineRename(
+          title,
+          character.name,
+          v=>saveOCName(ci,v),
+          renderAllCharacters
+        );
+      };
+
+      /* 名前のシングルタップは詳細へ行かないようにし、
+         ダブルタップでその場の名前変更を開く。 */
+      title.title="ダブルタップで名前を変更";
+      title.addEventListener("click",e=>{
+        e.stopPropagation();
+        e.preventDefault();
+      });
+      title.addEventListener("dblclick",e=>{
+        e.stopPropagation();
+        e.preventDefault();
+        rename();
+      });
+
+      wrap.appendChild(
+        inlineCardTools(ci,OC_DATA.length,{
+          onMove:o=>moveOC(ci,o),
+          onEdit:()=>openOCEditor(ci),
+          onDelete:()=>deleteOCByIndex(ci)
+        })
+      );
+    }
+
+    grid.appendChild(wrap);
   });
 
   if(!grid.children.length){
@@ -4714,16 +5612,9 @@ function openOCDetail(index){
 
   cover.id="characterPortrait";
   $("characterPortrait").replaceWith(cover);
+  attachSticker(cover,character.sticker);
 
-  const bioText=String(character.profile||"").trim();
-  $("characterBio").textContent=bioText;
-  $("characterBio").hidden=!bioText;
-
-  const notesText=String(character.personality||"").trim();
-  $("characterNotes").textContent=notesText;
-  $("characterNotes").hidden=!notesText;
-  const notesTitleEl=$("characterNotesTitle");
-  if(notesTitleEl)notesTitleEl.hidden=!notesText;
+  const shownSections=renderProfileSections(character);
 
   const fields=$("characterFields");
   fields.replaceChildren();
@@ -4757,11 +5648,17 @@ function openOCDetail(index){
     fieldCount?`repeat(${fieldCount},minmax(0,1fr))`:"";
   const profileTitleEl=$("characterProfileTitle");
   if(profileTitleEl)profileTitleEl.hidden=
-    fieldCount===0&&!String(character.profile||"").trim();
+    fieldCount===0&&shownSections===0;
 
   const promptText=character.prompt||"";
   $("characterPrompt").textContent=promptText;
-  $("characterPromptSection").hidden=!promptText;
+  $("characterPromptBox").hidden=!promptText;
+  $("characterPromptEmpty").hidden=!!promptText;
+
+  renderCharacterGallery(character);
+  renderCharacterTalk(character);
+  setDetailTab("profile");
+  syncDetailTabs(character);
 
   $("characterScroll").scrollTop=0;
   changeScreen("character");
@@ -4793,10 +5690,18 @@ function renderPlotDetail(index){
       .padStart(2,"0")+
     " PEOPLE";
 
+  const charAddBtn=$("plotCharInlineAdd");
+  if(charAddBtn){
+    charAddBtn.classList.toggle("admin-hidden",!adminUser);
+  }
+
   const grid=$("characterGrid");
   grid.replaceChildren();
 
   plot.characters.forEach((character,i)=>{
+    const wrap=document.createElement("div");
+    wrap.className="card-wrap";
+
     const button=document.createElement("button");
     button.type="button";
     button.className="character-card";
@@ -4831,16 +5736,42 @@ function renderPlotDetail(index){
       '<path d="M6 18 18 6 M8 6h10v10"/>'+
       '</svg></span>';
 
-    info.append(title,role,arrow);
+    const rubyEl=cardRuby(character);
+    info.append(title);
+    if(rubyEl)info.append(rubyEl);
+    info.append(role,arrow);
     button.appendChild(info);
 
     button.addEventListener("click",()=>{
       openCharacter(i);
     });
 
-    grid.appendChild(button);
+    wrap.appendChild(button);
+
+    if(adminUser){
+      wrap.appendChild(
+        inlineCardTools(i,plot.characters.length,{
+          onMove:o=>movePlotCharacter(index,i,o),
+          onEdit:()=>{
+            ensureDraftPlot(index);
+            openCharacterEditor(i);
+          },
+          onDelete:()=>deletePlotCharacterDirect(index,i)
+        })
+      );
+    }
+
+    grid.appendChild(wrap);
   });
 }
+
+$("plotCharInlineAdd").addEventListener(
+  "click",
+  ()=>{
+    if(!adminUser)return;
+    addCharacterToPlot(selectedPlot);
+  }
+);
 
 function openPlot(index){
   if(
@@ -4887,16 +5818,9 @@ function renderCharacterDetail(index){
 
   cover.id="characterPortrait";
   $("characterPortrait").replaceWith(cover);
+  attachSticker(cover,character.sticker);
 
-  const bioText=String(character.profile||"").trim();
-  $("characterBio").textContent=bioText;
-  $("characterBio").hidden=!bioText;
-
-  const notesText=String(character.personality||"").trim();
-  $("characterNotes").textContent=notesText;
-  $("characterNotes").hidden=!notesText;
-  const notesTitleEl=$("characterNotesTitle");
-  if(notesTitleEl)notesTitleEl.hidden=!notesText;
+  const shownSections=renderProfileSections(character);
 
   const fields=$("characterFields");
   fields.replaceChildren();
@@ -4930,11 +5854,17 @@ function renderCharacterDetail(index){
     fieldCount?`repeat(${fieldCount},minmax(0,1fr))`:"";
   const profileTitleEl=$("characterProfileTitle");
   if(profileTitleEl)profileTitleEl.hidden=
-    fieldCount===0&&!String(character.profile||"").trim();
+    fieldCount===0&&shownSections===0;
 
   const promptText=character.prompt||"";
   $("characterPrompt").textContent=promptText;
-  $("characterPromptSection").hidden=!promptText;
+  $("characterPromptBox").hidden=!promptText;
+  $("characterPromptEmpty").hidden=!!promptText;
+
+  renderCharacterGallery(character);
+  renderCharacterTalk(character);
+  setDetailTab("profile");
+  syncDetailTabs(character);
 }
 
 function openCharacter(index){
@@ -4976,8 +5906,9 @@ function refreshDisplayedDetails(
       $("characterCount").textContent=
         "00 PEOPLE";
     }else{
-      $("characterBio").textContent=
+      $("secAppearance").textContent=
         "このキャラクターの公開は終了しました。";
+      $("secAppearanceWrap").hidden=false;
     }
     return;
   }
@@ -5000,8 +5931,9 @@ function refreshDisplayedDetails(
         );
 
     if(newCharIndex<0){
-      $("characterBio").textContent=
+      $("secAppearance").textContent=
         "このキャラクターの公開は終了しました。";
+      $("secAppearanceWrap").hidden=false;
       return;
     }
 
@@ -5414,6 +6346,10 @@ async function loadPublishedPlots(force=false){
     const rows=await readRemote();
     await refreshCharacterRuby();
     await refreshCharacterGender();
+    await refreshCharacterStickers();
+    await refreshCharacterGalleries();
+    await refreshCharacterProfileSections();
+    await refreshCharacterTalk();
     const signature=remoteSignature(rows);
 
     latestRemoteRows=rows;
@@ -5472,6 +6408,14 @@ async function loadPublishedPlots(force=false){
 
     applyRubyToPlots(newPlots);
     applyGenderToPlots(newPlots);
+    applyStickersToPlots(newPlots);
+    applyStickersToOCs();
+    applyGalleriesToPlots(newPlots);
+    applyGalleriesToOCs();
+    applyProfileSectionsToPlots(newPlots);
+    applyProfileSectionsToOCs();
+    applyTalkToPlots(newPlots);
+    applyTalkToOCs();
 
     const plotSig=JSON.stringify(newPlots);
     const noticeSig=JSON.stringify(newNotices);
@@ -5604,6 +6548,11 @@ function renderPublicQA(){
     String(publicQA.length).padStart(2,"0")+
     " ENTRIES";
 
+  const addBtn=$("qaInlineAdd");
+  if(addBtn){
+    addBtn.classList.toggle("admin-hidden",!adminUser);
+  }
+
   const filtered=publicQA.filter(item=>{
     const text=(
       item.question+" "+
@@ -5627,6 +6576,24 @@ function renderPublicQA(){
 
   for(const item of filtered){
     const pinned=qaIsPinned(item);
+
+    const wrap=document.createElement("div");
+    wrap.className="qa-item-wrap";
+
+    if(adminUser){
+      const toolsRow=document.createElement("div");
+      toolsRow.className="qa-item-tools-row";
+
+      const tools=document.createElement("div");
+      tools.className="inline-tools";
+      tools.append(
+        inlineBtn("✎","編集",()=>openQAEditor(item.id)),
+        inlineBtn("🗑","削除",()=>deleteQAById(item.id))
+      );
+      tools.lastChild.classList.add("danger");
+      toolsRow.appendChild(tools);
+      wrap.appendChild(toolsRow);
+    }
 
     const details=document.createElement("details");
     details.className="qa-item";
@@ -5694,9 +6661,33 @@ function renderPublicQA(){
 
     answerWrap.append(answerSymbol,answerText);
     details.append(summary,answerWrap);
-    list.appendChild(details);
+
+    if(adminUser){
+      questionText.title="ダブルタップで質問を変更";
+      questionText.addEventListener("dblclick",e=>{
+        e.stopPropagation();
+        e.preventDefault();
+        startInlineRename(
+          questionText,
+          item.question,
+          v=>saveQAQuestion(item,v),
+          renderPublicQA
+        );
+      });
+    }
+
+    wrap.appendChild(details);
+    list.appendChild(wrap);
   }
 }
+
+$("qaInlineAdd").addEventListener(
+  "click",
+  ()=>{
+    if(!adminUser)return;
+    openQAEditor();
+  }
+);
 
 $("qaSearch").addEventListener(
   "input",
@@ -6147,6 +7138,487 @@ async function saveCharacterRuby(plots){
   characterRubyMap=map;
 }
 
+/* CHARACTER STICKERS VIA SITE SETTINGS
+   (フリガナ・性別と同じ仕組み。キャラID→ステッカー画像URLの対応表を
+   site_settings の character_stickers に保存する。) */
+let characterStickerMap={};
+let stickerLoadPromise=null;
+
+async function loadCharacterStickers(){
+  checkDB();
+
+  const {data,error}=await db
+    .from(SETTINGS_TABLE)
+    .select("value")
+    .eq("key","character_stickers")
+    .maybeSingle();
+
+  if(error)throw error;
+
+  let parsed={};
+
+  try{
+    parsed=JSON.parse(data?.value||"{}")||{};
+  }catch(_){
+    parsed={};
+  }
+
+  if(
+    typeof parsed!=="object"||
+    Array.isArray(parsed)
+  ){
+    parsed={};
+  }
+
+  characterStickerMap=parsed;
+  return characterStickerMap;
+}
+
+function refreshCharacterStickers(){
+  if(stickerLoadPromise){
+    return stickerLoadPromise;
+  }
+
+  stickerLoadPromise=loadCharacterStickers()
+    .catch(error=>{
+      console.warn(
+        "ステッカー取得エラー:",
+        error.message
+      );
+    })
+    .finally(()=>{
+      stickerLoadPromise=null;
+    });
+
+  return stickerLoadPromise;
+}
+
+function applyStickersToPlots(plots){
+  for(const p of plots){
+    for(const c of p.characters){
+      c.sticker=
+        characterStickerMap[c.id]||c.sticker||"";
+    }
+  }
+}
+
+function applyStickersToOCs(){
+  for(const c of OC_DATA){
+    c.sticker=
+      characterStickerMap[c.id]||c.sticker||"";
+  }
+}
+
+async function saveCharacterStickers(plots,ocs){
+  const map={...characterStickerMap};
+
+  for(const p of (plots||[])){
+    for(const c of (p.characters||[])){
+      const s=String(c.sticker||"").trim();
+
+      if(s){
+        map[c.id]=s;
+      }else{
+        delete map[c.id];
+      }
+    }
+  }
+
+  for(const c of (ocs||[])){
+    const s=String(c.sticker||"").trim();
+
+    if(s){
+      map[c.id]=s;
+    }else{
+      delete map[c.id];
+    }
+  }
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_stickers",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterStickerMap=map;
+}
+
+/* CHARACTER GALLERIES VIA SITE SETTINGS
+   (ステッカーと同じ仕組み。キャラID→画像URLの配列の対応表を
+   site_settings の character_gallery に保存する。) */
+let characterGalleryMap={};
+let galleryLoadPromise=null;
+
+async function loadCharacterGalleries(){
+  checkDB();
+
+  const {data,error}=await db
+    .from(SETTINGS_TABLE)
+    .select("value")
+    .eq("key","character_gallery")
+    .maybeSingle();
+
+  if(error)throw error;
+
+  let parsed={};
+
+  try{
+    parsed=JSON.parse(data?.value||"{}")||{};
+  }catch(_){
+    parsed={};
+  }
+
+  if(
+    typeof parsed!=="object"||
+    Array.isArray(parsed)
+  ){
+    parsed={};
+  }
+
+  characterGalleryMap=parsed;
+  return characterGalleryMap;
+}
+
+function refreshCharacterGalleries(){
+  if(galleryLoadPromise){
+    return galleryLoadPromise;
+  }
+
+  galleryLoadPromise=loadCharacterGalleries()
+    .catch(error=>{
+      console.warn(
+        "ギャラリー取得エラー:",
+        error.message
+      );
+    })
+    .finally(()=>{
+      galleryLoadPromise=null;
+    });
+
+  return galleryLoadPromise;
+}
+
+function applyGalleriesToPlots(plots){
+  for(const p of plots){
+    for(const c of p.characters){
+      const saved=characterGalleryMap[c.id];
+      c.gallery=Array.isArray(saved)
+        ?saved.map(String)
+        :(Array.isArray(c.gallery)?c.gallery:[]);
+    }
+  }
+}
+
+function applyGalleriesToOCs(){
+  for(const c of OC_DATA){
+    const saved=characterGalleryMap[c.id];
+    c.gallery=Array.isArray(saved)
+      ?saved.map(String)
+      :(Array.isArray(c.gallery)?c.gallery:[]);
+  }
+}
+
+async function saveCharacterGalleries(plots,ocs){
+  const map={...characterGalleryMap};
+
+  const put=(id,list)=>{
+    const clean=(Array.isArray(list)?list:[])
+      .map(v=>String(v||"").trim())
+      .filter(Boolean);
+
+    if(clean.length){
+      map[id]=clean;
+    }else{
+      delete map[id];
+    }
+  };
+
+  for(const p of (plots||[])){
+    for(const c of (p.characters||[])){
+      put(c.id,c.gallery);
+    }
+  }
+
+  for(const c of (ocs||[])){
+    put(c.id,c.gallery);
+  }
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_gallery",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterGalleryMap=map;
+}
+
+/* CHARACTER PROFILE SECTIONS VIA SITE SETTINGS
+   (ステッカー・ギャラリーと同じ仕組み。キャラID→
+   {appearance, personality, toUser, behind, other} の対応表を
+   site_settings の character_profile_sections に保存する。) */
+const PROFILE_SECTION_KEYS=[
+  "appearance",
+  "personality",
+  "toUser",
+  "behind",
+  "other"
+];
+
+let characterProfileMap={};
+let profileLoadPromise=null;
+
+function normalizeSections(raw){
+  const out={};
+  for(const key of PROFILE_SECTION_KEYS){
+    out[key]=String(raw?.[key]||"").trim();
+  }
+  return out;
+}
+
+async function loadCharacterProfileSections(){
+  checkDB();
+
+  const {data,error}=await db
+    .from(SETTINGS_TABLE)
+    .select("value")
+    .eq("key","character_profile_sections")
+    .maybeSingle();
+
+  if(error)throw error;
+
+  let parsed={};
+
+  try{
+    parsed=JSON.parse(data?.value||"{}")||{};
+  }catch(_){
+    parsed={};
+  }
+
+  if(
+    typeof parsed!=="object"||
+    Array.isArray(parsed)
+  ){
+    parsed={};
+  }
+
+  characterProfileMap=parsed;
+  return characterProfileMap;
+}
+
+function refreshCharacterProfileSections(){
+  if(profileLoadPromise){
+    return profileLoadPromise;
+  }
+
+  profileLoadPromise=loadCharacterProfileSections()
+    .catch(error=>{
+      console.warn(
+        "プロフィール欄取得エラー:",
+        error.message
+      );
+    })
+    .finally(()=>{
+      profileLoadPromise=null;
+    });
+
+  return profileLoadPromise;
+}
+
+function applyProfileSectionsToPlots(plots){
+  for(const p of plots){
+    for(const c of p.characters){
+      c.sections=characterProfileMap[c.id]
+        ?normalizeSections(characterProfileMap[c.id])
+        :null;
+    }
+  }
+}
+
+function applyProfileSectionsToOCs(){
+  for(const c of OC_DATA){
+    c.sections=characterProfileMap[c.id]
+      ?normalizeSections(characterProfileMap[c.id])
+      :null;
+  }
+}
+
+async function saveCharacterProfileSections(plots,ocs){
+  const map={...characterProfileMap};
+
+  const put=(id,sections)=>{
+    const clean=normalizeSections(sections);
+    const has=PROFILE_SECTION_KEYS.some(k=>clean[k]);
+
+    if(has){
+      map[id]=clean;
+    }else{
+      delete map[id];
+    }
+  };
+
+  for(const p of (plots||[])){
+    for(const c of (p.characters||[])){
+      put(c.id,c.sections);
+    }
+  }
+
+  for(const c of (ocs||[])){
+    put(c.id,c.sections);
+  }
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_profile_sections",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterProfileMap=map;
+}
+
+/* CHARACTER TALK VIA SITE SETTINGS
+   (ギャラリーと同じ仕組み。キャラID→セリフの配列を
+   site_settings の character_talk に保存する。) */
+let characterTalkMap={};
+let talkLoadPromise=null;
+
+function normalizeTalkLines(raw){
+  if(!Array.isArray(raw))return [];
+  return raw
+    .map(line=>String(line||"").trim())
+    .filter(Boolean);
+}
+
+async function loadCharacterTalk(){
+  checkDB();
+
+  const {data,error}=await db
+    .from(SETTINGS_TABLE)
+    .select("value")
+    .eq("key","character_talk")
+    .maybeSingle();
+
+  if(error)throw error;
+
+  let parsed={};
+
+  try{
+    parsed=JSON.parse(data?.value||"{}")||{};
+  }catch(_){
+    parsed={};
+  }
+
+  if(
+    typeof parsed!=="object"||
+    Array.isArray(parsed)
+  ){
+    parsed={};
+  }
+
+  characterTalkMap=parsed;
+  return characterTalkMap;
+}
+
+function refreshCharacterTalk(){
+  if(talkLoadPromise){
+    return talkLoadPromise;
+  }
+
+  talkLoadPromise=loadCharacterTalk()
+    .catch(error=>{
+      console.warn(
+        "セリフ取得エラー:",
+        error.message
+      );
+    })
+    .finally(()=>{
+      talkLoadPromise=null;
+    });
+
+  return talkLoadPromise;
+}
+
+function applyTalkToPlots(plots){
+  for(const p of plots){
+    for(const c of p.characters){
+      c.talk=normalizeTalkLines(
+        characterTalkMap[c.id]
+      );
+    }
+  }
+}
+
+function applyTalkToOCs(){
+  for(const c of OC_DATA){
+    c.talk=normalizeTalkLines(
+      characterTalkMap[c.id]
+    );
+  }
+}
+
+async function saveCharacterTalk(plots,ocs){
+  const map={...characterTalkMap};
+
+  const put=(id,talk)=>{
+    const clean=normalizeTalkLines(talk);
+
+    if(clean.length){
+      map[id]=clean;
+    }else{
+      delete map[id];
+    }
+  };
+
+  for(const p of (plots||[])){
+    for(const c of (p.characters||[])){
+      put(c.id,c.talk);
+    }
+  }
+
+  for(const c of (ocs||[])){
+    put(c.id,c.talk);
+  }
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_talk",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterTalkMap=map;
+}
+
 /* GUIDELINES VIA SITE SETTINGS */
 const DEFAULT_GUIDELINES=
 `このサイトについて
@@ -6300,6 +7772,8 @@ function renderGuidelineBody(){
 
     body.appendChild(section);
   });
+
+  syncGuidelinesInlineBtn();
 }
 
 function guideSectionFields(sec){
@@ -6663,6 +8137,15 @@ async function loadOCCharacters(){
     image:String(item.image||"")
   }));
 
+  await refreshCharacterStickers();
+  applyStickersToOCs();
+  await refreshCharacterGalleries();
+  applyGalleriesToOCs();
+  await refreshCharacterProfileSections();
+  applyProfileSectionsToOCs();
+  await refreshCharacterTalk();
+  applyTalkToOCs();
+
   renderAllCharacters();
   renderAdminOCs();
   applyPlotsViewMode();
@@ -6686,6 +8169,692 @@ function refreshOCCharacters(){
     });
 
   return ocLoadPromise;
+}
+
+let ocOrderSaving=false;
+
+async function saveOCOrder(){
+  if(ocOrderSaving)return;
+  ocOrderSaving=true;
+  adminMessage("ocAdminStatus","順番を保存しています…");
+
+  try{
+    await checkAdminAuth();
+
+    for(let i=0;i<OC_DATA.length;i++){
+      const {error}=await db
+        .from("oc_characters")
+        .update({sort_order:i})
+        .eq("id",OC_DATA[i].id);
+
+      if(error)throw error;
+    }
+
+    adminMessage("ocAdminStatus","順番を保存しました。");
+  }catch(error){
+    adminMessage(
+      "ocAdminStatus",
+      "順番を保存できませんでした："+error.message
+    );
+    await refreshOCCharacters();
+  }finally{
+    ocOrderSaving=false;
+    renderAdminOCs();
+  }
+}
+
+/* ===== INLINE ADMIN (その場編集) =====
+   ログイン中だけ公開画面に ＋ ↑↓ ✎ 🗑 を出す。
+   ボタンは adminUser のときだけ作られるので、ログアウト中の
+   公開画面の見た目・動作は変わらない。
+   保存は既存のフロー（OC upsert / saveOCOrder / saveOneNovel /
+   Q&A upsert / plots・characters の sort_order 更新）を再利用する。 */
+function inlineBtn(label,title,onClick,disabled){
+  const b=document.createElement("button");
+  b.type="button";
+  b.className="inline-btn";
+  b.textContent=label;
+  b.title=title;
+  b.setAttribute("aria-label",title);
+  if(disabled)b.disabled=true;
+
+  b.addEventListener("click",e=>{
+    e.stopPropagation();
+    e.preventDefault();
+    onClick();
+  });
+
+  return b;
+}
+
+function inlineCardTools(index,total,opts){
+  const tools=document.createElement("div");
+  tools.className="inline-tools";
+
+  const up=inlineBtn("↑","上へ",()=>opts.onMove(-1),index<=0);
+  const down=inlineBtn("↓","下へ",()=>opts.onMove(1),index>=total-1);
+  const edit=inlineBtn("✎","編集",opts.onEdit);
+  const del=inlineBtn("🗑","削除",opts.onDelete);
+  del.classList.add("danger");
+
+  tools.append(up,down,edit,del);
+  return tools;
+}
+
+function inlineHeadTools(index,total,opts){
+  const tools=inlineCardTools(index,total,opts);
+  tools.classList.add("inline-tools-static");
+  return tools;
+}
+
+/* 名前・タイトルをその場で書き換える。
+   Enter/フォーカスが外れたら保存、Escならキャンセル。 */
+function startInlineRename(el,value,save,rerender){
+  if(el.dataset.editing)return;
+  el.dataset.editing="1";
+
+  const input=document.createElement("input");
+  input.type="text";
+  input.className="inline-rename-input";
+  input.value=value;
+  input.setAttribute("aria-label","名前を編集");
+
+  let cancelled=false;
+  let finished=false;
+
+  const finish=async()=>{
+    if(finished)return;
+    finished=true;
+    delete el.dataset.editing;
+
+    const v=input.value.trim();
+
+    if(!cancelled&&v&&v!==value){
+      const ok=await save(v);
+      if(!ok)rerender();
+    }else{
+      rerender();
+    }
+  };
+
+  input.addEventListener("click",e=>{
+    e.stopPropagation();
+    e.preventDefault();
+  });
+  input.addEventListener("mousedown",e=>{
+    e.stopPropagation();
+  });
+  input.addEventListener("keydown",e=>{
+    e.stopPropagation();
+
+    if(e.key==="Enter"){
+      e.preventDefault();
+      input.blur();
+    }
+
+    if(e.key==="Escape"){
+      cancelled=true;
+      input.blur();
+    }
+  });
+  input.addEventListener("blur",finish);
+
+  el.replaceChildren(input);
+  input.focus();
+  input.select();
+}
+
+async function upsertOC(oc,index){
+  await checkAdminAuth();
+
+  const {error}=await db
+    .from("oc_characters")
+    .upsert(
+      {
+        id:oc.id,
+        name:oc.name,
+        ruby:oc.ruby,
+        role:oc.role,
+        age:oc.age,
+        height:oc.height,
+        birthday:oc.birthday,
+        gender:oc.gender,
+        profile:oc.profile,
+        personality:oc.personality,
+        prompt:oc.prompt,
+        image:oc.image,
+        sort_order:index
+      },
+      {onConflict:"id"}
+    );
+
+  if(error)throw error;
+}
+
+async function saveOCName(i,name){
+  const oc=OC_DATA[i];
+  if(!oc)return false;
+
+  try{
+    await upsertOC({...oc,name},i);
+    OC_DATA[i]={...oc,name};
+    renderAllCharacters();
+    renderAdminOCs();
+    applyPlotsViewMode();
+    return true;
+  }catch(error){
+    adminMessage(
+      "ocAdminStatus",
+      "名前を保存できませんでした："+error.message
+    );
+    return false;
+  }
+}
+
+function moveOC(i,offset){
+  if(!adminUser||ocOrderSaving)return;
+
+  const j=i+offset;
+  if(j<0||j>=OC_DATA.length)return;
+
+  const [moved]=OC_DATA.splice(i,1);
+  OC_DATA.splice(j,0,moved);
+
+  renderAllCharacters();
+  renderAdminOCs();
+  applyPlotsViewMode();
+  saveOCOrder();
+}
+
+async function deleteOCByIndex(i){
+  if(!adminUser||!OC_DATA[i])return false;
+
+  const target=OC_DATA[i];
+
+  if(!confirm("このOCを削除しますか？"))return false;
+
+  try{
+    await checkAdminAuth();
+
+    const {error}=await db
+      .from("oc_characters")
+      .delete()
+      .eq("id",target.id);
+
+    if(error)throw error;
+
+    OC_DATA.splice(i,1);
+
+    renderAllCharacters();
+    renderAdminOCs();
+    applyPlotsViewMode();
+    return true;
+  }catch(error){
+    adminMessage(
+      "eoSaveStatus",
+      "削除できませんでした："+error.message
+    );
+    return false;
+  }
+}
+
+/* プロット・キャラクターの並び替え・削除（直接保存）。
+   公開フローとずれないよう、下書き側の並びも同じIDで動かし、
+   保存後に公開データと下書きの基準を更新する。 */
+async function refreshPlotBaseline(){
+  await loadPublishedPlots(true);
+
+  if(latestRemoteRows){
+    editBaselineSignature=
+      contentSignature(latestRemoteRows);
+  }
+}
+
+async function movePlot(pi,offset){
+  if(!adminUser)return;
+
+  const j=pi+offset;
+  if(j<0||j>=PLOT_DATA.length)return;
+
+  const [moved]=PLOT_DATA.splice(pi,1);
+  PLOT_DATA.splice(j,0,moved);
+
+  const di=draftPlots.findIndex(p=>p.id===moved.id);
+  if(di>=0){
+    const [dm]=draftPlots.splice(di,1);
+    draftPlots.splice(
+      Math.max(0,Math.min(draftPlots.length,di+offset)),
+      0,dm
+    );
+  }
+
+  renderPlotGrid();
+  renderAdminList();
+
+  try{
+    await checkAdminAuth();
+
+    for(let i=0;i<PLOT_DATA.length;i++){
+      const {error}=await db
+        .from("plots")
+        .update({sort_order:i})
+        .eq("id",PLOT_DATA[i].id);
+
+      if(error)throw error;
+    }
+
+    await refreshPlotBaseline();
+  }catch(error){
+    adminMessage(
+      "publishStatus",
+      "順番を保存できませんでした："+error.message
+    );
+    await loadPublishedPlots(true);
+  }
+}
+
+async function movePlotCharacter(pi,ci,offset){
+  if(!adminUser)return;
+
+  const plot=PLOT_DATA[pi];
+  if(!plot)return;
+
+  const j=ci+offset;
+  if(j<0||j>=plot.characters.length)return;
+
+  const [moved]=plot.characters.splice(ci,1);
+  plot.characters.splice(j,0,moved);
+
+  const dp=draftPlots.find(p=>p.id===plot.id);
+  if(dp){
+    const dci=dp.characters.findIndex(c=>c.id===moved.id);
+    if(dci>=0){
+      const [dm]=dp.characters.splice(dci,1);
+      dp.characters.splice(
+        Math.max(0,Math.min(dp.characters.length,dci+offset)),
+        0,dm
+      );
+    }
+  }
+
+  renderPlotDetail(pi);
+
+  try{
+    await checkAdminAuth();
+
+    for(let i=0;i<plot.characters.length;i++){
+      const {error}=await db
+        .from("characters")
+        .update({sort_order:i})
+        .eq("id",plot.characters[i].id);
+
+      if(error)throw error;
+    }
+
+    await refreshPlotBaseline();
+  }catch(error){
+    adminMessage(
+      "publishStatus",
+      "順番を保存できませんでした："+error.message
+    );
+    await loadPublishedPlots(true);
+  }
+}
+
+async function deletePlotDirect(pi){
+  if(!adminUser)return false;
+
+  const plot=PLOT_DATA[pi];
+  if(!plot)return false;
+
+  if(!confirm(
+    `「${plot.title}」を削除しますか？\nキャラクターも一緒に削除されます。`
+  ))return false;
+
+  try{
+    await checkAdminAuth();
+
+    const charIds=plot.characters.map(c=>c.id);
+    await deleteRows("characters",charIds,"キャラクターの削除");
+    await deleteRows("plots",[plot.id],"プロットの削除");
+
+    PLOT_DATA.splice(pi,1);
+
+    const di=draftPlots.findIndex(p=>p.id===plot.id);
+    if(di>=0)draftPlots.splice(di,1);
+
+    try{
+      await addUpdateLog(
+        `プロット「${shortName(plot.title||"無題")}」の掲載を終了しました。`
+      );
+    }catch(_){}
+
+    await refreshPlotBaseline();
+    renderPlotGrid();
+    renderAdminList();
+    return true;
+  }catch(error){
+    adminMessage(
+      "publishStatus",
+      "削除できませんでした："+error.message
+    );
+    await loadPublishedPlots(true);
+    return false;
+  }
+}
+
+async function deletePlotCharacterDirect(pi,ci){
+  if(!adminUser)return false;
+
+  const plot=PLOT_DATA[pi];
+  const c=plot?.characters[ci];
+  if(!c)return false;
+
+  if(!confirm(`「${c.name}」を削除しますか？`))return false;
+
+  try{
+    await checkAdminAuth();
+
+    await deleteRows("characters",[c.id],"キャラクターの削除");
+
+    plot.characters.splice(ci,1);
+
+    const dp=draftPlots.find(p=>p.id===plot.id);
+    if(dp){
+      const dci=dp.characters.findIndex(x=>x.id===c.id);
+      if(dci>=0)dp.characters.splice(dci,1);
+    }
+
+    renderPlotDetail(pi);
+    await refreshPlotBaseline();
+    return true;
+  }catch(error){
+    adminMessage(
+      "publishStatus",
+      "削除できませんでした："+error.message
+    );
+    await loadPublishedPlots(true);
+    return false;
+  }
+}
+
+/* 下書き（draftPlots）に対象プロットがあることを保証し、
+   編集画面がその下書きを開くようにする。 */
+function ensureDraftPlot(pi){
+  const plot=PLOT_DATA[pi];
+  if(!plot)return -1;
+
+  let di=draftPlots.findIndex(p=>p.id===plot.id);
+
+  if(di<0){
+    draftPlots.push(
+      normalizedPlots(deepCopy([plot]))[0]
+    );
+    di=draftPlots.length-1;
+  }
+
+  editPlotIndex=di;
+  return di;
+}
+
+function createNewPlot(){
+  if(!adminUser)return;
+
+  draftPlots.push({
+    id:makeID(),
+    title:"新しいプロット",
+    image:"",
+    intro:"",
+    description:"",
+    tags:[],
+    characters:[]
+  });
+
+  openPlotEditor(draftPlots.length-1);
+}
+
+function addCharacterToPlot(pi){
+  if(!adminUser)return;
+
+  const di=ensureDraftPlot(pi);
+  if(di<0)return;
+
+  const p=getEditedPlot();
+  if(!p)return;
+
+  p.characters.push({
+    id:makeID(),
+    name:"新しいキャラクター",
+    image:"",
+    role:"CHARACTER",
+    age:"",
+    birthday:"",
+    gender:"",
+    profile:"",
+    personality:""
+  });
+
+  openCharacterEditor(p.characters.length-1);
+}
+
+/* 小説の並び替え・名前・削除（novels テーブルの sort_order を使う） */
+function moveNovel(i,offset){
+  if(!adminUser)return;
+
+  const j=i+offset;
+  if(j<0||j>=siteNovels.length)return;
+
+  const [moved]=siteNovels.splice(i,1);
+  siteNovels.splice(j,0,moved);
+
+  renderNovels();
+  renderAdminNovels();
+
+  (async()=>{
+    try{
+      for(let k=0;k<siteNovels.length;k++){
+        await saveOneNovel(siteNovels[k],k);
+      }
+    }catch(error){
+      adminMessage(
+        "novelAdminStatus",
+        "順番を保存できませんでした："+error.message
+      );
+      refreshSiteNovels();
+    }
+  })();
+}
+
+async function saveNovelTitle(i,title){
+  const novel=siteNovels[i];
+  if(!novel)return false;
+
+  const oldTitle=novel.title;
+
+  try{
+    siteNovels[i]={...novel,title};
+    await saveOneNovel(siteNovels[i],i);
+    renderNovels();
+    renderAdminNovels();
+
+    try{
+      if(oldTitle!==title){
+        await addUpdateLog(
+          `小説「${shortName(oldTitle||"無題")}」のタイトルを「${shortName(title||"無題")}」に変更しました。`
+        );
+        await loadPublishedPlots(true);
+      }
+    }catch(logError){
+      console.warn(
+        "小説の更新履歴記録エラー:",
+        logError.message
+      );
+    }
+
+    return true;
+  }catch(error){
+    siteNovels[i]=novel;
+    adminMessage(
+      "novelAdminStatus",
+      "タイトルを保存できませんでした："+error.message
+    );
+    return false;
+  }
+}
+
+async function deleteNovelByIndex(i){
+  if(!adminUser||!siteNovels[i])return false;
+
+  const target=siteNovels[i];
+
+  if(!confirm("この小説を削除しますか？"))return false;
+
+  try{
+    await deleteOneNovel(target);
+
+    siteNovels.splice(i,1);
+
+    try{
+      await addUpdateLog(
+        `小説「${shortName(target.title||"無題")}」の掲載を終了しました。`
+      );
+      await loadPublishedPlots(true);
+    }catch(logError){
+      console.warn(
+        "小説削除の更新履歴記録エラー:",
+        logError.message
+      );
+    }
+
+    renderNovels();
+    renderAdminNovels();
+    return true;
+  }catch(error){
+    adminMessage(
+      "novelAdminStatus",
+      "削除できませんでした："+error.message
+    );
+    return false;
+  }
+}
+
+/* Q&A の質問だけその場で書き換える（saveQA と同じ2〜800文字の制限） */
+async function saveQAQuestion(item,newQuestion){
+  const q=String(newQuestion||"").trim();
+
+  if(q.length<2||q.length>800){
+    adminMessage(
+      "qaAdminStatus",
+      "質問は2〜800文字で入力してください。"
+    );
+    return false;
+  }
+
+  try{
+    await checkAdminAuth();
+
+    const {error}=await db
+      .from(QA_TABLE)
+      .update({question:q})
+      .eq("id",item.id);
+
+    if(error)throw error;
+
+    await Promise.all([
+      loadAdminQA(),
+      loadPublicQA(true)
+    ]);
+
+    return true;
+  }catch(error){
+    adminMessage(
+      "qaAdminStatus",
+      "質問を保存できませんでした："+error.message
+    );
+    return false;
+  }
+}
+
+async function deleteQAById(id){
+  if(!adminUser)return false;
+
+  let item=qaAdminItems.find(x=>x.id===id);
+
+  if(!item){
+    try{
+      await loadAdminQA();
+    }catch(_){}
+
+    item=qaAdminItems.find(x=>x.id===id);
+  }
+
+  if(!item)return false;
+
+  qaEditorID=id;
+  await deleteQA();
+  return true;
+}
+
+/* ガイドラインのその場編集：このページの編集パネルを開く */
+function syncGuidelinesInlineBtn(){
+  const btn=$("guidelinesInlineBtn");
+  if(!btn)return;
+
+  btn.classList.toggle(
+    "admin-hidden",
+    !(
+      adminUser&&
+      current==="detail"&&
+      $("detailTitle").textContent==="GUIDELINES"
+    )
+  );
+}
+
+function openGuidelinesInlineEditor(){
+  if(!adminUser)return;
+
+  buildGuidelinesEditor();
+
+  const panel=$("anchorGuidelines")
+    ?.closest("[data-admin-only]");
+
+  if(panel&&panel.classList.contains("panel-closed")){
+    const tg=panel.querySelector(".panel-toggle");
+    if(tg)tg.click();
+  }
+
+  const editor=$("guidelinesEditor");
+  if(editor){
+    editor.scrollIntoView({
+      behavior:reducedMotion?"auto":"smooth",
+      block:"start"
+    });
+  }
+}
+
+$("guidelinesInlineBtn").addEventListener(
+  "click",
+  openGuidelinesInlineEditor
+);
+
+function refreshInlineAdmin(){
+  try{
+    renderPlotGrid();
+  }catch(_){}
+
+  try{
+    renderNovels();
+  }catch(_){}
+
+  try{
+    renderPublicQA();
+  }catch(_){}
+
+  try{
+    renderGuidelineBody();
+  }catch(_){}
+
+  syncGuidelinesInlineBtn();
 }
 
 function renderAdminOCs(){
@@ -6717,6 +8886,29 @@ function renderAdminOCs(){
       `${i+1} / ${OC_DATA.length}`;
     body.appendChild(small);
 
+    const move=document.createElement("div");
+    move.className="admin-move-tools";
+
+    for(const [label,offset] of [
+      ["上へ",-1],
+      ["下へ",1]
+    ]){
+      const btn=document.createElement("button");
+      btn.type="button";
+      btn.textContent=label;
+
+      btn.disabled=
+        ocOrderSaving||
+        i+offset<0||
+        i+offset>=OC_DATA.length;
+
+      btn.addEventListener("click",()=>{
+        moveOC(i,offset);
+      });
+
+      move.appendChild(btn);
+    }
+
     const tools=document.createElement("div");
     tools.className="admin-item-tools";
 
@@ -6728,7 +8920,7 @@ function renderAdminOCs(){
     });
     tools.appendChild(edit);
 
-    row.append(body,tools);
+    row.append(body,move,tools);
     list.appendChild(row);
   });
 }
@@ -6747,16 +8939,24 @@ function openOCEditor(index){
     ["eoHeight","height"],
     ["eoBirthday","birthday"],
     ["eoGender","gender"],
-    ["eoProfile","profile"],
-    ["eoPersonality","personality"],
     ["eoPrompt","prompt"],
-    ["eoImage","image"]
+    ["eoImage","image"],
+    ["eoSticker","sticker"]
   ]){
     $(id).value=c?(c[key]||""):"";
   }
 
+  const sections=getProfileSections(c);
+  $("eoAppearance").value=sections.appearance;
+  $("eoPersonality").value=sections.personality;
+  $("eoToUser").value=sections.toUser;
+  $("eoBehind").value=sections.behind;
+  $("eoOther").value=sections.other;
+
   $("eoFile").value="";
   setPreview("eoPreview",c?c.image:"");
+  $("eoStickerFile").value="";
+  setPreview("eoStickerPreview",c?c.sticker:"");
   $("eoDeleteOC").style.display=c?"":"none";
   adminMessage("eoSaveStatus","");
 
@@ -6791,6 +8991,28 @@ $("eoFile").addEventListener(
   }
 );
 
+$("eoStickerFile").addEventListener(
+  "change",
+  ()=>{
+    const file=$("eoStickerFile").files&&$("eoStickerFile").files[0];
+    if(file){
+      setPreview(
+        "eoStickerPreview",
+        URL.createObjectURL(file)
+      );
+    }
+  }
+);
+
+$("eoClearSticker").addEventListener(
+  "click",
+  ()=>{
+    $("eoSticker").value="";
+    $("eoStickerFile").value="";
+    setPreview("eoStickerPreview","");
+  }
+);
+
 $("eoSaveOC").addEventListener(
   "click",
   async()=>{
@@ -6821,6 +9043,12 @@ $("eoSaveOC").addEventListener(
         image=await uploadImage(file,"oc",id);
       }
 
+      let sticker=$("eoSticker").value.trim();
+      const stickerFile=$("eoStickerFile").files&&$("eoStickerFile").files[0];
+      if(stickerFile){
+        sticker=await uploadImage(stickerFile,"oc-sticker",id);
+      }
+
       const oc={
         id,
         name,
@@ -6830,10 +9058,18 @@ $("eoSaveOC").addEventListener(
         height:$("eoHeight").value.trim(),
         birthday:$("eoBirthday").value.trim(),
         gender:$("eoGender").value.trim(),
-        profile:$("eoProfile").value,
-        personality:$("eoPersonality").value,
+        profile:existing?existing.profile:"",
+        personality:existing?existing.personality:"",
+        sections:normalizeSections({
+          appearance:$("eoAppearance").value,
+          personality:$("eoPersonality").value,
+          toUser:$("eoToUser").value,
+          behind:$("eoBehind").value,
+          other:$("eoOther").value
+        }),
         prompt:$("eoPrompt").value,
-        image
+        image,
+        sticker
       };
 
       const {error}=await db
@@ -6868,6 +9104,21 @@ $("eoSaveOC").addEventListener(
       }
 
       $("eoImage").value=oc.image;
+      $("eoSticker").value=oc.sticker||"";
+      setPreview("eoStickerPreview",oc.sticker||"");
+
+      try{
+        await saveCharacterStickers(draftPlots,OC_DATA);
+        await saveCharacterGalleries(draftPlots,OC_DATA);
+        await saveCharacterProfileSections(draftPlots,OC_DATA);
+        await saveCharacterTalk(draftPlots,OC_DATA);
+      }catch(error){
+        console.warn(
+          "ステッカー保存エラー:",
+          error.message
+        );
+      }
+
       renderAllCharacters();
       renderAdminOCs();
       applyPlotsViewMode();
@@ -6891,34 +9142,17 @@ $("eoDeleteOC").addEventListener(
   "click",
   async()=>{
     if(editOCIndex<0||!OC_DATA[editOCIndex])return;
-    if(!confirm("このOCを削除しますか？"))return;
 
     const btn=$("eoDeleteOC");
     btn.disabled=true;
 
     try{
-      await checkAdminAuth();
+      const ok=await deleteOCByIndex(editOCIndex);
 
-      const target=OC_DATA[editOCIndex];
-      const {error}=await db
-        .from("oc_characters")
-        .delete()
-        .eq("id",target.id);
-
-      if(error)throw error;
-
-      OC_DATA.splice(editOCIndex,1);
-      editOCIndex=-1;
-
-      renderAllCharacters();
-      renderAdminOCs();
-      applyPlotsViewMode();
-      changeScreen("plots");
-    }catch(error){
-      adminMessage(
-        "eoSaveStatus",
-        "削除できませんでした："+error.message
-      );
+      if(ok){
+        editOCIndex=-1;
+        changeScreen("plots");
+      }
     }finally{
       btn.disabled=false;
     }
@@ -7170,6 +9404,11 @@ function renderNovels(){
   $("novelTotal").textContent=
     `小説数：${siteNovels.length}件`;
 
+  const addBtn=$("novelsInlineAdd");
+  if(addBtn){
+    addBtn.classList.toggle("admin-hidden",!adminUser);
+  }
+
   list.replaceChildren();
 
   if(!siteNovels.length){
@@ -7182,12 +9421,17 @@ function renderNovels(){
   }
 
   siteNovels.forEach((novel,i)=>{
+    const wrap=document.createElement("div");
+    wrap.className="novel-row-wrap";
+
     const row=document.createElement("button");
     row.type="button";
     row.className="novel-row";
 
     const left=document.createElement("span");
-    left.textContent=novel.title||"（無題）";
+    const titleSpan=document.createElement("span");
+    titleSpan.textContent=novel.title||"（無題）";
+    left.appendChild(titleSpan);
 
     const plotTitle=novelPlotTitle(novel);
 
@@ -7210,9 +9454,45 @@ function renderNovels(){
       openNovel(i);
     });
 
-    list.appendChild(row);
+    wrap.appendChild(row);
+
+    if(adminUser){
+      titleSpan.title="ダブルタップでタイトルを変更";
+      titleSpan.addEventListener("click",e=>{
+        e.stopPropagation();
+        e.preventDefault();
+      });
+      titleSpan.addEventListener("dblclick",e=>{
+        e.stopPropagation();
+        e.preventDefault();
+        startInlineRename(
+          titleSpan,
+          novel.title||"",
+          v=>saveNovelTitle(i,v),
+          renderNovels
+        );
+      });
+
+      wrap.appendChild(
+        inlineCardTools(i,siteNovels.length,{
+          onMove:o=>moveNovel(i,o),
+          onEdit:()=>openEditNovel(i),
+          onDelete:()=>deleteNovelByIndex(i)
+        })
+      );
+    }
+
+    list.appendChild(wrap);
   });
 }
+
+$("novelsInlineAdd").addEventListener(
+  "click",
+  ()=>{
+    if(!adminUser)return;
+    openEditNovel(-1);
+  }
+);
 
 function formatNovelBody(body){
   return String(body||"")
@@ -7747,6 +10027,7 @@ $("openSettings").addEventListener("click",()=>{
   changeScreen("settings");
   refreshSiteLinks();
   renderSiteLinks();
+  syncSettingsLogin();
 });
 
 document.querySelectorAll("[data-goto]")
@@ -7962,6 +10243,18 @@ async function saveCurrentPlot(){
       pendingImages.delete(jobs[i].key);
     }
 
+    for(const c of p.characters){
+      if(pendingImages.has(`sticker:${c.id}`)){
+        c.sticker=await uploadImage(
+          pendingImages.get(`sticker:${c.id}`),
+          "character-sticker",
+          c.id
+        );
+
+        pendingImages.delete(`sticker:${c.id}`);
+      }
+    }
+
     const clean=normalizedPlots(
       deepCopy([p])
     )[0];
@@ -8025,6 +10318,10 @@ async function saveCurrentPlot(){
     try{
       await saveCharacterRuby(draftPlots);
       await saveCharacterGender(draftPlots);
+      await saveCharacterStickers(draftPlots,OC_DATA);
+      await saveCharacterGalleries(draftPlots,OC_DATA);
+      await saveCharacterProfileSections(draftPlots,OC_DATA);
+      await saveCharacterTalk(draftPlots,OC_DATA);
     }catch(error){
       console.warn(
         "フリガナ保存エラー:",
@@ -8150,6 +10447,15 @@ function setAdminView(logged){
       !logged
     );
   });
+
+  if(typeof syncSettingsLogin==="function"){
+    syncSettingsLogin();
+  }
+
+  /* ログイン/ログアウトで公開画面のその場編集ボタンを出し入れする */
+  if(typeof refreshInlineAdmin==="function"){
+    refreshInlineAdmin();
+  }
 }
 
 /* ADMIN PLOT LIST */
@@ -8360,6 +10666,48 @@ async function loginAdmin(){
     button.disabled=false;
     $("adminPassword").value="";
   }
+}
+
+/* SETTINGS LOGIN (歯車画面の下のログイン欄) */
+function syncSettingsLogin(){
+  const status=$("settingsLoginStatus");
+  if(!status)return;
+
+  const logged=!!adminUser;
+
+  $("settingsAdminLoginBtn").classList.toggle(
+    "admin-hidden",
+    logged
+  );
+  $("settingsAdminLogoutBtn").classList.toggle(
+    "admin-hidden",
+    !logged
+  );
+
+  status.textContent=logged
+    ?"ログイン中です。"
+    :"";
+}
+
+async function loginAdminFromSettings(){
+  $("adminEmail").value=
+    $("settingsAdminEmail").value;
+  $("adminPassword").value=
+    $("settingsAdminPassword").value;
+
+  await loginAdmin();
+
+  const status=$("settingsLoginStatus");
+  if(status){
+    status.textContent=
+      $("loginStatus").textContent||
+      (adminUser?"ログイン中です。":"");
+  }
+
+  $("settingsAdminEmail").value="";
+  $("settingsAdminPassword").value="";
+
+  syncSettingsLogin();
 }
 
 async function restoreAdminSession(){
@@ -8640,13 +10988,21 @@ function openCharacterEditor(index){
      ["ecHeight","height"],
     ["ecBirthday","birthday"],
     ["ecGender","gender"],
-    ["ecProfile","profile"],
-    ["ecPersonality","personality"],
      ["ecPrompt","prompt"],
-     ["ecImage","image"]
+     ["ecImage","image"],
+     ["ecSticker","sticker"]
   ]){
     $(id).value=c[key]||"";
   }
+
+  /* まだ新しい欄が保存されていない子は、今までの文章を
+     容姿・性格/詳細に入れて開く。編集した分だけ下書きに残る。 */
+  c.sections=getProfileSections(c);
+  $("ecAppearance").value=c.sections.appearance;
+  $("ecPersonality").value=c.sections.personality;
+  $("ecToUser").value=c.sections.toUser;
+  $("ecBehind").value=c.sections.behind;
+  $("ecOther").value=c.sections.other;
 
   $("ecFile").value="";
 
@@ -8654,6 +11010,14 @@ function openCharacterEditor(index){
     "ecPreview",
     pendingURL(`char:${c.id}`)||
     c.image
+  );
+
+  $("ecStickerFile").value="";
+
+  setPreview(
+    "ecStickerPreview",
+    pendingURL(`sticker:${c.id}`)||
+    c.sticker
   );
 
   $("editCharacterScroll").scrollTop=0;
@@ -8698,13 +11062,69 @@ for(const [id,key] of [
      ["ecHeight","height"],
   ["ecBirthday","birthday"],
   ["ecGender","gender"],
-  ["ecProfile","profile"],
-  ["ecPersonality","personality"],
      ["ecPrompt","prompt"],
-     ["ecImage","image"]
+     ["ecImage","image"],
+     ["ecSticker","sticker"]
 ]){
   bindField(id,getEditedCharacter,key);
 }
+
+/* PROFILEの5欄は下書きの sections に入れる */
+for(const [id,key] of [
+  ["ecAppearance","appearance"],
+  ["ecPersonality","personality"],
+  ["ecToUser","toUser"],
+  ["ecBehind","behind"],
+  ["ecOther","other"]
+]){
+  $(id).addEventListener("input",()=>{
+    const target=getEditedCharacter();
+    if(!target)return;
+    if(!target.sections){
+      target.sections=getProfileSections(target);
+    }
+    target.sections[key]=$(id).value;
+  });
+}
+
+$("ecStickerFile").addEventListener("change",e=>{
+  const c=getEditedCharacter();
+
+  if(c){
+    displayFile(
+      e.target.files[0],
+      `sticker:${c.id}`,
+      "ecStickerPreview"
+    );
+  }
+});
+
+$("ecSticker").addEventListener("input",()=>{
+  const c=getEditedCharacter();
+  if(!c)return;
+
+  pendingImages.delete(`sticker:${c.id}`);
+
+  setPreview(
+    "ecStickerPreview",
+    $("ecSticker").value
+  );
+});
+
+$("ecClearSticker").addEventListener(
+  "click",
+  ()=>{
+    const c=getEditedCharacter();
+    if(!c)return;
+
+    c.sticker="";
+    pendingImages.delete(`sticker:${c.id}`);
+
+    $("ecSticker").value="";
+    $("ecStickerFile").value="";
+    setPreview("ecStickerPreview","");
+  }
+);
 
 $("ecFile").addEventListener("change",e=>{
   const c=getEditedCharacter();
@@ -8771,21 +11191,7 @@ $("epNewCharacter").addEventListener(
 
 $("newPlotBtn").addEventListener(
   "click",
-  ()=>{
-    draftPlots.push({
-      id:makeID(),
-      title:"新しいプロット",
-      image:"",
-      intro:"",
-      description:"",
-      tags:[],
-      characters:[]
-    });
-
-    openPlotEditor(
-      draftPlots.length-1
-    );
-  }
+  createNewPlot
 );
 
 $("adminNotices").addEventListener(
@@ -8843,6 +11249,28 @@ for(const id of [
     if(e.key==="Enter")loginAdmin();
   });
 }
+
+$("settingsAdminLoginBtn").addEventListener(
+  "click",
+  loginAdminFromSettings
+);
+
+for(const id of [
+  "settingsAdminEmail",
+  "settingsAdminPassword"
+]){
+  $(id).addEventListener("keydown",e=>{
+    if(e.key==="Enter")loginAdminFromSettings();
+  });
+}
+
+$("settingsAdminLogoutBtn").addEventListener(
+  "click",
+  async()=>{
+    await logoutAdmin();
+    syncSettingsLogin();
+  }
+);
 
 $("adminLogoutBtn").addEventListener(
   "click",
@@ -9009,6 +11437,153 @@ async function prepareImage(file){
   }finally{
     URL.revokeObjectURL(src);
   }
+}
+
+/* ギャラリー用：容量を抑えるため、必ず小さくして保存する。
+   GIF（アニメーション）は8MB以下ならそのまま。 */
+async function prepareGalleryImage(file){
+  const MiB=1024*1024;
+
+  if(file.size>30*MiB){
+    throw new Error(
+      "30MB以下の画像を選んでください。"
+    );
+  }
+
+  const supported={
+    "image/png":"png",
+    "image/jpeg":"jpg",
+    "image/webp":"webp",
+    "image/gif":"gif",
+    "image/avif":"avif"
+  };
+
+  if(!supported[file.type]){
+    throw new Error(
+      "対応していない画像形式です。"
+    );
+  }
+
+  if(file.type==="image/gif"&&file.size<=8*MiB){
+    return {
+      blob:file,
+      extension:"gif",
+      contentType:"image/gif"
+    };
+  }
+
+  const src=URL.createObjectURL(file);
+
+  try{
+    const img=new Image();
+    img.src=src;
+
+    try{
+      await img.decode();
+    }catch(_){
+      throw new Error(
+        "画像を開けませんでした。PNGかJPEGで選び直してください。"
+      );
+    }
+
+    const maxSide=Math.max(
+      img.naturalWidth,
+      img.naturalHeight
+    );
+
+    if(!maxSide){
+      throw new Error(
+        "画像サイズを読み取れませんでした。"
+      );
+    }
+
+    const scale=Math.min(
+      1,
+      1600/maxSide
+    );
+
+    const canvas=document.createElement("canvas");
+
+    canvas.width=Math.max(
+      1,
+      Math.round(img.naturalWidth*scale)
+    );
+
+    canvas.height=Math.max(
+      1,
+      Math.round(img.naturalHeight*scale)
+    );
+
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+    const blob=await new Promise((resolve,reject)=>{
+      canvas.toBlob(
+        b=>b
+          ?resolve(b)
+          :reject(new Error("画像の圧縮に失敗しました。")),
+        "image/webp",
+        0.85
+      );
+    });
+
+    return {
+      blob,
+      extension:"webp",
+      contentType:"image/webp"
+    };
+  }finally{
+    URL.revokeObjectURL(src);
+  }
+}
+
+async function uploadPrepared(prepared,prefix,id){
+  checkDB();
+
+  const safeID=String(id||"").replace(
+    /[^a-zA-Z0-9_-]/g,""
+  );
+
+  const filename=
+    `${prefix}/${safeID}_${Date.now()}_`+
+    `${Math.random().toString(36).slice(2,9)}.`+
+    prepared.extension;
+
+  const result=await db.storage
+    .from(STORAGE_BUCKET)
+    .upload(
+      filename,
+      prepared.blob,
+      {
+        contentType:prepared.contentType,
+        cacheControl:"3600",
+        upsert:false
+      }
+    );
+
+  if(result.error){
+    throw new Error(
+      "画像アップロード失敗："+result.error.message
+    );
+  }
+
+  const url=db.storage
+    .from(STORAGE_BUCKET)
+    .getPublicUrl(filename)
+    .data?.publicUrl;
+
+  if(!url){
+    throw new Error(
+      "画像の公開URLを取得できませんでした。"
+    );
+  }
+
+  return url;
+}
+
+async function uploadGalleryImage(file,id){
+  const prepared=await prepareGalleryImage(file);
+  return uploadPrepared(prepared,"gallery",id);
 }
 
 async function uploadImage(file,prefix,id){
@@ -9559,6 +12134,10 @@ async function publishPlots(){
     try{
       await saveCharacterRuby(clean);
       await saveCharacterGender(clean);
+      await saveCharacterStickers(clean);
+      await saveCharacterGalleries(clean);
+      await saveCharacterProfileSections(clean);
+      await saveCharacterTalk(clean);
     }catch(error){
       console.warn(
         "フリガナ保存エラー:",
@@ -10311,19 +12890,41 @@ restoreAdminSession();
   var myName='';
   try{ myName=localStorage.getItem(NAME_KEY)||''; }catch(e){}
   if(myName){ nameInput.value=myName; nameNote.textContent='「'+myName+'」で登録されるよ'; }
+  var DUP_WARN_KEY='nituDupWarnOff';
+  var dupModal=document.getElementById('gmDupModal'),dupClose=document.getElementById('gmDupClose'),dupNoMore=document.getElementById('gmDupNoMore');
+  var pendingName='';
+  function dupWarnOff(){
+    try{ return localStorage.getItem(DUP_WARN_KEY)==='1'; }catch(e){ return false; }
+  }
+  function saveName(candidate){
+    myName=candidate;
+    try{ localStorage.setItem(NAME_KEY,myName); }catch(e){}
+    nameNote.textContent='「'+myName+'」で登録されるよ';
+  }
+  if(dupClose) dupClose.addEventListener('click',function(){
+    if(dupModal) dupModal.hidden=true;
+    if(dupNoMore&&dupNoMore.checked){
+      try{ localStorage.setItem(DUP_WARN_KEY,'1'); }catch(e){}
+    }
+    if(pendingName){
+      var name=pendingName;
+      pendingName='';
+      saveName(name);
+    }
+  });
   nameSave.addEventListener('click', async function(){
     var candidate=nameInput.value.trim().slice(0,10);
     if(!candidate){
       myName='';
       try{ localStorage.removeItem(NAME_KEY); }catch(e){}
-      nameNote.textContent='名前を保存すると、ゲームオーバーでランキングに登録されるよ';
+      nameNote.textContent='名前を保存しておくと、ゲームオーバー時にその名前でランキングに登録されます。';
       return;
     }
     if(candidate===myName){
       nameNote.textContent='「'+myName+'」で登録されるよ';
       return;
     }
-    if(gdb){
+    if(gdb&&!dupWarnOff()){
       nameNote.textContent='名前を確認中…';
       try{
         var used=false;
@@ -10333,22 +12934,15 @@ restoreAdminSession();
           var sr=r1.data[0];
           used=!!(sr.author_token&&sr.author_token!==myToken);
         }
-        if(!used){
-          var r2=await gdb.from('game_comments').select('name,author_token').eq('name',candidate).limit(20);
-          if(r2.error) r2=await gdb.from('game_comments').select('name').eq('name',candidate).limit(1);
-          if(r2.data&&r2.data.length){
-            used=r2.data.some(function(row){ return !row.author_token||!myToken||row.author_token!==myToken; });
-          }
-        }
         if(used){
-          nameNote.textContent='その名前は使用済みです。使用済みの名前のためランキングに載りません';
+          pendingName=candidate;
+          nameNote.textContent='「'+candidate+'」で登録されるよ';
+          if(dupModal) dupModal.hidden=false;
           return;
         }
       }catch(e){}
     }
-    myName=candidate;
-    try{ localStorage.setItem(NAME_KEY,myName); }catch(e){}
-    nameNote.textContent='「'+myName+'」で登録されるよ';
+    saveName(candidate);
   });
 
   function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -10365,12 +12959,6 @@ restoreAdminSession();
         rankEl.innerHTML=rows.map(function(e,i){return '<li><b'+(e.is_admin?' class="gc-admin-name"':'')+'>'+esc(e.name||'???')+'</b> — '+e.score+' PTS / '+e.dist+'m</li>'}).join('');
       }
       rankNote.textContent='';
-      try{
-        if(localStorage.getItem('nituRankBlocked')){
-          localStorage.removeItem('nituRankBlocked');
-          rankNote.textContent='使用済みの名前のためランキングに載りませんでした';
-        }
-      }catch(e){}
     }catch(e){
       rankEl.innerHTML='';
       rankNote.textContent='ランキングは準備中です';
@@ -10394,10 +12982,6 @@ restoreAdminSession();
         if(ins.error) await gdb.from('game_scores').insert({name:myName,score:sc,dist:d});
         rankNote.textContent='ランキングに登録したよ！';
         loadRanking();
-        return;
-      }
-      if(row.author_token&&row.author_token!==myToken){
-        try{ localStorage.setItem('nituRankBlocked','1'); }catch(e){}
         return;
       }
       var better=sc>row.score||(sc===row.score&&d>row.dist);
