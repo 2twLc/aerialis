@@ -661,6 +661,9 @@ a:focus-visible{
 .profile-cover img{object-fit:cover}
 
 /* CHARACTER STICKER (詳細画像の右下・ふわふわ) */
+/* キャラ詳細のスクロール枠の上だけ余白を広げる。
+   ステッカーを肖像の上に置いた時に、枠の上端で切れないようにする。 */
+#characterScroll{padding-top:64px}
 .char-sticker{
   position:absolute;z-index:3;
   right:4%;bottom:4%;
@@ -3844,7 +3847,7 @@ img{filter:none}
     <div class="admin-panel">
       <h3>LINKS</h3>
 
-      <button class="panel-toggle" id="linkListToggle" type="button">
+      <button class="panel-toggle admin-hidden" id="linkListToggle" type="button" data-admin-only data-no-toggle>
         <span class="panel-toggle-label" id="linkListToggleLabel">リンク一覧｜開く</span>
         <span class="pt-arrow" id="linkListToggleArrow">▽</span>
       </button>
@@ -4631,8 +4634,18 @@ function attachSticker(cover,imagePath,charId){
         Math.max(-w+40,origLeft+dx),
         coverRect.width-40
       );
+      /* 上はスクロール枠の上端より上に出さない。
+         ↻のつまみとふわふわの分も少し残す。 */
+      let topMin=-h+40;
+      const scroller=stage.closest(".inner-scroll");
+      if(scroller){
+        const topEdge=
+          scroller.getBoundingClientRect().top-
+          coverRect.top;
+        topMin=Math.max(topMin,topEdge+24);
+      }
       const top=Math.min(
-        Math.max(-h+40,origTop+dy),
+        Math.max(topMin,origTop+dy),
         coverRect.height-40
       );
 
@@ -10390,6 +10403,12 @@ function syncLinkListToggle(){
   const arrow=$("linkListToggleArrow");
   if(!wrap||!label||!arrow)return;
 
+  /* ログインしていない時は一覧を閉じるボタンが無いので、
+     一覧は開いたままにする。 */
+  if(!adminUser){
+    wrap.classList.remove("link-list-closed");
+  }
+
   const closed=
     wrap.classList.contains("link-list-closed");
 
@@ -11062,6 +11081,13 @@ function setAdminView(logged){
       !logged
     );
   });
+
+  /* ログインしていない時はリンク一覧の開閉ボタンを隠す代わりに、
+     一覧は開いたままにする。 */
+  const linkWrap=$("linkListWrap");
+  if(linkWrap&&!logged){
+    linkWrap.classList.remove("link-list-closed");
+  }
 
   /* ログイン/ログアウトで公開画面のその場編集ボタンを出し入れする */
   if(typeof refreshInlineAdmin==="function"){
