@@ -712,7 +712,7 @@ a:focus-visible{
 .char-sticker{
   position:absolute;z-index:3;
   right:4%;bottom:4%;
-  width:clamp(96px,42%,210px);
+  width:calc(clamp(96px,42%,210px)*var(--sticker-scale,1));
   aspect-ratio:1;border:0;background:none;
   padding:0;cursor:pointer;
   touch-action:none;
@@ -1735,6 +1735,8 @@ img{
 .admin-panel.panel-closed{padding-top:10px;padding-bottom:10px}
 .admin-panel.panel-closed>*:not(.panel-toggle){display:none!important}
 .admin-panel.panel-closed .panel-toggle{border-bottom:0;margin-bottom:0;padding-bottom:8px}
+#linkListWrap.link-list-closed{display:none}
+#eoProfileWrap.profile-closed{display:none}
 
 /* ===== v43 MONOCHROME THEME ===== */
 :root{
@@ -2259,6 +2261,7 @@ img{filter:none}
 
 /* ===== v123 ===== */
 .view-edit-btn{display:block;width:100%;margin:0 0 14px;padding:11px;border:2px solid #111;background:#111;color:#fff;font:700 13px "Noto Sans JP",sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+.view-edit-btn .panel-toggle{display:none!important}
 
 /* ===== v124 ===== */
 .plot-group-title{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;-webkit-user-select:none;background:#fff;border:2px solid #111;border-left:5px solid #111;box-shadow:4px 4px 0 #000;padding:14px 12px;margin:16px 0 6px}
@@ -2487,7 +2490,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="plotsScroll">
-    <div class="admin-panel admin-hidden panel-closed" data-admin-only="1">
+    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
 
       <h3 class="admin-anchor" id="anchorPlots">PLOT MANAGER</h3>
       <p class="admin-note">
@@ -2516,7 +2519,7 @@ img{filter:none}
       </p>
     </div>
 
-    <div class="admin-panel admin-hidden panel-closed" data-admin-only="1">
+    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
       <h3 class="admin-anchor" id="anchorOCs">OC MANAGER</h3>
       <p class="admin-note">
         OC（プロットに属さないキャラ）の追加・編集です。
@@ -2585,7 +2588,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="novelsScroll">
-    <div class="admin-panel admin-hidden panel-closed" data-admin-only="1">
+    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
 
       <h3 class="admin-anchor" id="anchorNovels">NOVEL MANAGER</h3>
       <p class="admin-note">
@@ -2645,7 +2648,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="novelViewScroll">
-    <button type="button" class="view-edit-btn admin-hidden" id="novelViewEditBtn" data-admin-only>編集</button>
+    <button type="button" class="view-edit-btn admin-hidden" id="novelViewEditBtn" data-admin-only data-no-toggle>編集</button>
     <div class="page-kicker" id="novelViewPlot">
       NOVEL
     </div>
@@ -2683,7 +2686,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="plotViewScroll">
-    <button type="button" class="view-edit-btn admin-hidden" id="plotViewEditBtn" data-admin-only>編集</button>
+    <button type="button" class="view-edit-btn admin-hidden" id="plotViewEditBtn" data-admin-only data-no-toggle>編集</button>
     <div class="page-kicker" id="selectedPlotCode">
       PLOT / 01
     </div>
@@ -2732,7 +2735,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="characterScroll">
-    <button type="button" class="view-edit-btn admin-hidden" id="characterEditBtn" data-admin-only>編集</button>
+    <button type="button" class="view-edit-btn admin-hidden" id="characterEditBtn" data-admin-only data-no-toggle>編集</button>
     <div class="page-kicker">
       CHARACTER FILE / <span id="characterNumber">01</span>
     </div>
@@ -2829,7 +2832,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="qaScroll">
-    <div class="admin-panel admin-hidden panel-closed" data-admin-only="1">
+    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
 
       <h3 class="admin-anchor" id="anchorWavebox">MOND SETTINGS</h3>
 
@@ -3663,6 +3666,12 @@ img{filter:none}
         <input id="ecFxColor" class="fx-color" type="color" value="#FF6EC7">
       </label>
 
+      <label class="admin-field">
+        ステッカーの大きさ
+        <input id="ecStickerSize" type="range" min="50" max="200" step="10" value="100">
+        <span id="ecStickerSizeLabel">100%</span>
+      </label>
+
       <div class="admin-actions">
         <button class="admin-btn secondary"
           id="ecClearSticker" type="button">
@@ -3717,6 +3726,11 @@ img{filter:none}
     <h2 class="page-title">EDIT OC</h2>
 
     <div class="admin-panel">
+      <button class="panel-toggle" id="eoProfileToggle" type="button">
+        <span class="panel-toggle-label" id="eoProfileToggleLabel">プロフィール｜閉じる</span>
+        <span class="pt-arrow" id="eoProfileToggleArrow">△</span>
+      </button>
+      <div id="eoProfileWrap">
       <label class="admin-field">
         キャラクター名
         <input id="eoName" type="text">
@@ -3783,6 +3797,7 @@ img{filter:none}
         その他
         <textarea id="eoOther" rows="6"></textarea>
       </label>
+      </div>
       <label class="admin-field">
         プロンプト（コピー用）
         <textarea id="eoPrompt" rows="4" placeholder="詳細画面に表示される、コピーできるプロンプト"></textarea>
@@ -3839,6 +3854,12 @@ img{filter:none}
       <label class="admin-field">
         エフェクトの色
         <input id="eoFxColor" class="fx-color" type="color" value="#FF6EC7">
+      </label>
+
+      <label class="admin-field">
+        ステッカーの大きさ
+        <input id="eoStickerSize" type="range" min="50" max="200" step="10" value="100">
+        <span id="eoStickerSizeLabel">100%</span>
       </label>
 
       <div class="admin-actions">
@@ -3933,35 +3954,6 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="settingsScroll">
-    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
-
-      <h3 class="admin-anchor">MANAGE</h3>
-      <p class="admin-note">
-        各ページの編集欄へ直接移動します。
-      </p>
-
-      <button class="settings-row" type="button" data-admin-goto="anchorPlots">
-        <span>プロット管理<small>PLOT MANAGER</small></span>
-        <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
-      </button>
-      <button class="settings-row" type="button" data-admin-goto="anchorNovels">
-        <span>小説管理<small>NOVEL MANAGER</small></span>
-        <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
-      </button>
-      <button class="settings-row" type="button" data-admin-goto="anchorQA">
-        <span>Q&A管理<small>Q&A MANAGER</small></span>
-        <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
-      </button>
-      <button class="settings-row" type="button" data-admin-goto="anchorGuidelines">
-        <span>ガイドライン編集<small>GUIDELINES</small></span>
-        <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
-      </button>
-      <button class="settings-row" type="button" data-admin-goto="anchorNotices">
-        <span>お知らせ編集<small>ANNOUNCEMENTS</small></span>
-        <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
-      </button>
-    </div>
-
     <div class="admin-panel admin-hidden panel-closed" data-admin-only="1">
 
       <h3 class="admin-anchor" id="anchorNotices">ANNOUNCEMENTS / お知らせ</h3>
@@ -4004,7 +3996,13 @@ img{filter:none}
     <div class="admin-panel">
       <h3>LINKS</h3>
 
-      <div id="linkList"></div>
+      <button class="panel-toggle" id="linkListToggle" type="button">
+        <span class="panel-toggle-label" id="linkListToggleLabel">リンク一覧｜開く</span>
+        <span class="pt-arrow" id="linkListToggleArrow">▽</span>
+      </button>
+      <div id="linkListWrap" class="link-list-closed">
+        <div id="linkList"></div>
+      </div>
 
       <div id="linkEditor" class="admin-hidden">
         <label class="admin-field">
@@ -4061,46 +4059,6 @@ img{filter:none}
         <span>GUIDELINES<small>SITE GUIDELINES</small></span>
         <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
       </button>
-    </div>
-
-    <div class="admin-panel" id="settingsLoginPanel">
-      <h3>LOGIN</h3>
-      <p class="admin-note">
-        管理者ログインです。ここから入ると編集できます。
-      </p>
-
-      <label class="admin-field">
-        EMAIL
-        <input id="settingsAdminEmail"
-          type="email"
-          autocomplete="username"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="メールアドレス">
-      </label>
-
-      <label class="admin-field">
-        PASSWORD
-        <input id="settingsAdminPassword"
-          type="password"
-          autocomplete="current-password"
-          placeholder="パスワード">
-      </label>
-
-      <div class="admin-actions">
-        <button class="admin-btn"
-          id="settingsAdminLoginBtn" type="button">
-          認証して編集
-        </button>
-        <button class="admin-btn secondary admin-hidden"
-          id="settingsAdminLogoutBtn" type="button">
-          ログアウト
-        </button>
-      </div>
-
-      <p class="admin-status"
-        id="settingsLoginStatus"
-        role="status"></p>
     </div>
 </main>
 </section>
@@ -4483,6 +4441,7 @@ function normalizedPlots(items){
       gender:String(c.gender||""),
       sticker:String(c.sticker||""),
       fx:normalizeStickerFx(c.fx),
+      stickerSize:normalizeStickerSize(c.stickerSize),
       sections:c.sections&&typeof c.sections==="object"
         ?normalizeSections(c.sections)
         :null,
@@ -4892,8 +4851,6 @@ function stickerBurst(cover,btn,fx){
    離した時に角度が保存される。
    ポヨンは画像だけを動かすので、ふわふわの動きが止まらず戻りも滑らか。 */
 function attachSticker(cover,imagePath,charId){
-  if(!imagePath)return;
-
   /* ステッカーはカバーの親（.profile-cover-wrap）に置く。
      カバー自体は角丸の切り抜き（overflow:hidden）のまま、
      ステッカーだけ枠からはみ出して自由に置けるようにする。 */
@@ -4901,6 +4858,17 @@ function attachSticker(cover,imagePath,charId){
     &&cover.parentElement.classList.contains("profile-cover-wrap")
     ?cover.parentElement
     :cover;
+
+  /* 詳細を開くたびに呼ばれる。カバーは開くたびに作り直されるが
+     ステッカーの付いたラッパーは残るので、前に付けた分を消さないと
+     開くたびに増えて重なってしまう。 */
+  [...stage.children].forEach(el=>{
+    if(el.classList&&el.classList.contains("char-sticker")){
+      el.remove();
+    }
+  });
+
+  if(!imagePath)return;
 
   const btn=document.createElement("button");
   btn.type="button";
@@ -4924,6 +4892,14 @@ function attachSticker(cover,imagePath,charId){
 
   if(savedRot){
     btn.style.transform=`rotate(${savedRot}deg)`;
+  }
+
+  const savedSize=charId
+    ?normalizeStickerSize(characterStickerSizeMap[charId])
+    :1;
+
+  if(savedSize!==1){
+    btn.style.setProperty("--sticker-scale",savedSize);
   }
 
   const floater=document.createElement("span");
@@ -6747,6 +6723,7 @@ async function loadPublishedPlots(force=false){
     await refreshCharacterProfileSections();
     await refreshCharacterTalk();
     await refreshCharacterStickerFx();
+    await refreshCharacterStickerSize();
     const signature=remoteSignature(rows);
 
     latestRemoteRows=rows;
@@ -6815,6 +6792,8 @@ async function loadPublishedPlots(force=false){
     applyTalkToOCs();
     applyStickerFxToPlots(newPlots);
     applyStickerFxToOCs();
+    applyStickerSizeToPlots(newPlots);
+    applyStickerSizeToOCs();
 
     const plotSig=JSON.stringify(newPlots);
     const noticeSig=JSON.stringify(newNotices);
@@ -8366,6 +8345,125 @@ async function saveStickerFxAngle(charId,angle){
   characterStickerFxMap=map;
 }
 
+/* CHARACTER STICKER SIZE VIA SITE SETTINGS
+   (ステッカーの大きさ。キャラID→倍率。1が標準で、0.5〜2。
+   1のキャラは保存しない。) */
+let characterStickerSizeMap={};
+let stickerSizeLoadPromise=null;
+
+function normalizeStickerSize(v){
+  const n=Number(v);
+  if(!Number.isFinite(n))return 1;
+  return Math.min(2,Math.max(0.5,n));
+}
+
+async function loadCharacterStickerSize(){
+  checkDB();
+
+  const {data,error}=await db
+    .from(SETTINGS_TABLE)
+    .select("value")
+    .eq("key","character_sticker_size")
+    .maybeSingle();
+
+  if(error)throw error;
+
+  let parsed={};
+
+  try{
+    parsed=JSON.parse(data?.value||"{}")||{};
+  }catch(_){
+    parsed={};
+  }
+
+  if(
+    typeof parsed!=="object"||
+    Array.isArray(parsed)
+  ){
+    parsed={};
+  }
+
+  characterStickerSizeMap=parsed;
+  return characterStickerSizeMap;
+}
+
+function refreshCharacterStickerSize(){
+  if(stickerSizeLoadPromise){
+    return stickerSizeLoadPromise;
+  }
+
+  stickerSizeLoadPromise=loadCharacterStickerSize()
+    .catch(error=>{
+      console.warn(
+        "ステッカーの大きさ取得エラー:",
+        error.message
+      );
+    })
+    .finally(()=>{
+      stickerSizeLoadPromise=null;
+    });
+
+  return stickerSizeLoadPromise;
+}
+
+function applyStickerSizeToPlots(plots){
+  for(const p of plots){
+    for(const c of p.characters){
+      c.stickerSize=normalizeStickerSize(
+        characterStickerSizeMap[c.id]
+      );
+    }
+  }
+}
+
+function applyStickerSizeToOCs(){
+  for(const c of OC_DATA){
+    c.stickerSize=normalizeStickerSize(
+      characterStickerSizeMap[c.id]
+    );
+  }
+}
+
+async function saveCharacterStickerSize(plots,ocs){
+  const map={...characterStickerSizeMap};
+
+  const put=(id,size)=>{
+    const n=normalizeStickerSize(size);
+
+    if(n===1){
+      delete map[id];
+    }else{
+      map[id]=n;
+    }
+  };
+
+  for(const p of (plots||[])){
+    for(const c of (p.characters||[])){
+      put(c.id,c.stickerSize);
+    }
+  }
+
+  for(const c of (ocs||[])){
+    put(c.id,c.stickerSize);
+  }
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_sticker_size",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterStickerSizeMap=map;
+}
+
 /* GUIDELINES VIA SITE SETTINGS */
 const DEFAULT_GUIDELINES=
 `このサイトについて
@@ -8895,6 +8993,8 @@ async function loadOCCharacters(){
   applyTalkToOCs();
   await refreshCharacterStickerFx();
   applyStickerFxToOCs();
+  await refreshCharacterStickerSize();
+  applyStickerSizeToOCs();
 
   renderAllCharacters();
   renderAdminOCs();
@@ -9708,6 +9808,9 @@ function openOCEditor(index){
   const eoFx=normalizeStickerFx(c?c.fx:null)||DEFAULT_STICKER_FX;
   $("eoFxType").value=eoFx.type;
   $("eoFxColor").value=eoFx.color;
+  const eoSize=normalizeStickerSize(c?c.stickerSize:null);
+  $("eoStickerSize").value=Math.round(eoSize*100);
+  $("eoStickerSizeLabel").textContent=Math.round(eoSize*100)+"%";
   $("eoDeleteOC").style.display=c?"":"none";
   adminMessage("eoSaveStatus","");
 
@@ -9728,6 +9831,25 @@ $("eoClearImage").addEventListener(
     setPreview("eoPreview","");
   }
 );
+
+function syncEOProfileToggle(){
+  const wrap=$("eoProfileWrap");
+  const label=$("eoProfileToggleLabel");
+  const arrow=$("eoProfileToggleArrow");
+  if(!wrap||!label||!arrow)return;
+
+  const closed=
+    wrap.classList.contains("profile-closed");
+
+  label.textContent=
+    "プロフィール｜"+(closed?"開く":"閉じる");
+  arrow.textContent=closed?"▽":"△";
+}
+
+$("eoProfileToggle").addEventListener("click",()=>{
+  $("eoProfileWrap").classList.toggle("profile-closed");
+  syncEOProfileToggle();
+});
 
 $("eoFile").addEventListener(
   "change",
@@ -9752,6 +9874,14 @@ $("eoStickerFile").addEventListener(
         URL.createObjectURL(file)
       );
     }
+  }
+);
+
+$("eoStickerSize").addEventListener(
+  "input",
+  ()=>{
+    $("eoStickerSizeLabel").textContent=
+      $("eoStickerSize").value+"%";
   }
 );
 
@@ -9826,7 +9956,10 @@ $("eoSaveOC").addEventListener(
           color:$("eoFxColor").value,
           angle:(normalizeStickerFx(characterStickerFxMap[id])
             ||DEFAULT_STICKER_FX).angle
-        })
+        }),
+        stickerSize:normalizeStickerSize(
+          Number($("eoStickerSize").value)/100
+        )
       };
 
       const {error}=await db
@@ -9870,6 +10003,7 @@ $("eoSaveOC").addEventListener(
         await saveCharacterProfileSections(draftPlots,OC_DATA);
         await saveCharacterTalk(draftPlots,OC_DATA);
         await saveCharacterStickerFx(draftPlots,OC_DATA);
+        await saveCharacterStickerSize(draftPlots,OC_DATA);
       }catch(error){
         console.warn(
           "ステッカー保存エラー:",
@@ -10550,6 +10684,21 @@ $("enDeleteNovel").addEventListener(
   }
 );
 
+function syncLinkListToggle(){
+  const wrap=$("linkListWrap");
+  const label=$("linkListToggleLabel");
+  const arrow=$("linkListToggleArrow");
+  if(!wrap||!label||!arrow)return;
+
+  const closed=
+    wrap.classList.contains("link-list-closed");
+
+  label.textContent=
+    "リンク一覧（"+siteLinks.length+"件）｜"+
+    (closed?"開く":"閉じる");
+  arrow.textContent=closed?"▽":"△";
+}
+
 function renderSiteLinks(){
   const list=$("linkList");
   if(!list)return;
@@ -10682,6 +10831,8 @@ function renderSiteLinks(){
       homeList.appendChild(a);
     });
   }
+
+  syncLinkListToggle();
 }
 
 async function saveSiteLinks(){
@@ -10778,13 +10929,17 @@ $("linkSaveBtn").addEventListener(
   saveSiteLinks
 );
 
+$("linkListToggle").addEventListener("click",()=>{
+  $("linkListWrap").classList.toggle("link-list-closed");
+  syncLinkListToggle();
+});
+
 /* SETTINGS NAVIGATION */
 $("openSettings").addEventListener("click",()=>{
   $("settingsScroll").scrollTop=0;
   changeScreen("settings");
   refreshSiteLinks();
   renderSiteLinks();
-  syncSettingsLogin();
 });
 
 document.querySelectorAll("[data-goto]")
@@ -11080,6 +11235,7 @@ async function saveCurrentPlot(){
       await saveCharacterProfileSections(draftPlots,OC_DATA);
       await saveCharacterTalk(draftPlots,OC_DATA);
       await saveCharacterStickerFx(draftPlots,OC_DATA);
+      await saveCharacterStickerSize(draftPlots,OC_DATA);
     }catch(error){
       console.warn(
         "フリガナ保存エラー:",
@@ -11205,10 +11361,6 @@ function setAdminView(logged){
       !logged
     );
   });
-
-  if(typeof syncSettingsLogin==="function"){
-    syncSettingsLogin();
-  }
 
   /* ログイン/ログアウトで公開画面のその場編集ボタンを出し入れする */
   if(typeof refreshInlineAdmin==="function"){
@@ -11424,48 +11576,6 @@ async function loginAdmin(){
     button.disabled=false;
     $("adminPassword").value="";
   }
-}
-
-/* SETTINGS LOGIN (歯車画面の下のログイン欄) */
-function syncSettingsLogin(){
-  const status=$("settingsLoginStatus");
-  if(!status)return;
-
-  const logged=!!adminUser;
-
-  $("settingsAdminLoginBtn").classList.toggle(
-    "admin-hidden",
-    logged
-  );
-  $("settingsAdminLogoutBtn").classList.toggle(
-    "admin-hidden",
-    !logged
-  );
-
-  status.textContent=logged
-    ?"ログイン中です。"
-    :"";
-}
-
-async function loginAdminFromSettings(){
-  $("adminEmail").value=
-    $("settingsAdminEmail").value;
-  $("adminPassword").value=
-    $("settingsAdminPassword").value;
-
-  await loginAdmin();
-
-  const status=$("settingsLoginStatus");
-  if(status){
-    status.textContent=
-      $("loginStatus").textContent||
-      (adminUser?"ログイン中です。":"");
-  }
-
-  $("settingsAdminEmail").value="";
-  $("settingsAdminPassword").value="";
-
-  syncSettingsLogin();
 }
 
 async function restoreAdminSession(){
@@ -11781,6 +11891,9 @@ function openCharacterEditor(index){
   const ecFx=normalizeStickerFx(c.fx)||DEFAULT_STICKER_FX;
   $("ecFxType").value=ecFx.type;
   $("ecFxColor").value=ecFx.color;
+  const ecSize=normalizeStickerSize(c.stickerSize);
+  $("ecStickerSize").value=Math.round(ecSize*100);
+  $("ecStickerSizeLabel").textContent=Math.round(ecSize*100)+"%";
 
   $("editCharacterScroll").scrollTop=0;
   changeScreen("editCharacter");
@@ -11885,6 +11998,17 @@ for(const id of ["ecFxType","ecFxColor"]){
     });
   });
 }
+
+$("ecStickerSize").addEventListener("input",()=>{
+  const c=getEditedCharacter();
+  if(!c)return;
+
+  c.stickerSize=normalizeStickerSize(
+    Number($("ecStickerSize").value)/100
+  );
+  $("ecStickerSizeLabel").textContent=
+    $("ecStickerSize").value+"%";
+});
 
 $("ecClearSticker").addEventListener(
   "click",
@@ -12024,28 +12148,6 @@ for(const id of [
     if(e.key==="Enter")loginAdmin();
   });
 }
-
-$("settingsAdminLoginBtn").addEventListener(
-  "click",
-  loginAdminFromSettings
-);
-
-for(const id of [
-  "settingsAdminEmail",
-  "settingsAdminPassword"
-]){
-  $(id).addEventListener("keydown",e=>{
-    if(e.key==="Enter")loginAdminFromSettings();
-  });
-}
-
-$("settingsAdminLogoutBtn").addEventListener(
-  "click",
-  async()=>{
-    await logoutAdmin();
-    syncSettingsLogin();
-  }
-);
 
 $("adminLogoutBtn").addEventListener(
   "click",
@@ -12914,6 +13016,7 @@ async function publishPlots(){
       await saveCharacterProfileSections(clean);
       await saveCharacterTalk(clean);
       await saveCharacterStickerFx(clean);
+      await saveCharacterStickerSize(clean);
     }catch(error){
       console.warn(
         "フリガナ保存エラー:",
