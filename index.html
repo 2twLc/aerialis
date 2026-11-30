@@ -661,9 +661,10 @@ a:focus-visible{
 .profile-cover img{object-fit:cover}
 
 /* CHARACTER STICKER (詳細画像の右下・ふわふわ) */
-/* キャラ詳細のスクロール枠の上だけ余白を広げる。
-   ステッカーを肖像の上に置いた時に、枠の上端で切れないようにする。 */
-#characterScroll{padding-top:64px}
+/* キャラ詳細のスクロール枠は画面の上端まで広げる。
+   中身の位置は変わらないように上の余白で調整する。
+   ステッカーを上に置いた時に、時計などに被せても表示されるようにする。 */
+#characterScroll{top:0;padding-top:calc(60px + var(--safe-top))}
 .char-sticker{
   position:absolute;z-index:3;
   right:4%;bottom:4%;
@@ -4634,15 +4635,16 @@ function attachSticker(cover,imagePath,charId){
         Math.max(-w+40,origLeft+dx),
         coverRect.width-40
       );
-      /* 上はスクロール枠の上端より上に出さない。
-         ↻のつまみとふわふわの分も少し残す。 */
+      /* 上は画面の上端より上に出さない。
+         ↻のつまみとふわふわの分も少し残す。
+         時計などに被せてもいいので、枠の中に残す縛りは上だけ外す。 */
       let topMin=-h+40;
       const scroller=stage.closest(".inner-scroll");
       if(scroller){
         const topEdge=
           scroller.getBoundingClientRect().top-
           coverRect.top;
-        topMin=Math.max(topMin,topEdge+24);
+        topMin=topEdge+24;
       }
       const top=Math.min(
         Math.max(topMin,origTop+dy),
