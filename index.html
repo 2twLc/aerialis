@@ -277,54 +277,6 @@ a:focus-visible{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-50%,0,0)}
 }
-.update-panel{
-  position:absolute;z-index:7;
-  top:calc(106px + var(--safe-top));
-  left:7%;width:47%;max-width:280px;
-  height:min(
-    240px,
-    calc(43dvh - 130px - var(--safe-top))
-  );
-  padding:14px;
-  border:1px solid rgba(255,255,255,.88);
-  border-radius:12px;
-  background:rgba(255,255,255,.65);
-  box-shadow:0 12px 30px rgba(71,138,172,.08);
-  overflow:hidden;
-}
-.update-heading{
-  display:flex;align-items:center;gap:8px;
-  margin-bottom:10px;color:#307da7;
-  font:700 11px var(--orbit);
-  letter-spacing:.04em;white-space:nowrap;
-}
-.update-heading::before{
-  content:"";width:6px;height:6px;flex:none;
-  border-radius:50%;background:var(--pink);
-}
-.update-list{
-  height:calc(100% - 27px);
-  overflow-y:auto;overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;
-  touch-action:pan-y;scrollbar-width:none;
-}
-.update-list::-webkit-scrollbar{display:none}
-.update-item{
-  padding:9px 0 11px;
-  border-top:1px solid rgba(92,165,202,.22);
-}
-.update-date{
-  display:block;color:#6d9ab3;
-  font:700 11px var(--raj);letter-spacing:.06em;
-}
-.update-text{
-  display:block;margin-top:3px;color:#355e74;
-  font:500 12px/1.5 var(--jp);
-  overflow-wrap:anywhere;
-}
-#home.active .update-panel{
-  animation:contentIn .75s both;
-}
 .home-mascot{
   position:absolute;z-index:6;
   right:2.5%;top:17.3%;
@@ -486,11 +438,11 @@ a:focus-visible{
   position:absolute;z-index:4;
   top:calc(111px + var(--safe-top));
   bottom:calc(18px + var(--safe-bottom));
-  left:7%;right:7%;overflow-y:auto;
+  left:0;right:0;overflow-y:auto;
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
   touch-action:pan-y;
-  padding:2px 0 35px;
+  padding:2px 7% 35px;
   scrollbar-width:none;
 }
 .inner-scroll::-webkit-scrollbar{display:none}
@@ -871,7 +823,6 @@ a:focus-visible{
 .profile-fields{
   display:grid;grid-template-columns:1fr 1fr;
   gap:12px;margin:17px 0;padding-top:16px;
-  border-top:1px solid #e0eff7;
 }
 .profile-field{min-width:0}
 .profile-field dt{
@@ -1554,7 +1505,6 @@ a:focus-visible{
   .wave-logo.small{width:39px;height:26px}
   .site-brand strong{font-size:12px}
   .live-clock{font-size:11px;letter-spacing:0}
-  .update-panel{width:48%;padding:11px}
   .plot-grid,.character-grid{gap:10px}
   .plot-card-info{padding:10px 9px}
 }
@@ -1564,13 +1514,6 @@ a:focus-visible{
   .notice-bar{
     top:calc(62px + var(--safe-top));
     height:31px;
-  }
-  .update-panel{
-    top:calc(103px + var(--safe-top));
-    height:min(
-      170px,
-      calc(42dvh - 122px - var(--safe-top))
-    );
   }
   .home-mascot{
     top:15%;width:clamp(160px,48vw,242px);
@@ -1594,23 +1537,13 @@ a:focus-visible{
     top:calc(58px + var(--safe-top));
     height:28px;
   }
-  .update-panel{
-    top:calc(86px + var(--safe-top));
-    height:min(
-      112px,
-      calc(37dvh - 102px - var(--safe-top))
-    );
-    padding:9px 11px;
-  }
-  .update-item{padding:4px 0}
-  .update-heading{margin-bottom:3px}
   .home-mascot{width:39vw;top:13%}
   .directory{top:37%;bottom:9%}
   .entry-title small{display:none}
 }
 @media(min-width:700px){
   .site-header,.site-footer,
-  .update-panel,.directory,.inner-scroll{
+  .directory,.inner-scroll{
     left:12%;right:12%;
   }
   .notice-bar{left:0;right:0}
@@ -1620,9 +1553,10 @@ a:focus-visible{
   .home-mascot{
     right:16%;width:min(31vw,310px);
   }
-  .update-panel{width:300px;max-width:300px}
   .inner-scroll{
-    max-width:780px;margin-inline:auto;
+    left:0;right:0;max-width:calc(780px + 24%);
+    margin-inline:auto;
+    padding-left:12%;padding-right:12%;
   }
   .plot-grid,.character-grid{gap:20px}
 }
@@ -1777,7 +1711,6 @@ img{
 #home .game-panel{order:4;margin:0 7%}
 #home .directory{order:5;margin:0 7%;display:flex;flex-direction:column;gap:10px;width:auto}
 #home .home-mascot{order:6;width:104px;margin:0 auto}
-#home .update-panel{order:7;margin:0 7%;width:auto;max-width:none;height:auto;background:transparent;border:1px solid #333;color:#d8d8d8}
 #home .site-footer{order:8;margin:0 7%;border-top:1px solid #2c2c2c;padding-top:12px;color:#8b8b8b}
 .admin-link{color:#fff}
 .home-title-sub{margin:0;font:16px "VT323",monospace;color:#8b8b8b;letter-spacing:.14em}
@@ -1794,10 +1727,6 @@ img{
 .entry-index{color:#8b8b8b;font-family:"VT323",monospace;font-size:15px}
 .entry-title strong{color:#fff;font-family:"DotGothic16",sans-serif}
 .entry-title small{color:#9a9a9a}
-.update-heading{color:#fff}
-.update-item{border-top-color:#333}
-.update-date{color:#8b8b8b}
-.update-text{color:#d8d8d8}
 /* content cards stay white files on black */
 .admin-panel,.plot-card,.character-card,.detail-paper,.profile-panel,.qa-intro-card,.qa-item,.novel-row{color:#191919}
 .plot-card-name{color:#191919}
@@ -1835,7 +1764,6 @@ img{
 /* ===== v44 NEW DESIGN PASS ===== */
 #home .directory{order:4}
 #home .home-mascot{order:5}
-#home .update-panel{order:6}
 #home .site-footer{order:7}
 #home .entry:active{background:#fff;color:#000}
 #home .entry:active .entry-title strong{color:#000}
@@ -1882,11 +1810,6 @@ img{filter:grayscale(1)}
 #home .entry:active .entry-title strong{color:#fff}
 #home .entry:active .entry-index,#home .entry:active .entry-title small{color:#bbb}
 #home .entry:active .entry-arrow{color:#fff}
-#home .update-panel{background:#fff;border:1.5px solid #000;color:#111;box-shadow:5px 5px 0 #000}
-.update-heading{color:#000}
-.update-item{border-top-color:#ddd}
-.update-date{color:#777;font-size:14px}
-.update-text{color:#111}
 #home .site-footer{color:#555;border-top-color:#000}
 .site-footer{color:#555}
 .page-kicker{color:#777}
@@ -2032,9 +1955,6 @@ img{filter:grayscale(1)}
 .settings-row small{color:#8a8a8a}
 .site-footer{color:#4a4a4a}
 .tag-viewport{color:#4a4a4a}
-.update-date{color:#4a4a4a}
-.update-heading{color:#4a4a4a}
-.update-text{color:#161616}
 
 .admin-link:not(.links-link){color:#ff6ec7}
 .site-footer>span:last-child{margin-left:16px}
@@ -3494,7 +3414,7 @@ img{filter:none}
       </label>
 
       <label class="admin-field">
-        役割・肩書き
+        立場
         <input id="ecRole"
           type="text"
           placeholder="MAIN CHARACTER">
@@ -3677,7 +3597,7 @@ img{filter:none}
       </label>
 
       <label class="admin-field">
-        役割・肩書き
+        立場
         <input id="eoRole"
           type="text"
           placeholder="MAIN CHARACTER">
@@ -4120,28 +4040,6 @@ function updateClock(){
 updateClock();
 setInterval(updateClock,1000);
 
-function jstDate(date){
-  const parts=new Intl.DateTimeFormat(
-    "en-US",
-    {
-      timeZone:"Asia/Tokyo",
-      year:"numeric",
-      month:"2-digit",
-      day:"2-digit"
-    }
-  ).formatToParts(new Date(date));
-
-  const values=Object.fromEntries(
-    parts.map(p=>[p.type,p.value])
-  );
-
-  return [
-    values.year,
-    values.month,
-    values.day
-  ].join(".");
-}
-
 /* DATA */
 const INITIAL_NOTICES=[
   "TIDELINEへようこそ。",
@@ -4149,135 +4047,6 @@ const INITIAL_NOTICES=[
 ];
 
 let NOTICES=[...INITIAL_NOTICES];
-
-const SITE_UPDATES=[
-  {
-    date:"2026.11.21",
-    text:"小説の本文表示を、読みやすい明朝体と全面の白い紙面に変更しました。"
-  },
-  {
-    date:"2026.11.21",
-    text:"小説（NOVELS）欄を追加し、小説の保存・閲覧ができるようにしました。"
-  },
-  {
-    date:"2026.11.21",
-    text:"サイト上部のブランド表記を「TIDELINE」に変更しました。"
-  },
-  {
-    date:"2026.11.21",
-    text:"画像を長押し・右クリックで保存できないよう保護を追加しました。"
-  },
-  {
-    date:"2026.11.20",
-    text:"詳細設定（SETTINGS）画面とリンク集を追加しました。"
-  },
-  {
-    date:"2026.11.20",
-    text:"キャラクター詳細で、名前の上にフリガナを表示できるようにしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aの質問文と回答文の文字の太さを統一しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"ADMINにホームへ戻るボタンを追加し、ログイン状態を保ったまま移動できるようにしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aの上部説明を「FAタグ#22stans」に変更しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"公開済みQ&Aを最上部に固定・固定解除できる機能を追加し、固定済みマークを表示するようにしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aの検索欄を質問送信ボタンの上に配置し、公開済みの質問・回答を見つけやすくしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&A上部の説明と余白を縮小し、回答一覧が画面の上の方に表示されるよう調整しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aの説明とWaveboxの質問送信ボタンを1枚のカードに統合し、表示をコンパクトにしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aの質問受付リンクを回答一覧の上へ移動し、画面構成を調整しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Waveboxのリンクボタンを線画アイコンに変更し、Q&AのQ・A表示フォントを統一しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aの質問受付をWavebox方式に変更しました。サイト内の質問送信フォームは撤去しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"ADMINにWaveboxのURL登録・変更機能を追加しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"公開Q&Aの一覧と検索機能、質問・回答の手動登録および公開管理に対応しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"Q&Aページを公開対応に改修し、質問受付フォームと回答一覧を追加しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"管理画面にQ&Aの確認・回答・FAQ追加・公開管理機能を追加しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"画面切り替え時の白い演出を短縮し、ページ遷移をより軽快にしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"お知らせ帯を改良し、掲載が1件だけでも余白なく連続して流れるようにしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"プロットのタグ表示を改良し、スクロールの継ぎ目や自動更新時の引っかかりを軽減しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"管理画面の自動ログアウトを修正し、画面を移動してもログイン状態を維持できるようにしました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"プロット・キャラクター・画像・お知らせの変更内容を、更新履歴に詳しく記録する機能を追加しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"管理者ログイン画面の表示を調整しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"自動更新・お知らせ帯の区切り・管理画面の表示を調整しました。"
-  },
-  {
-    date:"2026.11.19",
-    text:"管理画面のGitHub接続先を更新しました。"
-  },
-  {
-    date:"2026.11.18",
-    text:"プロット数表示・並び替え・お知らせ編集を追加しました。"
-  },
-  {
-    date:"2026.11.18",
-    text:"お知らせ欄を追加しました。"
-  },
-  {
-    date:"2026.11.18",
-    text:"サイトの表示を調整しました。"
-  }
-];
-
-let PUBLISHED_UPDATES=[];
 
 const INITIAL_PLOTS=[
   {
@@ -4381,17 +4150,6 @@ function normalizedPlots(items){
   }));
 }
 
-function normalizedUpdates(items){
-  return (Array.isArray(items)?items:[])
-    .slice(0,150)
-    .map(item=>({
-      id:item.id?String(item.id):"",
-      date:String(item.date||""),
-      text:String(item.text||"")
-    }))
-    .filter(item=>item.date&&item.text);
-}
-
 let PLOT_DATA=normalizedPlots(INITIAL_PLOTS);
 let OC_DATA=[];
 let HOME_FRAMES=[];
@@ -4462,46 +4220,7 @@ function renderAnnouncements(){
   );
 }
 
-function renderUpdateLog(){
-  const list=$("updateList");
-  if(!list)return;
-  list.replaceChildren();
-
-  const used=new Set();
-
-  const records=[
-    ...PUBLISHED_UPDATES,
-    ...SITE_UPDATES
-  ].filter(item=>{
-    const key=item.date+"|"+item.text;
-
-    if(used.has(key))return false;
-
-    used.add(key);
-    return true;
-  }).sort((a,b)=>
-    b.date.localeCompare(a.date)
-  );
-
-  for(const record of records.slice(0,3)){
-    const item=document.createElement("div");
-    item.className="update-item";
-
-    const date=document.createElement("time");
-    date.className="update-date";
-    date.textContent=record.date;
-
-    const text=document.createElement("span");
-    text.className="update-text";
-    text.textContent=record.text;
-
-    item.append(date,text);
-    list.appendChild(item);
-  }
-}
-
 renderAnnouncements();
-renderUpdateLog();
 
 /* SCREEN MANAGEMENT */
 const screens=Object.fromEntries(
@@ -6617,11 +6336,7 @@ async function loadLegacyData(){
         !Array.isArray(data)&&
         Array.isArray(data.notices)
           ?data.notices.map(String)
-          :[...INITIAL_NOTICES],
-      updates:
-        !Array.isArray(data)
-          ?normalizedUpdates(data.updates)
-          :[]
+          :[...INITIAL_NOTICES]
     };
 
     return legacyData;
@@ -6644,7 +6359,6 @@ let publishing=false;
 
 let lastPlotSignature=null;
 let lastNoticeSignature=null;
-let lastUpdateSignature=null;
 
 async function readRemote(){
   checkDB();
@@ -6663,20 +6377,13 @@ async function readRemote(){
     db.from("announcements")
       .select("*")
       .order("sort_order",{ascending:true})
-      .order("id",{ascending:true}),
-
-    db.from("site_updates")
-      .select("*")
-      .order("published_at",{ascending:false})
       .order("id",{ascending:true})
-      .limit(150)
   ]);
 
   return {
     plots:checkResult(results[0],"プロット"),
     characters:checkResult(results[1],"キャラクター"),
-    announcements:checkResult(results[2],"お知らせ"),
-    site_updates:checkResult(results[3],"更新履歴")
+    announcements:checkResult(results[2],"お知らせ")
   };
 }
 
@@ -6729,8 +6436,7 @@ function remoteHasContent(rows){
   return (
     rows.plots.length>0||
     rows.characters.length>0||
-    rows.announcements.length>0||
-    rows.site_updates.length>0
+    rows.announcements.length>0
   );
 }
 
@@ -6778,7 +6484,6 @@ async function loadPublishedPlots(force=false){
 
     let newPlots;
     let newNotices;
-    let newUpdates;
 
     if(remoteHasContent(rows)){
       newPlots=convertRemotePlots(rows);
@@ -6786,12 +6491,6 @@ async function loadPublishedPlots(force=false){
       newNotices=rows.announcements
         .filter(n=>n.is_active)
         .map(n=>String(n.content||""));
-
-      newUpdates=rows.site_updates.map(item=>({
-        id:item.id,
-        date:jstDate(item.published_at),
-        text:item.content
-      }));
     }else{
       const legacy=await loadLegacyData();
 
@@ -6800,15 +6499,11 @@ async function loadPublishedPlots(force=false){
           deepCopy(legacy.plots)
         );
         newNotices=[...legacy.notices];
-        newUpdates=normalizedUpdates(
-          legacy.updates
-        );
       }else{
         newPlots=normalizedPlots(
           deepCopy(INITIAL_PLOTS)
         );
         newNotices=[...INITIAL_NOTICES];
-        newUpdates=[];
       }
     }
 
@@ -6829,7 +6524,6 @@ async function loadPublishedPlots(force=false){
 
     const plotSig=JSON.stringify(newPlots);
     const noticeSig=JSON.stringify(newNotices);
-    const updateSig=JSON.stringify(newUpdates);
 
     const plotsChanged=
       !hasRenderedRemote||
@@ -6839,13 +6533,8 @@ async function loadPublishedPlots(force=false){
       !hasRenderedRemote||
       noticeSig!==lastNoticeSignature;
 
-    const updatesChanged=
-      !hasRenderedRemote||
-      updateSig!==lastUpdateSignature;
-
     PLOT_DATA=newPlots;
     NOTICES=newNotices;
-    PUBLISHED_UPDATES=newUpdates;
 
     if(plotsChanged){
       renderPlotGrid();
@@ -6861,13 +6550,8 @@ async function loadPublishedPlots(force=false){
       renderAnnouncements();
     }
 
-    if(updatesChanged){
-      renderUpdateLog();
-    }
-
     lastPlotSignature=plotSig;
     lastNoticeSignature=noticeSig;
-    lastUpdateSignature=updateSig;
 
     lastRemoteSignature=signature;
     hasRenderedRemote=true;
@@ -7313,21 +6997,12 @@ async function saveWaveboxSetting(value){
 
     if(previous!==url){
       try{
-        await addUpdateLog(
-          url
-            ?"質問受付先のmondリンクを更新しました。"
-            :"mondの質問受付リンクを非表示にしました。"
-        );
-
         await loadPublishedPlots(true);
-
       }catch(error){
         console.warn(
-          "更新履歴保存エラー:",
+          "公開データの再読込エラー:",
           error.message
         );
-        message+=
-          "\n更新履歴への記録はできませんでした。";
       }
     }
 
@@ -8816,13 +8491,10 @@ async function saveGuidelines(){
 
     if(changed){
       try{
-        await addUpdateLog(
-          "ガイドラインを更新しました。"
-        );
         await loadPublishedPlots(true);
       }catch(logError){
         console.warn(
-          "ガイドライン更新履歴エラー:",
+          "公開データの再読込エラー:",
           logError.message
         );
       }
@@ -9481,12 +9153,6 @@ async function deletePlotDirect(pi){
     const di=draftPlots.findIndex(p=>p.id===plot.id);
     if(di>=0)draftPlots.splice(di,1);
 
-    try{
-      await addUpdateLog(
-        `プロット「${shortName(plot.title||"無題")}」の掲載を終了しました。`
-      );
-    }catch(_){}
-
     await refreshPlotBaseline();
     renderPlotGrid();
     renderAdminList();
@@ -9637,14 +9303,11 @@ async function saveNovelTitle(i,title){
 
     try{
       if(oldTitle!==title){
-        await addUpdateLog(
-          `小説「${shortName(oldTitle||"無題")}」のタイトルを「${shortName(title||"無題")}」に変更しました。`
-        );
         await loadPublishedPlots(true);
       }
     }catch(logError){
       console.warn(
-        "小説の更新履歴記録エラー:",
+        "公開データの再読込エラー:",
         logError.message
       );
     }
@@ -9673,13 +9336,10 @@ async function deleteNovelByIndex(i){
     siteNovels.splice(i,1);
 
     try{
-      await addUpdateLog(
-        `小説「${shortName(target.title||"無題")}」の掲載を終了しました。`
-      );
       await loadPublishedPlots(true);
     }catch(logError){
       console.warn(
-        "小説削除の更新履歴記録エラー:",
+        "公開データの再読込エラー:",
         logError.message
       );
     }
@@ -10650,19 +10310,13 @@ $("enSaveNovel").addEventListener(
 
       try{
         if(wasNew){
-          await addUpdateLog(
-            `新しい小説「${shortName(title||"無題")}」を追加しました。`
-          );
           await loadPublishedPlots(true);
         }else if(oldTitle!==title){
-          await addUpdateLog(
-            `小説「${shortName(oldTitle||"無題")}」のタイトルを「${shortName(title||"無題")}」に変更しました。`
-          );
           await loadPublishedPlots(true);
         }
       }catch(logError){
         console.warn(
-          "小説の更新履歴記録エラー:",
+          "公開データの再読込エラー:",
           logError.message
         );
       }
@@ -10703,13 +10357,10 @@ $("enDeleteNovel").addEventListener(
       editNovelIndex=-1;
 
       try{
-        await addUpdateLog(
-          `小説「${shortName(target.title||"無題")}」の掲載を終了しました。`
-        );
         await loadPublishedPlots(true);
       }catch(logError){
         console.warn(
-          "小説削除の更新履歴記録エラー:",
+          "公開データの再読込エラー:",
           logError.message
         );
       }
@@ -12589,250 +12240,6 @@ function shortName(value){
     :text;
 }
 
-function collectChangeLogs(
-  oldPlots,
-  newPlots,
-  oldNotices,
-  newNotices
-){
-  const changes=[];
-
-  const oldPlotMap=new Map(
-    oldPlots.map(p=>[p.id,p])
-  );
-
-  const newPlotMap=new Map(
-    newPlots.map(p=>[p.id,p])
-  );
-
-  for(const plot of newPlots){
-    const old=oldPlotMap.get(plot.id);
-    const title=shortName(plot.title);
-
-    if(!old){
-      changes.push(
-        `新しいプロット「${title}」を追加しました。`
-      );
-
-      for(const c of plot.characters){
-        changes.push(
-          `「${title}」にキャラクター「${shortName(c.name)}」を追加しました。`
-        );
-      }
-
-      continue;
-    }
-
-    if(old.title!==plot.title){
-      changes.push(
-        `プロット「${shortName(old.title)}」のタイトルを「${title}」に変更しました。`
-      );
-    }
-
-    if(old.intro!==plot.intro){
-      changes.push(
-        `プロット「${title}」の一覧紹介文を更新しました。`
-      );
-    }
-
-    if(old.description!==plot.description){
-      changes.push(
-        `プロット「${title}」のあらすじ・世界観説明を編集しました。`
-      );
-    }
-
-    if(!sameValue(old.tags,plot.tags)){
-      changes.push(
-        `プロット「${title}」のタグ情報を更新しました。`
-      );
-    }
-
-    if(old.image!==plot.image){
-      changes.push(
-        !plot.image
-          ?`プロット「${title}」のカバー画像を削除しました。`
-          :!old.image
-            ?`プロット「${title}」にカバー画像を設定しました。`
-            :`プロット「${title}」のカバー画像を差し替えました。`
-      );
-    }
-
-    const oldCharacters=new Map(
-      old.characters.map(c=>[c.id,c])
-    );
-
-    const newCharacters=new Map(
-      plot.characters.map(c=>[c.id,c])
-    );
-
-    for(const c of plot.characters){
-      const previous=oldCharacters.get(c.id);
-      const name=shortName(c.name);
-
-      if(!previous){
-        changes.push(
-          `「${title}」にキャラクター「${name}」を追加しました。`
-        );
-        continue;
-      }
-
-      if(previous.name!==c.name){
-        changes.push(
-          `キャラクター「${shortName(previous.name)}」の名前を「${name}」に変更しました。`
-        );
-      }
-
-      if(
-        previous.role!==c.role||
-        previous.age!==c.age||
-        previous.birthday!==c.birthday
-      ){
-        changes.push(
-          `キャラクター「${name}」の基本情報を更新しました。`
-        );
-      }
-
-      if(previous.profile!==c.profile){
-        changes.push(
-          `キャラクター「${name}」のプロフィールを更新しました。`
-        );
-      }
-
-      if(previous.personality!==c.personality){
-        changes.push(
-          `キャラクター「${name}」の性格・人物設定を編集しました。`
-        );
-      }
-
-      if(previous.image!==c.image){
-        changes.push(
-          !c.image
-            ?`キャラクター「${name}」の画像を削除しました。`
-            :!previous.image
-              ?`キャラクター「${name}」に画像を追加しました。`
-              :`キャラクター「${name}」の画像を変更しました。`
-        );
-      }
-    }
-
-    for(const c of old.characters){
-      if(!newCharacters.has(c.id)){
-        changes.push(
-          `「${title}」からキャラクター「${shortName(c.name)}」を削除しました。`
-        );
-      }
-    }
-
-    const oldOrder=old.characters
-      .filter(c=>newCharacters.has(c.id))
-      .map(c=>c.id);
-
-    const newOrder=plot.characters
-      .filter(c=>oldCharacters.has(c.id))
-      .map(c=>c.id);
-
-    if(!sameValue(oldOrder,newOrder)){
-      changes.push(
-        `「${title}」のキャラクター表示順を変更しました。`
-      );
-    }
-  }
-
-  for(const plot of oldPlots){
-    if(!newPlotMap.has(plot.id)){
-      changes.push(
-        `プロット「${shortName(plot.title)}」の公開を終了しました。`
-      );
-    }
-  }
-
-  const oldOrder=oldPlots
-    .filter(p=>newPlotMap.has(p.id))
-    .map(p=>p.id);
-
-  const newOrder=newPlots
-    .filter(p=>oldPlotMap.has(p.id))
-    .map(p=>p.id);
-
-  if(!sameValue(oldOrder,newOrder)){
-    changes.push(
-      "プロット一覧の表示順を変更しました。"
-    );
-  }
-
-  if(!sameValue(oldNotices,newNotices)){
-    if(
-      oldNotices.length===0&&
-      newNotices.length>0
-    ){
-      changes.push(
-        `お知らせを${newNotices.length}件追加しました。`
-      );
-    }else if(newNotices.length===0){
-      changes.push(
-        "お知らせの掲載を終了しました。"
-      );
-    }else if(
-      newNotices.length>oldNotices.length
-    ){
-      changes.push(
-        "お知らせに新しい情報を追加しました。"
-      );
-    }else if(
-      newNotices.length<oldNotices.length
-    ){
-      changes.push(
-        "お知らせを整理し、掲載内容を更新しました。"
-      );
-    }else{
-      changes.push(
-        "お知らせの掲載内容を更新しました。"
-      );
-    }
-  }
-
-  const MAX_CHANGES=24;
-
-  if(changes.length>MAX_CHANGES){
-    return [
-      ...changes.slice(0,MAX_CHANGES-1),
-      `その他${changes.length-(MAX_CHANGES-1)}件の公開情報を更新しました。`
-    ];
-  }
-
-  return changes;
-}
-
-function legacyTimestamp(date){
-  const cleaned=String(date||"")
-    .replace(/\./g,"-");
-
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(cleaned)){
-    return null;
-  }
-
-  const parsed=new Date(
-    cleaned+"T00:00:00+09:00"
-  );
-
-  return Number.isNaN(parsed.getTime())
-    ?null
-    :parsed.toISOString();
-}
-
-async function addUpdateLog(text){
-  const result=await db
-    .from("site_updates")
-    .insert({
-      content:text,
-      published_at:new Date().toISOString()
-    });
-
-  if(result.error){
-    throw result.error;
-  }
-}
-
 /* PUBLISH PLOTS */
 async function publishPlots(){
   if(!adminUser||publishing)return;
@@ -12913,14 +12320,10 @@ async function publishPlots(){
       );
     }
 
-    const changeLogs=collectChangeLogs(
-      oldPlots,
-      clean,
-      oldNotices,
-      notices
-    );
-
-    if(changeLogs.length===0){
+    if(
+      JSON.stringify(clean)===JSON.stringify(oldPlots)&&
+      JSON.stringify(notices)===JSON.stringify(oldNotices)
+    ){
       adminMessage(
         "publishStatus",
         "公開内容に変更はありません。"
@@ -13056,52 +12459,6 @@ async function publishPlots(){
       );
     }
 
-    adminMessage(
-      "publishStatus",
-      "更新履歴を保存しています…"
-    );
-
-    const updateRows=[];
-
-    if(
-      remote.site_updates.length===0&&
-      legacyData?.updates?.length
-    ){
-      for(const entry of legacyData.updates){
-        const timestamp=legacyTimestamp(
-          entry.date
-        );
-
-        if(timestamp){
-          updateRows.push({
-            content:entry.text,
-            published_at:timestamp
-          });
-        }
-      }
-    }
-
-    const publishedTime=Date.now();
-
-    changeLogs.forEach((text,index)=>{
-      updateRows.push({
-        content:text,
-        published_at:new Date(
-          publishedTime-index*1000
-        ).toISOString()
-      });
-    });
-
-    const updateResult=await db
-      .from("site_updates")
-      .insert(updateRows);
-
-    if(updateResult.error){
-      throw new Error(
-        "更新履歴："+updateResult.error.message
-      );
-    }
-
     clearPendingImages();
     await loadPublishedPlots(true);
 
@@ -13121,7 +12478,7 @@ async function publishPlots(){
 
     adminMessage(
       "publishStatus",
-      `公開しました。${changeLogs.length}件の変更内容を記録しました。`
+      "公開しました。"
     );
 
   }catch(error){
@@ -13226,24 +12583,6 @@ async function toggleQAPin(item){
       );
     }
 
-    let logWarning="";
-
-    try{
-      await addUpdateLog(
-        wasPinned
-          ?`Q&A「${shortName(item.question)}」の最上部固定を解除しました。`
-          :`Q&A「${shortName(item.question)}」を最上部に固定しました。`
-      );
-    }catch(error){
-      logWarning=
-        "固定状態は変更できましたが、更新履歴の記録に失敗しました。";
-
-      console.warn(
-        "Q&A固定更新履歴:",
-        error.message
-      );
-    }
-
     await Promise.all([
       loadAdminQA(),
       loadPublicQA(true),
@@ -13252,12 +12591,9 @@ async function toggleQAPin(item){
 
     adminMessage(
       "qaAdminStatus",
-      logWarning||
-      (
-        wasPinned
-          ?"最上部への固定を解除しました。"
-          :"Q&Aを最上部に固定しました。"
-      )
+      wasPinned
+        ?"最上部への固定を解除しました。"
+        :"Q&Aを最上部に固定しました。"
     );
 
   }catch(error){
@@ -13498,43 +12834,6 @@ async function openQAEditor(id=null){
   });
 }
 
-function qaLogMessage(previous,next,published){
-  const title=shortName(next.question);
-
-  if(!previous){
-    return published
-      ?`新しいQ&A「${title}」を公開しました。`
-      :null;
-  }
-
-  if(
-    !previous.is_published&&
-    published
-  ){
-    return `質問「${title}」への回答を公開しました。`;
-  }
-
-  if(
-    previous.is_published&&
-    !published
-  ){
-    return `Q&A「${shortName(previous.question)}」の公開を終了しました。`;
-  }
-
-  if(
-    previous.is_published&&
-    published&&
-    (
-      previous.question!==next.question||
-      previous.answer!==next.answer
-    )
-  ){
-    return `公開中のQ&A「${title}」の質問・回答を更新しました。`;
-  }
-
-  return null;
-}
-
 function setQAEditorBusy(value){
   qaEditorBusy=value;
 
@@ -13628,23 +12927,6 @@ async function saveQA(published){
 
     if(result.error)throw result.error;
 
-    const log=qaLogMessage(
-      previous,next,published
-    );
-
-    let logWarning="";
-
-    if(log){
-      try{
-        await addUpdateLog(log);
-      }catch(error){
-        logWarning=
-          "保存はできましたが、更新履歴への記録に失敗しました。";
-
-        console.warn(error.message);
-      }
-    }
-
     closeQAEditor();
 
     await Promise.all([
@@ -13655,12 +12937,9 @@ async function saveQA(published){
 
     adminMessage(
       "qaAdminStatus",
-      logWarning||
-      (
-        published
-          ?"Q&Aを公開しました。"
-          :"Q&Aを非公開で保存しました。"
-      )
+      published
+        ?"Q&Aを公開しました。"
+        :"Q&Aを非公開で保存しました。"
     );
 
   }catch(error){
@@ -13699,19 +12978,6 @@ async function deleteQA(){
 
     if(result.error)throw result.error;
 
-    let warning="";
-
-    if(item.is_published){
-      try{
-        await addUpdateLog(
-          `Q&A「${shortName(item.question)}」の掲載を終了しました。`
-        );
-      }catch(error){
-        warning=
-          "Q&Aは削除しましたが、更新履歴の記録に失敗しました。";
-      }
-    }
-
     closeQAEditor();
 
     await Promise.all([
@@ -13722,7 +12988,7 @@ async function deleteQA(){
 
     adminMessage(
       "qaAdminStatus",
-      warning||"Q&Aを削除しました。"
+      "Q&Aを削除しました。"
     );
 
   }catch(error){
