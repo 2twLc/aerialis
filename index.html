@@ -723,7 +723,7 @@ a:focus-visible{
   animation:stickerFloat 3.2s ease-in-out infinite;
   transform-origin:50% 80%;
 }
-.profile-cover .char-sticker img{
+.char-sticker img{
   position:static;width:100%;height:100%;
   object-fit:contain;display:block;
   pointer-events:none;-webkit-user-drag:none;
@@ -2277,6 +2277,19 @@ img{filter:none}
 .admin-panel:has(#anchorPlots){display:none!important}
 #character #characterFields{grid-template-columns:repeat(5,minmax(0,1fr))}
 #character #characterFields .profile-field dd{font-size:11.5px}
+
+/* ===== v128 ===== */
+/* 詳細画面: ステッカーの枠。角丸の切り抜きはカバーに残し、
+   上の余白はラッパーに移す。ステッカーはラッパーに置くので
+   枠からはみ出して置ける。 */
+.profile-cover-wrap{position:relative;width:100%;margin-top:18px}
+.profile-cover{margin-top:0}
+/* 詳細画面: 見出しと中身のメリハリ。見出しは小さく薄く、
+   中身は大きく濃く。上の項目名も日本語で同じ見た目にする。 */
+#character .profile-section h3{margin:0 0 4px;color:#85a9bd;font:700 11px/1.6 var(--jp);letter-spacing:.14em}
+#character .profile-section p{margin:0;white-space:pre-wrap;font:500 15px/1.8 var(--jp);color:#1d1d1d}
+#character .profile-field dt{font-family:var(--jp)}
+#character #characterFields .profile-field dd{font-size:13.5px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -2727,7 +2740,7 @@ img{filter:none}
     <h2 class="page-title" id="characterName"></h2>
     <p class="character-ruby" id="characterRuby"></p>
     <p class="page-description" id="characterSub"></p>
-    <div class="profile-cover" id="characterPortrait"></div>
+    <div class="profile-cover-wrap"><div class="profile-cover" id="characterPortrait"></div></div>
 
     <article class="profile-panel">
       <div class="detail-tabs" role="tablist">
@@ -4881,6 +4894,14 @@ function stickerBurst(cover,btn,fx){
 function attachSticker(cover,imagePath,charId){
   if(!imagePath)return;
 
+  /* ステッカーはカバーの親（.profile-cover-wrap）に置く。
+     カバー自体は角丸の切り抜き（overflow:hidden）のまま、
+     ステッカーだけ枠からはみ出して自由に置けるようにする。 */
+  const stage=cover.parentElement
+    &&cover.parentElement.classList.contains("profile-cover-wrap")
+    ?cover.parentElement
+    :cover;
+
   const btn=document.createElement("button");
   btn.type="button";
   btn.className="char-sticker";
@@ -4937,7 +4958,7 @@ function attachSticker(cover,imagePath,charId){
     btn.classList.add("poyon");
     const fx=normalizeStickerFx(characterStickerFxMap[charId])
       ||DEFAULT_STICKER_FX;
-    stickerBurst(cover,btn,fx);
+    stickerBurst(stage,btn,fx);
   });
 
   img.addEventListener("animationend",()=>{
@@ -4979,16 +5000,17 @@ function attachSticker(cover,imagePath,charId){
 
       if(!moved)return;
 
-      const coverRect=cover.getBoundingClientRect();
+      const coverRect=stage.getBoundingClientRect();
       const w=btn.offsetWidth;
       const h=btn.offsetHeight;
+      /* 枠からはみ出してもいい。つまめる分だけ残す。 */
       const left=Math.min(
-        Math.max(0,origLeft+dx),
-        coverRect.width-w
+        Math.max(-w+40,origLeft+dx),
+        coverRect.width-40
       );
       const top=Math.min(
-        Math.max(0,origTop+dy),
-        coverRect.height-h
+        Math.max(-h+40,origTop+dy),
+        coverRect.height-40
       );
 
       btn.style.left=(left/coverRect.width*100)+"%";
@@ -5151,7 +5173,7 @@ function attachSticker(cover,imagePath,charId){
       try{
         await saveStickerFxAngle(charId,next.angle);
         await saveCharacterStickerRot(charId,next.angle);
-        stickerBurst(cover,btn,next);
+        stickerBurst(stage,btn,next);
       }catch(err){
         console.warn(
           "エフェクト角度の保存エラー:",
@@ -5169,7 +5191,7 @@ function attachSticker(cover,imagePath,charId){
     btn.appendChild(rotateHandle);
   }
 
-  cover.appendChild(btn);
+  stage.appendChild(btn);
   img.src=imagePath;
 }
 
@@ -5991,15 +6013,15 @@ function openOCDetail(index){
 
   let fieldCount=0;
   for(const [label,value] of [
-    ["ROLE",character.role],
-    ["GENDER",character.gender],
-    ["AGE",character.age],
-    ["HEIGHT",character.height],
-    ["BIRTHDAY",character.birthday]
+    ["性別",character.gender],
+    ["身長",character.height],
+    ["年齢",character.age],
+    ["誕生日",character.birthday],
+    ["立場",character.role]
   ]){
     const v=String(value||"").trim();
     if(!v||v==="未設定")continue;
-    if(label==="ROLE"&&v==="CHARACTER")continue;
+    if(label==="立場"&&v==="CHARACTER")continue;
     fieldCount++;
     const block=document.createElement("div");
     block.className="profile-field";
@@ -6199,15 +6221,15 @@ function renderCharacterDetail(index){
 
   let fieldCount=0;
   for(const [label,value] of [
-    ["ROLE",character.role],
-    ["GENDER",character.gender],
-    ["AGE",character.age],
-    ["HEIGHT",character.height],
-    ["BIRTHDAY",character.birthday]
+    ["性別",character.gender],
+    ["身長",character.height],
+    ["年齢",character.age],
+    ["誕生日",character.birthday],
+    ["立場",character.role]
   ]){
     const v=String(value||"").trim();
     if(!v||v==="未設定")continue;
-    if(label==="ROLE"&&v==="CHARACTER")continue;
+    if(label==="立場"&&v==="CHARACTER")continue;
     fieldCount++;
     const block=document.createElement("div");
     block.className="profile-field";
@@ -7693,9 +7715,10 @@ function normalizeStickerPos(v){
     return null;
   }
 
+  /* 枠からはみ出した位置も保存できるように、0〜100に縛らない。 */
   return {
-    x:Math.min(100,Math.max(0,x)),
-    y:Math.min(100,Math.max(0,y))
+    x:Math.min(200,Math.max(-100,x)),
+    y:Math.min(200,Math.max(-100,y))
   };
 }
 
@@ -9801,7 +9824,7 @@ $("eoSaveOC").addEventListener(
         fx:normalizeStickerFx({
           type:$("eoFxType").value,
           color:$("eoFxColor").value,
-          angle:(normalizeStickerFx(characterStickerFxMap[oc.id])
+          angle:(normalizeStickerFx(characterStickerFxMap[id])
             ||DEFAULT_STICKER_FX).angle
         })
       };
