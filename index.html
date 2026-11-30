@@ -2261,7 +2261,8 @@ img{filter:none}
 
 /* ===== v123 ===== */
 .view-edit-btn{display:block;width:100%;margin:0 0 14px;padding:11px;border:2px solid #111;background:#111;color:#fff;font:700 13px "Noto Sans JP",sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
-.view-edit-btn .panel-toggle{display:none!important}
+.view-edit-btn .panel-toggle{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+.view-edit-btn .panel-toggle .pt-arrow{color:#fff}
 
 /* ===== v124 ===== */
 .plot-group-title{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;-webkit-user-select:none;background:#fff;border:2px solid #111;border-left:5px solid #111;box-shadow:4px 4px 0 #000;padding:14px 12px;margin:16px 0 6px}
@@ -2289,10 +2290,10 @@ img{filter:none}
 .profile-cover{margin-top:0}
 /* 詳細画面: 見出しと中身のメリハリ。見出しは小さく薄く、
    中身は大きく濃く。上の項目名も日本語で同じ見た目にする。 */
-#character .profile-section h3{margin:0 0 4px;color:#85a9bd;font:700 11px/1.6 var(--jp);letter-spacing:.14em}
-#character .profile-section p{margin:0;white-space:pre-wrap;font:500 15px/1.8 var(--jp);color:#1d1d1d}
-#character .profile-field dt{font-family:var(--jp)}
-#character #characterFields .profile-field dd{font-size:13.5px}
+#character .profile-section h3{margin:0 0 4px;color:#111;font:700 13px/1.6 "DotGothic16",sans-serif;letter-spacing:.14em;display:inline;background:linear-gradient(transparent 55%,rgba(255,110,199,.45) 55%)}
+#character .profile-section p{margin:0;white-space:pre-wrap;font:500 15px/1.8 var(--jp);color:#111}
+#character .profile-field dt{font-family:"DotGothic16",sans-serif;color:#111;font-size:12px}
+#character #characterFields .profile-field dd{font-size:13.5px;color:#111}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -2490,50 +2491,6 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="plotsScroll">
-    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
-
-      <h3 class="admin-anchor" id="anchorPlots">PLOT MANAGER</h3>
-      <p class="admin-note">
-        プロットの追加・編集・削除は下書きです。
-        「サイトへ公開」を押すと反映されます。
-      </p>
-
-      <div class="admin-actions">
-        <button class="admin-btn"
-          id="newPlotBtn" type="button">
-          ＋ プロットを追加
-        </button>
-      </div>
-
-      <div id="adminPlotList"></div>
-
-      <div class="admin-actions">
-        <button class="admin-btn"
-          id="publishBtnPlots" type="button">
-          サイトへ公開
-        </button>
-      </div>
-
-      <p class="admin-note">
-        お知らせの編集は、設定（歯車）の画面にあります。
-      </p>
-    </div>
-
-    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
-      <h3 class="admin-anchor" id="anchorOCs">OC MANAGER</h3>
-      <p class="admin-note">
-        OC（プロットに属さないキャラ）の追加・編集です。
-        保存するとすぐサイトに反映されます。
-      </p>
-      <div class="admin-actions">
-        <button class="admin-btn" id="newOCBtn" type="button">
-          ＋ OCを追加
-        </button>
-      </div>
-      <p class="admin-status" id="ocAdminStatus" role="status"></p>
-      <div id="adminOCList"></div>
-    </div>
-
     <div class="page-kicker">SECTION 01 / CHARACTER</div>
     <h2 class="page-title">CHARACTER</h2>
     <div class="plots-head">
@@ -2543,6 +2500,11 @@ img{filter:none}
       <button class="admin-btn inline-add admin-hidden"
         id="plotsInlineAdd" type="button">
         ＋ OCを追加
+      </button>
+
+      <button class="admin-btn inline-add admin-hidden"
+        id="publishBtnPlots" type="button">
+        サイトへ公開
       </button>
 
       <div class="plots-tabs">
@@ -2588,28 +2550,6 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="novelsScroll">
-    <div class="admin-panel admin-hidden" data-admin-only="1" data-no-toggle="1">
-
-      <h3 class="admin-anchor" id="anchorNovels">NOVEL MANAGER</h3>
-      <p class="admin-note">
-        小説の追加・編集です。
-        保存するとすぐサイトに反映されます。
-      </p>
-
-      <div class="admin-actions">
-        <button class="admin-btn"
-          id="newNovelBtn" type="button">
-          ＋ 小説を追加
-        </button>
-      </div>
-
-      <p class="admin-status"
-        id="novelAdminStatus"
-        role="status"></p>
-
-      <div id="adminNovelList"></div>
-    </div>
-
     <div class="page-kicker">SECTION 02 / NOVELS</div>
     <h2 class="page-title">NOVELS</h2>
     <p class="page-description"
@@ -2648,7 +2588,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="novelViewScroll">
-    <button type="button" class="view-edit-btn admin-hidden" id="novelViewEditBtn" data-admin-only data-no-toggle>編集</button>
+    <button type="button" class="view-edit-btn admin-hidden" id="novelViewEditBtn" data-admin-only>編集</button>
     <div class="page-kicker" id="novelViewPlot">
       NOVEL
     </div>
@@ -2686,7 +2626,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="plotViewScroll">
-    <button type="button" class="view-edit-btn admin-hidden" id="plotViewEditBtn" data-admin-only data-no-toggle>編集</button>
+    <button type="button" class="view-edit-btn admin-hidden" id="plotViewEditBtn" data-admin-only>編集</button>
     <div class="page-kicker" id="selectedPlotCode">
       PLOT / 01
     </div>
@@ -2735,7 +2675,7 @@ img{filter:none}
   </header>
 
   <main class="inner-scroll" id="characterScroll">
-    <button type="button" class="view-edit-btn admin-hidden" id="characterEditBtn" data-admin-only data-no-toggle>編集</button>
+    <button type="button" class="view-edit-btn admin-hidden" id="characterEditBtn" data-admin-only>編集</button>
     <div class="page-kicker">
       CHARACTER FILE / <span id="characterNumber">01</span>
     </div>
@@ -3666,12 +3606,6 @@ img{filter:none}
         <input id="ecFxColor" class="fx-color" type="color" value="#FF6EC7">
       </label>
 
-      <label class="admin-field">
-        ステッカーの大きさ
-        <input id="ecStickerSize" type="range" min="50" max="200" step="10" value="100">
-        <span id="ecStickerSizeLabel">100%</span>
-      </label>
-
       <div class="admin-actions">
         <button class="admin-btn secondary"
           id="ecClearSticker" type="button">
@@ -3854,12 +3788,6 @@ img{filter:none}
       <label class="admin-field">
         エフェクトの色
         <input id="eoFxColor" class="fx-color" type="color" value="#FF6EC7">
-      </label>
-
-      <label class="admin-field">
-        ステッカーの大きさ
-        <input id="eoStickerSize" type="range" min="50" max="200" step="10" value="100">
-        <span id="eoStickerSizeLabel">100%</span>
       </label>
 
       <div class="admin-actions">
@@ -5018,7 +4946,50 @@ function attachSticker(cover,imagePath,charId){
       }
     };
 
+    /* PINCH: 2本指でつまんで広げたりすぼめたりすると、
+       ステッカーの大きさが変わる。指を離した時に保存される。
+       大きさの範囲はスライダーと同じ0.5〜2倍。 */
+    const pinchPointers=new Map();
+    let pinching=false;
+    let pinchStartDist=0;
+    let pinchStartScale=1;
+    let pinchScale=1;
+
+    const currentStickerScale=()=>normalizeStickerSize(
+      characterStickerSizeMap[charId]
+    );
+
     btn.addEventListener("pointerdown",e=>{
+      pinchPointers.set(e.pointerId,{
+        x:e.clientX,
+        y:e.clientY
+      });
+
+      if(pinchPointers.size===2){
+        if(dragging){
+          dragging=false;
+          btn.classList.remove("dragging");
+        }
+
+        const pts=[...pinchPointers.values()];
+        pinchStartDist=Math.hypot(
+          pts[0].x-pts[1].x,
+          pts[0].y-pts[1].y
+        );
+        pinchStartScale=currentStickerScale();
+        pinchScale=pinchStartScale;
+        pinching=true;
+        /* ふわふわを止める（draggingと同じ扱い） */
+        btn.classList.add("dragging");
+
+        try{
+          btn.setPointerCapture(e.pointerId);
+        }catch(_){}
+        return;
+      }
+
+      if(pinchPointers.size>2)return;
+
       beginDrag(e);
 
       if(!dragging)return;
@@ -5028,9 +4999,62 @@ function attachSticker(cover,imagePath,charId){
       }catch(_){}
     });
 
-    btn.addEventListener("pointermove",moveDrag);
-    btn.addEventListener("pointerup",endDrag);
-    btn.addEventListener("pointercancel",endDrag);
+    btn.addEventListener("pointermove",e=>{
+      if(pinchPointers.has(e.pointerId)){
+        pinchPointers.set(e.pointerId,{
+          x:e.clientX,
+          y:e.clientY
+        });
+      }
+
+      if(pinching){
+        if(pinchPointers.size<2)return;
+
+        const pts=[...pinchPointers.values()];
+        const dist=Math.hypot(
+          pts[0].x-pts[1].x,
+          pts[0].y-pts[1].y
+        );
+
+        if(!pinchStartDist||dist<10)return;
+
+        pinchScale=normalizeStickerSize(
+          pinchStartScale*dist/pinchStartDist
+        );
+        btn.style.setProperty("--sticker-scale",pinchScale);
+        return;
+      }
+
+      moveDrag(e);
+    });
+
+    const endPinchOrDrag=async e=>{
+      pinchPointers.delete(e.pointerId);
+
+      if(pinching){
+        if(pinchPointers.size>=2)return;
+
+        pinching=false;
+        btn.classList.remove("dragging");
+        /* ピンチのあとのタップでポヨンしないようにする */
+        suppressPoyon=true;
+
+        try{
+          await saveCharacterStickerSizeOne(charId,pinchScale);
+        }catch(err){
+          console.warn(
+            "ステッカーの大きさ保存エラー:",
+            err&&err.message
+          );
+        }
+        return;
+      }
+
+      endDrag();
+    };
+
+    btn.addEventListener("pointerup",endPinchOrDrag);
+    btn.addEventListener("pointercancel",endPinchOrDrag);
 
     /* ROTATE HANDLE: ステッカーの上に↻のつまみを出す。
        ↻は回らない。押したまま動かすとステッカーそのものが回って、
@@ -5818,6 +5842,14 @@ function applyPlotsViewMode(){
     addBtn.textContent=charMode
       ?"＋ OCを追加"
       :"＋ プロットを追加";
+  }
+
+  const pubBtn=$("publishBtnPlots");
+  if(pubBtn){
+    pubBtn.classList.toggle(
+      "admin-hidden",
+      !adminUser||charMode
+    );
   }
 }
 
@@ -8464,6 +8496,40 @@ async function saveCharacterStickerSize(plots,ocs){
   characterStickerSizeMap=map;
 }
 
+/* ピンチで決めた大きさをキャラ1人分だけ保存する */
+async function saveCharacterStickerSizeOne(id,scale){
+  checkDB();
+
+  const map={...characterStickerSizeMap};
+  const n=normalizeStickerSize(scale);
+
+  if(n===1){
+    delete map[id];
+  }else{
+    map[id]=n;
+  }
+
+  const result=await db
+    .from(SETTINGS_TABLE)
+    .upsert(
+      {
+        key:"character_sticker_size",
+        value:JSON.stringify(map)
+      },
+      {onConflict:"key"}
+    );
+
+  if(result.error){
+    throw result.error;
+  }
+
+  characterStickerSizeMap=map;
+  /* 編集画面のスライダーが古い値を出さないように、
+     OC・プロット側の値も新しい大きさにそろえる */
+  applyStickerSizeToOCs();
+  applyStickerSizeToPlots(draftPlots);
+}
+
 /* GUIDELINES VIA SITE SETTINGS */
 const DEFAULT_GUIDELINES=
 `このサイトについて
@@ -9123,17 +9189,19 @@ function inlineBottomTools(index,total,opts){
   return tools;
 }
 
-/* 小説用：上段に↑↓、下段に削除の2×2（編集はNOVEL MANAGERの「編集を開く」から） */
+/* 小説用：上段に↑↓、下段に✎・削除の2×2 */
 function inlineGridTools(index,total,opts){
   const tools=document.createElement("div");
   tools.className="inline-tools inline-tools-grid";
 
   const up=inlineBtn("↑","上へ",()=>opts.onMove(-1),index<=0);
   const down=inlineBtn("↓","下へ",()=>opts.onMove(1),index>=total-1);
+  const edit=inlineBtn("✎","編集",opts.onEdit);
+  edit.classList.add("inline-btn-lg");
   const del=inlineBtn("🗑","削除",opts.onDelete);
   del.classList.add("danger");
 
-  tools.append(up,down,del);
+  tools.append(up,down,edit,del);
   return tools;
 }
 
@@ -9808,20 +9876,12 @@ function openOCEditor(index){
   const eoFx=normalizeStickerFx(c?c.fx:null)||DEFAULT_STICKER_FX;
   $("eoFxType").value=eoFx.type;
   $("eoFxColor").value=eoFx.color;
-  const eoSize=normalizeStickerSize(c?c.stickerSize:null);
-  $("eoStickerSize").value=Math.round(eoSize*100);
-  $("eoStickerSizeLabel").textContent=Math.round(eoSize*100)+"%";
   $("eoDeleteOC").style.display=c?"":"none";
   adminMessage("eoSaveStatus","");
 
   $("editOCScroll").scrollTop=0;
   changeScreen("editOC");
 }
-
-$("newOCBtn").addEventListener(
-  "click",
-  ()=>{ openOCEditor(-1); }
-);
 
 $("eoClearImage").addEventListener(
   "click",
@@ -9874,14 +9934,6 @@ $("eoStickerFile").addEventListener(
         URL.createObjectURL(file)
       );
     }
-  }
-);
-
-$("eoStickerSize").addEventListener(
-  "input",
-  ()=>{
-    $("eoStickerSizeLabel").textContent=
-      $("eoStickerSize").value+"%";
   }
 );
 
@@ -9958,7 +10010,7 @@ $("eoSaveOC").addEventListener(
             ||DEFAULT_STICKER_FX).angle
         }),
         stickerSize:normalizeStickerSize(
-          Number($("eoStickerSize").value)/100
+          characterStickerSizeMap[id]
         )
       };
 
@@ -10368,6 +10420,7 @@ function renderNovels(){
       wrap.appendChild(
         inlineGridTools(i,siteNovels.length,{
           onMove:o=>moveNovel(i,o),
+          onEdit:()=>openEditNovel(i),
           onDelete:()=>deleteNovelByIndex(i)
         })
       );
@@ -10542,10 +10595,6 @@ async function deleteOneNovel(novel){
 
   if(error)throw error;
 }
-
-$("newNovelBtn").addEventListener("click",()=>{
-  openEditNovel(-1);
-});
 
 $("enSaveNovel").addEventListener(
   "click",
@@ -11344,7 +11393,8 @@ function clearPendingImages(){
 }
 
 function adminMessage(id,message){
-  $(id).textContent=message;
+  const el=$(id);
+  if(el)el.textContent=message;
 }
 
 function setAdminView(logged){
@@ -11371,6 +11421,7 @@ function setAdminView(logged){
 /* ADMIN PLOT LIST */
 function renderAdminList(){
   const list=$("adminPlotList");
+  if(!list)return;
   list.replaceChildren();
 
   draftPlots.forEach((plot,i)=>{
@@ -11891,9 +11942,6 @@ function openCharacterEditor(index){
   const ecFx=normalizeStickerFx(c.fx)||DEFAULT_STICKER_FX;
   $("ecFxType").value=ecFx.type;
   $("ecFxColor").value=ecFx.color;
-  const ecSize=normalizeStickerSize(c.stickerSize);
-  $("ecStickerSize").value=Math.round(ecSize*100);
-  $("ecStickerSizeLabel").textContent=Math.round(ecSize*100)+"%";
 
   $("editCharacterScroll").scrollTop=0;
   changeScreen("editCharacter");
@@ -11999,17 +12047,6 @@ for(const id of ["ecFxType","ecFxColor"]){
   });
 }
 
-$("ecStickerSize").addEventListener("input",()=>{
-  const c=getEditedCharacter();
-  if(!c)return;
-
-  c.stickerSize=normalizeStickerSize(
-    Number($("ecStickerSize").value)/100
-  );
-  $("ecStickerSizeLabel").textContent=
-    $("ecStickerSize").value+"%";
-});
-
 $("ecClearSticker").addEventListener(
   "click",
   ()=>{
@@ -12086,11 +12123,6 @@ $("epNewCharacter").addEventListener(
       p.characters.length-1
     );
   }
-);
-
-$("newPlotBtn").addEventListener(
-  "click",
-  createNewPlot
 );
 
 $("adminNotices").addEventListener(
