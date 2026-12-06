@@ -2221,6 +2221,419 @@ img{filter:none}
 #character .profile-section p{margin:0;white-space:pre-wrap;font:500 15px/1.8 var(--jp);color:#111}
 #character .profile-field dt{font-family:"DotGothic16",sans-serif;color:#111;font-size:12px}
 #character #characterFields .profile-field dd{font-size:13.5px;color:#111}
+
+/* ===== v129 ===== */
+/* 90年代テーマ：見た目だけの変更。機能・レイアウト・余白には触らない。
+   星空の紺背景＋生成りのパネル＋立体ベベルボタン＋虹の区切り線。 */
+:root{--bg:#000040;--ink:#111111;--muted:#555560;--cyan:#2196f3;--pink:#ff6ec7}
+body{background-color:#000040}
+.screen{background-image:radial-gradient(circle,rgba(255,255,255,.9) 1px,transparent 1.6px),radial-gradient(circle,rgba(170,200,255,.8) 1px,transparent 1.6px);background-size:90px 90px,150px 150px;background-position:0 0,45px 60px}
+#home,#plots,#plotView,#character,#detail,#admin,#editPlot,#editCharacter,#qa,#novels,#novelView,#editNovel,#settings,#links,#game{background-color:#000040}
+#softWipe{background:#000040}
+img{filter:none}
+::selection{background:#ff6ec7;color:#fff}
+/* ヘッダー（紺の上に乗る文字） */
+.view-count{color:#fff}
+.live-clock{color:#33ff66}
+.back-button{color:#fff}
+.back-arrow{color:#ff9ff3}
+.settings-button{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+.admin-link{color:#ffff00}
+#home .site-footer{color:#cfd8ff;border-top:2px solid #ff6ec7}
+.site-footer{color:#cfd8ff}
+/* お知らせバー */
+#home .notice-bar{background:#000080;border-top:2px solid #ff6ec7;border-bottom:2px solid #ff6ec7;color:#ffff00}
+.notice-copy{color:#ffff00}
+/* 見出し類（紺の上に直接出る文字） */
+.page-kicker{color:#ffff00}
+.page-title{color:#fff;text-shadow:3px 3px 0 rgba(0,0,0,.55)}
+.page-description{color:#dfe6ff}
+.character-ruby{color:#cfd8ff}
+.section-line{background:linear-gradient(90deg,#ff5f9e,#ffb300,#ffee00,#37d67a,#2196f3,#9c27b0)}
+.inner-section-heading{color:#fff}
+.inner-section-heading small{color:#cfd8ff}
+.qa-section-heading strong{color:#fff}
+.qa-section-heading small{color:#cfd8ff}
+.detail-bottom{color:#cfd8ff}
+#admin .admin-home-top{color:#fff}
+.archive-empty{background:#ffffee;border:3px ridge #c0c0c0;color:#555}
+/* ホームのメニューカード */
+#home .entry{background:#ffffee;border:3px ridge #c0c0c0;color:#111;box-shadow:5px 5px 0 rgba(0,0,0,.45)}
+#home .entry::before{background:#ff6ec7}
+.entry-index{color:#d6336c}
+.entry-title strong{color:#111}
+.entry-title small{color:#666}
+#home .entry-arrow{color:#111}
+#home .entry:active{background:#000080;color:#fff}
+#home .entry:active .entry-title strong{color:#fff}
+#home .entry:active .entry-index,#home .entry:active .entry-title small{color:#cfd8ff}
+#home .entry:active .entry-arrow{color:#fff}
+.home-frame{border:3px ridge #c0c0c0;background:#ffffee;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+/* パネル類 */
+.admin-panel,.plot-card,.character-card,.detail-paper,.qa-intro-card,.qa-item,.novel-row,.profile-panel,.plot-info-panel{background:#ffffee;border:3px ridge #c0c0c0;border-radius:0;box-shadow:6px 6px 0 rgba(0,0,0,.4);color:#111}
+.plot-card-footer{background:#ffe4f3;color:#555;border-color:#d8a9c4}
+.qa-item.is-pinned{background:#fff7cc;border-color:#c0c0c0}
+.plot-group-title{background:#ffffee;border:3px ridge #c0c0c0;box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.game-panel{background:#ffffee;border:3px ridge #c0c0c0;color:#111;box-shadow:6px 6px 0 rgba(0,0,0,.4)}
+.gm-modal-card{background:#ffffee;border:3px ridge #c0c0c0;box-shadow:8px 8px 0 rgba(0,0,0,.35)}
+.novel-sheet{background:#ffffee}
+.prompt-box{background:#fff;border:2px inset #c0c0c0;box-shadow:none}
+.prompt-copy{background:#000080;color:#fff;border-radius:0}
+.profile-cover{border:3px ridge #c0c0c0;border-radius:0}
+.gallery-item{border:2px ridge #c0c0c0;border-radius:0}
+/* ボタン類（立体ベベル） */
+.admin-btn{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+.admin-btn:active{border-style:inset}
+.game-name-row .admin-btn{background:#c0c0c0;color:#111;border:2px outset #ececec}
+.view-edit-btn{background:#c0c0c0;border:3px outset #ececec;color:#111;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.view-edit-btn:active{border-style:inset}
+.view-edit-btn .panel-toggle{color:#111;border-bottom-color:rgba(0,0,0,.35)}
+.view-edit-btn .panel-toggle .pt-arrow{color:#111}
+.inline-btn{background:#c0c0c0;border:2px outset #ececec;border-radius:0;box-shadow:2px 2px 0 rgba(0,0,0,.35);color:#111}
+.inline-btn:active{border-style:inset}
+.gc-icon-btn{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+.game-link-btn{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+.hf-edit-btn{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+.qa-wavebox-link{background:#c0c0c0;border:2px outset #ececec;color:#111}
+.settings-row{background:#ffffee;color:#111;border:2px outset #e8e8e8}
+#talkAddBtn{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+/* 入力欄（へこみ枠） */
+.admin-field input,.admin-field textarea,.admin-field select{background:#fff;border:2px inset #c0c0c0;color:#000;border-radius:0}
+.qa-search{background:#fff;border:2px inset #c0c0c0;color:#000;border-radius:0}
+.qa-search:focus{border-color:#c0c0c0;box-shadow:0 0 0 3px rgba(255,110,199,.35)}
+.game-name-row input{background:#fff;border:2px inset #c0c0c0;border-radius:0;color:#111}
+/* ローディング */
+.loading-main{background:#000080;border:3px ridge #c0c0c0}
+.intro-title{color:#fff}
+.intro-subtitle{color:#8b9dff}
+.term-lines{color:#33ff66}
+.loader-track{background:#000;border:1px solid #fff;border-radius:0}
+.loader-fill{background:linear-gradient(90deg,#ff5f9e,#ffb300,#ffee00,#37d67a,#2196f3,#9c27b0)}
+.loader-info{color:#fff}
+.skip-intro{background:#c0c0c0;border:2px outset #ececec;color:#111;border-radius:0}
+/* スクロールバー */
+.inner-scroll::-webkit-scrollbar{width:11px}
+.inner-scroll::-webkit-scrollbar-track{background:#000040}
+.inner-scroll::-webkit-scrollbar-thumb{background:#c0c0c0;border:2px outset #ececec}
+
+/* ===== v130 ===== */
+/* 平成レトロ：トップ画面をサンプルと同じフレーム構成に組み替え。
+   中身のID・データ・機能はそのまま。見出しバー等で他画面も同じ世界観に。 */
+#home{gap:10px;padding:12px 8px calc(12px + var(--safe-bottom))}
+.h90-top{background:#000080;border:3px ridge #c0c0c0;text-align:center;padding:8px 4px 9px;flex:none}
+.h90-title{font-weight:bold;font-size:27px;font-family:"DotGothic16",sans-serif;letter-spacing:.08em;line-height:1.2}
+.h90-title span{text-shadow:2px 2px 0 rgba(0,0,0,.45)}
+.h90-topsub{color:#ffff00;font:12px "DotGothic16",sans-serif;letter-spacing:.2em;margin-top:2px}
+.h90-frames{display:flex;flex:1;min-height:0;border:3px ridge #c0c0c0;background:#ffffee}
+.h90-left{width:134px;flex:none;background:#ffdff2;border-right:3px ridge #c0c0c0;padding:9px 7px;text-align:center;overflow-y:auto}
+.h90-lhead{background:#ff6ec7;color:#fff;font:12px "DotGothic16",sans-serif;padding:3px 0;margin-bottom:7px;letter-spacing:.15em}
+.h90-main{flex:1;min-width:0;min-height:0;padding:10px 11px;display:flex;flex-direction:column}
+#home .directory{margin:0;gap:6px}
+#home .directory .entry{display:block;background:#c0c0c0;border:3px outset #ececec;box-shadow:none;color:#111;padding:7px 4px;text-align:center;border-radius:0}
+#home .directory .entry::before{display:none}
+#home .directory .entry-top{display:none}
+#home .directory .entry-arrow{display:none}
+#home .directory .entry-title{display:block}
+#home .directory .entry-title strong{font-size:13px;color:#111}
+#home .directory .entry-title small{display:block;font-size:9.5px;color:#555;margin-top:1px}
+#home .directory .entry:active{background:#c0c0c0;border-style:inset;color:#111}
+#home .directory .entry:active .entry-title strong{color:#111}
+#home .directory .entry:active .entry-title small{color:#555}
+#home .view-count{display:block;margin-top:10px;font:11px "DotGothic16",sans-serif;color:#333;line-height:1.55}
+#home .view-count::before{content:"今見ている人の数";display:block}
+#home .view-count svg{display:none}
+#home #viewCountNum{display:inline-block;background:#000;color:#33ff66;font-family:"Courier New",monospace;font-weight:bold;font-size:15px;letter-spacing:3px;padding:1px 5px 1px 8px;border:2px inset #888;margin-top:2px}
+.h90-clockbox{margin-top:9px;background:#000;border:2px inset #888;padding:5px 3px;line-height:1.6}
+.h90-clocklabel{display:block;font:11px "DotGothic16",sans-serif;color:#cfd8ff}
+#home .live-clock{color:#33ff66;font-size:17px}
+#home .settings-button{width:100%;margin-top:9px;padding:6px 2px;display:flex;align-items:center;justify-content:center;gap:6px;background:#c0c0c0;border:3px outset #ececec;color:#111;border-radius:0}
+#home .settings-button svg{width:15px;height:15px;flex:none}
+#home .settings-button::after{content:"詳細設定";font:12px "DotGothic16",sans-serif}
+.h90-welcome{font:14px/1.8 "DotGothic16",sans-serif;color:#111;margin:0}
+.h90-glitter{height:6px;margin:9px 0;background:linear-gradient(90deg,#ff5f9e,#ffb300,#ffee00,#37d67a,#2196f3,#9c27b0,#ff5f9e);background-size:200% 100%;animation:h90gl 3s linear infinite;flex:none}
+@keyframes h90gl{from{background-position:0 0}to{background-position:200% 0}}
+#home .h90-main .site-footer{margin-top:auto;color:#555;border-top:2px solid #ff6ec7}
+#home .h90-main .admin-link{background:#c0c0c0;border:3px outset #ececec;color:#111;padding:4px 14px}
+#home .h90-main .admin-link:active{border-style:inset}
+.h90-ring{flex:none;background:#c0c0c0;border:3px ridge #e8e8e8;text-align:center;padding:6px 4px;font:12.5px "DotGothic16",sans-serif;color:#111}
+.h90-ringname{display:block;margin-bottom:2px}
+.h90-ringlink{color:#0000cc;text-decoration:underline}
+/* 他画面：見出しを紺のタイトルバーに、小見出しはピンク帯に */
+.page-title{background:#000080;border:3px ridge #c0c0c0;padding:8px 12px}
+.inner-section-heading{background:#ff6ec7;color:#fff;padding:5px 9px}
+.inner-section-heading small{color:#ffe4f3}
+
+/* ===== v131 ===== */
+/* 平成レトロ調整：トップの部品が昔の絶対配置に引っ張られて
+   フレームから飛び出していたのを、フレーム内に収め直した。
+   あわせてフォントを平成寄りに（ボタン類はドット絵フォント、小説本文は明朝）。 */
+#home .h90-frames{flex:1 1 auto;min-height:0}
+#home .h90-left .directory{position:static;left:auto;right:auto;top:auto;bottom:auto;display:flex;flex-direction:column}
+#home .h90-main .notice-bar{position:static;top:auto;left:auto;right:auto}
+#home .h90-main .site-footer{position:static;left:auto;right:auto;bottom:auto}
+#home .view-count{position:static;transform:none}
+:root{--jp:"Hiragino Kaku Gothic ProN","Hiragino Sans","MS PGothic","ＭＳ Ｐゴシック","Noto Sans JP",sans-serif}
+.admin-btn,.view-edit-btn,.detail-tab,.settings-row,.panel-toggle,.game-link-btn,.gc-icon-btn{font-family:"DotGothic16",sans-serif}
+#novelViewBody{font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","MS PMincho","ＭＳ Ｐ明朝","Noto Serif JP",serif}
+
+/* ===== v132 ===== */
+/* 平成レトロ増量：全画面のヘッダーを紺のタイトルバーに（キャラ詳細は
+   ステッカーが時計に被れるよう今まで通り透明のまま）、
+   見出しに虹ラインと星、星空も増量。帯はキラキラ動く。 */
+.screen{background-image:radial-gradient(circle,rgba(255,255,255,.95) 1.2px,transparent 1.8px),radial-gradient(circle,rgba(170,200,255,.85) 1px,transparent 1.6px),radial-gradient(circle,rgba(255,190,230,.8) .8px,transparent 1.3px);background-size:90px 90px,150px 150px,60px 60px;background-position:0 0,45px 60px,20px 30px}
+#plots .site-header,#plotView .site-header,#detail .site-header,#admin .site-header,#editPlot .site-header,#editCharacter .site-header,#qa .site-header,#novels .site-header,#novelView .site-header,#editNovel .site-header,#settings .site-header,#links .site-header,#game .site-header{background:#000080;border:3px ridge #c0c0c0;padding:4px 8px}
+.back-button{background:#c0c0c0;border:2px outset #ececec;color:#111;padding:5px 10px}
+.back-button:active{border-style:inset}
+.back-arrow{color:#d6336c}
+.page-title::after{content:"";display:block;height:5px;margin-top:8px;background:linear-gradient(90deg,#ff5f9e,#ffb300,#ffee00,#37d67a,#2196f3,#9c27b0)}
+.page-kicker::before{content:"★ ";color:#ff6ec7}
+.page-kicker::after{content:" ★";color:#ff6ec7}
+.inner-section-heading{background:linear-gradient(90deg,#ff6ec7,#ff9ff3,#ff6ec7);background-size:200% 100%;animation:h90gl 3s linear infinite}
+.h90-lhead{background:linear-gradient(90deg,#ff6ec7,#ff9ff3,#ff6ec7);background-size:200% 100%;animation:h90gl 3s linear infinite}
+.h90-ringname{animation:h90blink 1.2s steps(1) infinite}
+@keyframes h90blink{50%{opacity:0}}
+.h90-doumei{margin-top:9px;font:10px/1.5 "DotGothic16",sans-serif;color:#fff;padding:4px 2px;border:1px solid #111}
+.plot-card-name,.character-card-info strong{font-family:"DotGothic16",sans-serif}
+.novel-row:active,.character-card:active,.plot-card:active{background:#ffe4f3}
+
+/* ===== v133 ===== */
+/* 平成レトロ・ダサい方向：白背景に作りかけの個人サイト感。
+   虹グラデの明朝タイトル（中央揃え）、赤字の注意書き、白パネル＋立体枠。 */
+:root{--bg:#ffffff}
+body{background-color:#ffffff}
+.screen{background-color:#ffffff;background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:24px 24px}
+#home,#plots,#plotView,#character,#detail,#admin,#editPlot,#editCharacter,#qa,#novels,#novelView,#editNovel,#settings,#links,#game{background-color:#ffffff}
+#softWipe{background:#ffffff}
+.inner-scroll::-webkit-scrollbar-track{background:#f0f0f0}
+/* 見出し：虹グラデ＋明朝＋中央揃え（小説のタイトルだけ黒のまま） */
+.page-title{background-image:linear-gradient(90deg,#ff0000,#ff7f00,#d8b400,#00a040,#2176ff,#9c27b0);background-color:transparent;-webkit-background-clip:text;background-clip:text;color:transparent;border:0;padding:0;text-shadow:none;text-align:center;font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","MS PMincho","ＭＳ Ｐ明朝","Noto Serif JP",serif}
+#novelView .page-title{background:none;color:#111;-webkit-background-clip:initial;background-clip:initial}
+.page-kicker{color:#e60000;text-align:center}
+.page-kicker::before,.page-kicker::after{animation:h90blink 1s steps(1) infinite}
+.page-description{color:#444;text-align:center}
+.character-ruby{color:#888}
+.detail-bottom{color:#666}
+.qa-section-heading strong{color:#111}
+.qa-section-heading small{color:#666}
+#admin .admin-home-top{color:#0000cc}
+#character .live-clock{background:#000;padding:2px 8px;border:2px inset #888}
+/* パネル類は白に */
+.admin-panel,.plot-card,.character-card,.detail-paper,.qa-intro-card,.qa-item,.novel-row,.profile-panel,.plot-info-panel{background:#ffffff}
+.plot-group-title{background:#ffffff}
+.game-panel{background:#ffffff}
+.gm-modal-card{background:#ffffff}
+.novel-sheet{background:#ffffff}
+.archive-empty{background:#ffffff}
+.settings-row{background:#ffffff}
+.home-frame{background:#ffffff}
+.h90-frames{background:#ffffff}
+
+/* ===== v134 ===== */
+/* 平成レトロ・パワポ方向：ワードアート風タイトル、Office青グラデの帯と
+   ボタン、黄色地に赤字の注意書き、爆発型バッジ、黄色マーカー。 */
+.page-title{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35));letter-spacing:.02em;font-family:"HGP創英角ポップ体","HG創英角ポップ体","Hiragino Mincho ProN","Hiragino Mincho Pro","MS PMincho","ＭＳ Ｐ明朝","Noto Serif JP",serif}
+.page-kicker{background:linear-gradient(transparent 55%,rgba(255,242,0,.7) 55%)}
+.h90-title span{text-shadow:2px 2px 0 #111,4px 4px 0 rgba(0,0,0,.25)}
+#home .h90-top{background:linear-gradient(180deg,#5b9bd5,#2e75b6)}
+#plots .site-header,#plotView .site-header,#detail .site-header,#admin .site-header,#editPlot .site-header,#editCharacter .site-header,#qa .site-header,#novels .site-header,#novelView .site-header,#editNovel .site-header,#settings .site-header,#links .site-header,#game .site-header{background:linear-gradient(180deg,#5b9bd5,#2e75b6)}
+.inner-section-heading{background:linear-gradient(180deg,#5b9bd5,#2e75b6)}
+.h90-lhead{background:linear-gradient(180deg,#5b9bd5,#2e75b6);color:#fff}
+.admin-btn{background:linear-gradient(180deg,#5b9bd5,#2e75b6);color:#fff;border:2px outset #9dc3e6}
+.view-edit-btn{background:linear-gradient(180deg,#5b9bd5,#2e75b6);border-color:#2e75b6}
+.prompt-copy{background:linear-gradient(180deg,#5b9bd5,#2e75b6)}
+.detail-tab.active{background:linear-gradient(180deg,#5b9bd5,#2e75b6)}
+#home .notice-bar{background:linear-gradient(90deg,#fff200,#ffb300);border:3px solid #e60000;color:#c00000}
+.h90-welcome{color:#c00000;border:2px dashed #e60000;padding:6px}
+.plot-group-title{background:#fff200}
+.qa-intro-card{border:3px solid #ffc000;background:#fff2cc}
+#character .profile-section h4{background:linear-gradient(transparent 55%,rgba(255,235,59,.75) 55%)}
+.home-frame::after{content:"NEW!";position:absolute;top:10px;right:10px;width:66px;height:66px;display:flex;align-items:center;justify-content:center;background:#fff200;color:#e60000;font:13px "DotGothic16",sans-serif;transform:rotate(-12deg);z-index:6;pointer-events:none;clip-path:polygon(100% 50%,84% 61%,89% 79%,74% 79%,71% 95%,57% 85%,50% 100%,43% 85%,29% 95%,26% 79%,11% 79%,16% 61%,0% 50%,16% 39%,11% 21%,26% 21%,29% 5%,43% 15%,50% 0%,57% 15%,71% 5%,74% 21%,89% 21%,84% 39%)}
+
+/* ===== v135 ===== */
+/* 平成レトロ・限界突破：虹色メニュー、色が回るタイトル、パステルの
+   バラバラパネル、回るバッジ、工事中テープ、タップで星が飛ぶ。 */
+:root{--jp:"HGP創英角ポップ体","HG創英角ポップ体","DotGothic16","Hiragino Kaku Gothic ProN","Hiragino Sans","MS PGothic","ＭＳ Ｐゴシック","Noto Sans JP",sans-serif}
+@keyframes h90hue{to{filter:hue-rotate(360deg)}}
+.h90-title{animation:h90hue 5s linear infinite}
+@keyframes h90title{0%{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35)) hue-rotate(0deg)}100%{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35)) hue-rotate(360deg)}}
+.page-title{animation:h90title 7s linear infinite}
+#home .h90-top{background:linear-gradient(90deg,#ff5f9e,#9c27b0)}
+#home .directory .entry:nth-child(1){background:#ff5f9e}
+#home .directory .entry:nth-child(2){background:#ffb300}
+#home .directory .entry:nth-child(3){background:#37d67a}
+#home .directory .entry:nth-child(4){background:#2196f3}
+#home .directory .entry:nth-child(5){background:#9c27b0}
+#home .directory .entry .entry-title strong,#home .directory .entry .entry-title small{color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.45)}
+#plots .site-header,#plotView .site-header,#detail .site-header,#admin .site-header,#editPlot .site-header,#editCharacter .site-header,#qa .site-header,#novels .site-header,#novelView .site-header,#editNovel .site-header,#settings .site-header,#links .site-header,#game .site-header{background:linear-gradient(90deg,#ff5f9e,#ffb300,#37d67a,#2196f3,#9c27b0)}
+.inner-section-heading{background:linear-gradient(90deg,#ff5f9e,#ffb300,#37d67a,#2196f3,#9c27b0);background-size:200% 100%}
+.h90-lhead{background:linear-gradient(90deg,#ff5f9e,#ffb300,#37d67a,#2196f3,#9c27b0);background-size:200% 100%;color:#fff}
+.h90-ring{background:linear-gradient(90deg,#ff5f9e,#ffb300,#37d67a,#2196f3,#9c27b0)}
+.h90-ring span{color:#fff}
+.plot-card{background:#ffe4f3}
+.character-card{background:#e3f2fd}
+.novel-row{background:#fff9c4}
+.qa-item{background:#e8f5e9}
+.profile-panel,.detail-paper{background:#fff3e0}
+.plot-info-panel{background:#f3e5f5}
+.admin-panel{background:#e0f2f1}
+@keyframes h90spin{from{transform:rotate(-12deg)}to{transform:rotate(348deg)}}
+.home-frame::after{animation:h90spin 6s linear infinite}
+@keyframes h90spin2{to{transform:rotate(360deg)}}
+.inner-section-heading::before{content:"★";color:#fff200;display:inline-block;animation:h90spin2 5s linear infinite}
+.inner-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff5f9e,#ffb300,#ffee00,#37d67a,#2196f3,#9c27b0)}
+.link-title{color:#0000ee;text-decoration:underline}
+.page-description::before{content:"★ ";color:#ff6ec7}
+.page-description::after{content:" ★";color:#ff6ec7}
+.h90-welcome{background:#fff2cc}
+.h90-tape{height:20px;border:2px solid #111;background:repeating-linear-gradient(45deg,#fff200 0 16px,#111 16px 32px);display:flex;align-items:center;justify-content:center}
+.h90-tape span{background:#fff;color:#e60000;font:11px "DotGothic16",sans-serif;padding:1px 10px;border:1px solid #111}
+
+/* ===== v136 ===== */
+/* 色を原色・蛍光色に：パステルをやめて、ビビッドな蛍光グラデと
+   蛍光ボーダーに差し替え。時計はどこでも黒箱＋緑文字で読めるように。 */
+.screen{background-image:linear-gradient(rgba(33,118,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(33,118,255,.10) 1px,transparent 1px)}
+::selection{background:#ff00ff}
+.live-clock{background:#000;padding:1px 6px}
+.h90-c1{color:#ff0000}.h90-c2{color:#ff6600}.h90-c3{color:#ffff00}.h90-c4{color:#00ff00}.h90-c5{color:#00ffff}.h90-c6{color:#0090ff}.h90-c7{color:#ff00ff}
+#home .h90-top{background:linear-gradient(90deg,#ff0000,#ff00ff,#0000ff)}
+#home .directory .entry:nth-child(1){background:#ff0090}
+#home .directory .entry:nth-child(2){background:#ff6600}
+#home .directory .entry:nth-child(3){background:#00ff00}
+#home .directory .entry:nth-child(4){background:#00ffff}
+#home .directory .entry:nth-child(5){background:#ff00ff}
+#home .directory .entry .entry-title strong,#home .directory .entry .entry-title small{color:#111;text-shadow:1px 1px 0 rgba(255,255,255,.65)}
+#plots .site-header,#plotView .site-header,#detail .site-header,#admin .site-header,#editPlot .site-header,#editCharacter .site-header,#qa .site-header,#novels .site-header,#novelView .site-header,#editNovel .site-header,#settings .site-header,#links .site-header,#game .site-header{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff)}
+.inner-section-heading{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff);background-size:200% 100%}
+.inner-section-heading small{color:#ffff00}
+.h90-lhead{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff);background-size:200% 100%}
+.h90-ring{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff)}
+.h90-glitter{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff)}
+.section-line{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff)}
+.page-title{background-image:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00c800,#00ffff,#0000ff)}
+.page-title::after{background:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff)}
+.page-kicker{color:#ff0000}
+.page-kicker::before,.page-kicker::after{color:#ff00ff}
+.page-description::before,.page-description::after{color:#ff00ff}
+.admin-btn{background:linear-gradient(180deg,#00cfff,#0066ff)}
+.view-edit-btn{background:linear-gradient(180deg,#ff00ff,#ff0090);border-color:#ff0090}
+.prompt-copy{background:linear-gradient(180deg,#00cfff,#0066ff)}
+.detail-tab.active{background:linear-gradient(180deg,#ff00ff,#ff0090)}
+.plot-card{background:#ffb3ff;border-color:#ff00ff}
+.character-card{background:#b3f0ff;border-color:#00ccff}
+.novel-row{background:#ffff99;border-color:#cccc00}
+.qa-item{background:#b3ffb3;border-color:#00cc00}
+.profile-panel,.detail-paper{background:#ffd9b3;border-color:#ff6600}
+.plot-info-panel{background:#e0b3ff;border-color:#9900ff}
+.admin-panel{background:#b3ffe0;border-color:#00cc88}
+.plot-group-title{background:#ffff00}
+.qa-intro-card{border-color:#ffcc00;background:#ffffcc}
+#character .profile-section h4{background:linear-gradient(transparent 55%,rgba(255,255,0,.85) 55%)}
+.h90-welcome{background:#ffffcc}
+.link-title{color:#0000ff}
+#home .notice-bar{color:#ff0000}
+.h90-doumei{background:linear-gradient(135deg,#ff00ff,#00ffff)!important}
+.inner-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff)}
+
+/* ===== v137 ===== */
+/* 平成レトロ・極限：画面まるごと虹枠、色つきハードシャドウ、波打つロゴ、
+   虹グラデのカード名、点滅する同盟バナーと工事中テープ。 */
+.screen{border:5px solid transparent;border-image:linear-gradient(45deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff) 1}
+.screen{background-image:radial-gradient(circle,rgba(255,0,255,.06) 1.2px,transparent 1.8px),linear-gradient(rgba(33,118,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(33,118,255,.10) 1px,transparent 1px);background-size:26px 26px,24px 24px,24px 24px}
+.h90-title span{display:inline-block;animation:h90wave 1.2s ease-in-out infinite}
+.h90-c2{animation-delay:.1s!important}.h90-c3{animation-delay:.2s!important}.h90-c4{animation-delay:.3s!important}.h90-c5{animation-delay:.4s!important}.h90-c6{animation-delay:.5s!important}.h90-c7{animation-delay:.6s!important}
+@keyframes h90wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.plot-card{box-shadow:6px 6px 0 #ff00ff}
+.character-card{box-shadow:6px 6px 0 #00ccff}
+.novel-row{box-shadow:5px 5px 0 #cccc00}
+.qa-item{box-shadow:5px 5px 0 #00cc00}
+.profile-panel,.detail-paper{box-shadow:7px 7px 0 #ff6600}
+.admin-panel{box-shadow:6px 6px 0 #00cc88}
+.plot-card-name,.character-card-info strong{background-image:linear-gradient(90deg,#ff0000,#ff00ff,#0000ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.back-button{background:#ff00ff;border:2px outset #ffccff;color:#fff}
+.back-button:active{border-style:inset}
+.back-arrow{color:#ffff00}
+.admin-btn::before{content:"★ "}
+.settings-row::before{content:"▶ ";color:#ff00ff}
+.inner-section-heading{text-shadow:2px 2px 0 #000}
+.h90-doumei{animation:h90blink 1.6s steps(1) infinite}
+.h90-tape span{animation:h90blink 1.1s steps(1) infinite}
+#viewCountNum{animation:h90hue 2.5s linear infinite}
+.home-frame{outline:3px dashed #ff00ff;outline-offset:4px}
+.home-frame::after{animation:h90spin 6s linear infinite,h90hue 3s linear infinite}
+#noticeTrack{animation-duration:7s}
+.h90-sougo{margin:0;text-align:center;font:12px/1.7 "DotGothic16",sans-serif;color:#ff0000;animation:h90blink 1.4s steps(1) infinite}
+
+/* ===== v138 ===== */
+/* 平成レトロ・限界突破2：流れる壁紙と虹バー、傾いたカード、
+   バラバラの角丸、波線の下線、蛍光の入力欄、ゲームにも爆発バッジ。 */
+@keyframes h90bg{from{background-position:0 0,0 0,0 0}to{background-position:26px 26px,24px 24px,24px 24px}}
+.screen{animation:h90bg 3s linear infinite}
+#home .h90-top,#home .h90-ring,#plots .site-header,#plotView .site-header,#detail .site-header,#admin .site-header,#editPlot .site-header,#editCharacter .site-header,#qa .site-header,#novels .site-header,#novelView .site-header,#editNovel .site-header,#settings .site-header,#links .site-header,#game .site-header{background-size:200% 100%;animation:h90gl 4s linear infinite}
+.plot-card:nth-child(odd){transform:rotate(-1.2deg)}
+.plot-card:nth-child(even){transform:rotate(1deg)}
+.character-card:nth-child(odd){transform:rotate(1deg)}
+.character-card:nth-child(even){transform:rotate(-1.2deg)}
+.novel-row:nth-child(odd){transform:rotate(-.5deg)}
+.novel-row:nth-child(even){transform:rotate(.5deg)}
+.plot-card{border-radius:18px 4px 18px 4px}
+.character-card{border-radius:4px 18px 4px 18px}
+.novel-row{border-radius:14px 14px 0 14px}
+.qa-item{border-radius:0 16px 16px 16px}
+.admin-panel{border-radius:16px 0 16px 0}
+.admin-btn{border-radius:10px 0 10px 0}
+.back-button{border-radius:999px}
+.page-description{text-decoration:underline wavy #ff00ff 2px;text-underline-offset:4px}
+.link-title{text-decoration:underline wavy #0000ff 1.5px}
+.page-kicker{transform:rotate(-2deg);letter-spacing:.3em}
+.h90-welcome{animation:h90hue 4s linear infinite}
+input[type="text"],input[type="url"],input[type="number"],input[type="password"],textarea{background-color:#ffffcc;border-color:#ff00ff}
+input:focus,textarea:focus{outline:3px solid #00ff00;outline-offset:1px}
+.talk-bubble{background:#ffffcc;border-color:#ffcc00}
+.profile-panel{background-image:linear-gradient(90deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff);background-size:100% 7px;background-repeat:no-repeat}
+.game-panel{position:relative}
+.game-panel::after{content:"遊べるよ！";position:absolute;top:-18px;right:10px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:#00ff00;color:#111;font:11px "DotGothic16",sans-serif;z-index:5;pointer-events:none;animation:h90spin 7s linear infinite;clip-path:polygon(100% 50%,84% 61%,89% 79%,74% 79%,71% 95%,57% 85%,50% 100%,43% 85%,29% 95%,26% 79%,11% 79%,16% 61%,0% 50%,16% 39%,11% 21%,26% 21%,29% 5%,43% 15%,50% 0%,57% 15%,71% 5%,74% 21%,89% 21%,84% 39%)}
+.loading-main{animation:h90hue 3s linear infinite}
+.gm-modal-card{border:4px solid transparent;border-image:linear-gradient(45deg,#ff0000,#ff00ff,#ffff00,#00ff00,#00ffff,#0000ff) 1}
+
+/* ===== v139 ===== */
+/* 虹色をなめらかに：流れる虹は継ぎ目なしの2周グラデに作り替え、
+   色相が回るアニメはゆっくりに。止まっている虹も色数を増やして滑らかに。 */
+@keyframes h90gl{to{background-position:100% 0}}
+#home .h90-top,#home .h90-ring,.inner-section-heading,.h90-lhead,#plots .site-header,#plotView .site-header,#detail .site-header,#admin .site-header,#editPlot .site-header,#editCharacter .site-header,#qa .site-header,#novels .site-header,#novelView .site-header,#editNovel .site-header,#settings .site-header,#links .site-header,#game .site-header{background-image:linear-gradient(90deg,#ff0000 0%,#ff8000 4.55%,#ffff00 9.09%,#80ff00 13.64%,#00ff00 18.18%,#00ff80 22.73%,#00ffff 27.27%,#0080ff 31.82%,#0000ff 36.36%,#8000ff 40.91%,#ff00ff 45.45%,#ff0000 50%,#ff8000 54.55%,#ffff00 59.09%,#80ff00 63.64%,#00ff00 68.18%,#00ff80 72.73%,#00ffff 77.27%,#0080ff 81.82%,#0000ff 86.36%,#8000ff 90.91%,#ff00ff 95.45%,#ff0000 100%);background-size:200% 100%}
+.h90-title{animation-duration:9s}
+.page-title{animation:h90title 11s linear infinite}
+.h90-welcome{animation-duration:8s}
+#viewCountNum{animation-duration:5s}
+.loading-main{animation-duration:6s}
+.home-frame::after{animation:h90spin 6s linear infinite,h90hue 6s linear infinite}
+.section-line{background:linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000)}
+.h90-glitter{background:linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000)}
+.page-title{background-image:linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000)}
+.page-title::after{background:linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000)}
+.profile-panel{background-image:linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000)}
+.inner-scroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000)}
+.screen{border-image:linear-gradient(45deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000) 1}
+.gm-modal-card{border-image:linear-gradient(45deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000) 1}
+.plot-card-name,.character-card-info strong{background-image:linear-gradient(90deg,#ff0000,#ff8000,#ff00ff,#8000ff,#0000ff)}
+
+/* ===== v140 ===== */
+/* 「遊べるよ！」バッジがポイント表示に被っていたので、
+   パネルの右下の角にぶら下げる位置へ移動。 */
+.game-panel::after{top:auto;bottom:-26px;right:14px;width:64px;height:64px}
+
+/* ===== v141 ===== */
+/* 背景は点なしの方眼だけに。ガイドラインの中身（見出しの線・番号・
+   編集ボックス）も今の虹＋蛍光の世界観に統一。 */
+.screen{background-image:linear-gradient(rgba(33,118,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(33,118,255,.10) 1px,transparent 1px);background-size:24px 24px}
+@keyframes h90bg{from{background-position:0 0,0 0}to{background-position:24px 24px,24px 24px}}
+.guide-section{background:#fff;border:2px dashed #ff00ff;padding:12px 14px}
+.guide-heading{border-bottom:none;background-image:linear-gradient(90deg,#ff0000,#ff8000,#ffff00,#80ff00,#00ff00,#00ff80,#00ffff,#0080ff,#0000ff,#8000ff,#ff00ff,#ff0000);background-size:100% 3px;background-repeat:no-repeat;background-position:bottom;color:#111}
+.guide-heading::before{content:"★";color:#ff00ff;display:inline-block;animation:h90spin2 5s linear infinite}
+.guide-num{background-image:linear-gradient(90deg,#ff0000,#ff00ff,#0000ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guide-body{color:#111}
+.guide-edit{background:#ffffcc;border:3px ridge #c0c0c0;border-radius:0}
+.panel-toggle{border-bottom:2px dashed #ff00ff;color:#111}
+.panel-toggle .pt-arrow{color:#ff00ff}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -2230,57 +2643,15 @@ img{filter:none}
 <section class="screen active" id="home" aria-hidden="false">
   <div class="ambient"></div>
 
-  <header class="site-header">
-    <div class="view-count" id="viewCount" aria-label="今見ている人の数">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span id="viewCountNum">-</span>
-    </div>
-    <div class="site-brand">
-      <span class="wave-logo small" aria-hidden="true">
-        <svg class="wave-svg" viewBox="0 0 150 64">
-          <path class="wave-top"></path>
-          <path class="wave-bottom"></path>
-        </svg>
-      </span>
-      <strong>TIDELINE</strong>
-    </div>
-    <div class="header-actions home-actions">
-      <time class="live-clock"
-        aria-label="日本時間">00:00:00</time>
-      <button class="settings-button"
-        type="button" id="openSettings"
-        aria-label="詳細設定">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <div class="notice-bar" aria-label="お知らせ">
-    <div class="notice-window" aria-hidden="true">
-      <div class="notice-track" id="noticeTrack"></div>
-    </div>
+  <div class="h90-top">
+    <div class="h90-title"><span style="color:#ff5f9e">T</span><span style="color:#ffb300">I</span><span style="color:#ffee00">D</span><span style="color:#37d67a">E</span><span style="color:#4fc3f7">L</span><span style="color:#ba68c8">I</span><span style="color:#ff5f9e">N</span><span style="color:#ffb300">E</span></div>
+    <div class="h90-topsub">〜 PLOT ARCHIVE 〜</div>
   </div>
 
-  <button class="home-mascot"
-    type="button"
-    id="mascotButton"
-    aria-label="キャラクターを跳ねさせる">
-
-    <span class="mascot-float">
-      <span class="mascot-bounce">
-        <img class="mascot-img"
-          src="./無題299_20261117135551.png"
-          alt="ピンクの髪と白い羽のキャラクター"
-          draggable="false">
-      </span>
-    </span>
-
-    <span class="sparkles"
-      id="sparkleField"
-      aria-hidden="true"></span>
-  </button>
-
-  <nav class="directory" aria-label="アーカイブのメニュー">
+  <div class="h90-frames">
+    <aside class="h90-left">
+      <div class="h90-lhead">MENU</div>
+<nav class="directory" aria-label="アーカイブのメニュー">
     <button class="entry" type="button" data-page="0">
       <span class="entry-top">
         <span class="entry-index">01 / CHARACTER</span>
@@ -2293,7 +2664,7 @@ img{filter:none}
       </span>
       <span class="entry-title">
         <strong>CHARACTER</strong>
-        <small>CHARACTER COLLECTION</small>
+        <small>キャラクター紹介</small>
       </span>
       <span class="entry-arrow">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2314,7 +2685,7 @@ img{filter:none}
       </span>
       <span class="entry-title">
         <strong>NOVELS</strong>
-        <small>NOVEL COLLECTION</small>
+        <small>小説の一覧</small>
       </span>
       <span class="entry-arrow">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2335,7 +2706,7 @@ img{filter:none}
       </span>
       <span class="entry-title">
         <strong>Q&amp;A</strong>
-        <small>QUESTIONS &amp; ANSWERS</small>
+        <small>質問と回答</small>
       </span>
       <span class="entry-arrow">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2356,7 +2727,7 @@ img{filter:none}
       </span>
       <span class="entry-title">
         <strong>GUIDELINES</strong>
-        <small>SITE GUIDELINES</small>
+        <small>ルール</small>
       </span>
       <span class="entry-arrow">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2370,7 +2741,7 @@ img{filter:none}
       </span>
       <span class="entry-title">
         <strong>GAME</strong>
-        <small>MINI GAME</small>
+        <small>ミニゲーム</small>
       </span>
       <span class="entry-arrow">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2379,10 +2750,54 @@ img{filter:none}
       </span>
     </button>
   </nav>
+<div class="view-count" id="viewCount" aria-label="今見ている人の数">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="viewCountNum">-</span>
+    </div>
+      <div class="h90-clockbox">
+        <span class="h90-clocklabel">日本時間</span>
+        <time class="live-clock"
+        aria-label="日本時間">00:00:00</time>
+      </div>
+<button class="settings-button"
+        type="button" id="openSettings"
+        aria-label="詳細設定">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+      </button>
+      <div class="h90-doumei" style="background:linear-gradient(135deg,#3f51b5,#00bcd4)">プロット同盟<br>No.1</div>
+      <div class="h90-doumei" style="background:linear-gradient(135deg,#6a1b9a,#ad1457)">夜更かし同盟<br>会員No.7</div>
+    </aside>
 
-  <div id="homeFrames" aria-label="ホーム画像"></div>
+    <div class="h90-main">
+<div class="notice-bar" aria-label="お知らせ">
+    <div class="notice-window" aria-hidden="true">
+      <div class="notice-track" id="noticeTrack"></div>
+    </div>
+  </div>
+      <p class="h90-welcome">ようこそ、TIDELINEへ！<br>プロットと小説のアーカイブです。ゆっくり見ていってね☆</p>
+      <div class="h90-tape"><span>ただいま工事中</span></div>
+      <p class="h90-sougo">★ 相互リンク大募集中 ★<br>キリ番を踏んだら報告してね！</p>
+      <div class="h90-glitter" aria-hidden="true"></div>
+<button class="home-mascot"
+    type="button"
+    id="mascotButton"
+    aria-label="キャラクターを跳ねさせる">
 
-  <footer class="site-footer">
+    <span class="mascot-float">
+      <span class="mascot-bounce">
+        <img class="mascot-img"
+          src="./無題299_20261117135551.png"
+          alt="ピンクの髪と白い羽のキャラクター"
+          draggable="false">
+      </span>
+    </span>
+
+    <span class="sparkles"
+      id="sparkleField"
+      aria-hidden="true"></span>
+  </button>
+<div id="homeFrames" aria-label="ホーム画像"></div>
+<footer class="site-footer">
     <span>AN ARCHIVE OF IMAGINATION</span>
     <span class="footer-links">
       <button class="admin-link"
@@ -2392,6 +2807,10 @@ img{filter:none}
     </span>
     <span>© 2026</span>
   </footer>
+    </div>
+  </div>
+
+  <div class="h90-ring" aria-hidden="true"><span class="h90-ringname">☆ アーカイブリング ☆</span><span class="h90-ringlink">← まえのサイト</span>｜<span class="h90-ringlink">ランダム</span>｜<span class="h90-ringlink">つぎのサイト →</span></div>
 </section>
 
 <!-- PLOTS -->
@@ -2831,7 +3250,7 @@ img{filter:none}
 
     <h2 class="page-title">Q&amp;A</h2>
     <p class="page-description">
-      QUESTIONS &amp; ANSWERS
+      質問と回答
     </p>
 
     <article class="qa-intro-card">
@@ -2856,7 +3275,7 @@ img{filter:none}
         hidden>
         <span>
           <strong>質問を送る</strong>
-          <small>GO TO MOND</small>
+          <small>MONDへ行く</small>
         </span>
         <span class="qa-wavebox-arrow"
           aria-hidden="true">
@@ -3056,7 +3475,7 @@ img{filter:none}
   <main class="inner-scroll">
     <div class="page-kicker">GAME / RANKING</div>
     <h2 class="page-title">RANKING</h2>
-    <p class="page-description">SCORE RANKING</p>
+    <p class="page-description">スコアランキング</p>
     <div class="section-line"></div>
 
       <div class="game-rank">
@@ -3096,7 +3515,7 @@ img{filter:none}
   <main class="inner-scroll">
     <div class="page-kicker">GAME / COMMENT</div>
     <h2 class="page-title">COMMENT</h2>
-    <p class="page-description">FREE COMMENTS</p>
+    <p class="page-description">自由コメント</p>
     <div class="section-line"></div>
 
     <label class="game-name-label" for="gcName">NAME</label>
@@ -3775,7 +4194,7 @@ img{filter:none}
   <main class="inner-scroll">
     <div class="page-kicker">05 / LINKS</div>
     <h2 class="page-title">LINKS</h2>
-    <p class="page-description">LINK COLLECTION</p>
+    <p class="page-description">リンク集</p>
 
     <div id="linkListHome"></div>
 
@@ -3896,22 +4315,22 @@ img{filter:none}
       <h3>PAGES</h3>
 
       <button class="settings-row" type="button" data-goto="plots">
-        <span>PLOTS<small>PLOT COLLECTION</small></span>
+        <span>PLOTS<small>プロットの一覧</small></span>
         <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
       </button>
 
       <button class="settings-row" type="button" data-goto="novels">
-        <span>NOVELS<small>NOVEL COLLECTION</small></span>
+        <span>NOVELS<small>小説の一覧</small></span>
         <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
       </button>
 
       <button class="settings-row" type="button" data-goto="qa">
-        <span>Q&amp;A<small>QUESTIONS &amp; ANSWERS</small></span>
+        <span>Q&amp;A<small>質問と回答</small></span>
         <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
       </button>
 
       <button class="settings-row" type="button" data-goto="guidelines">
-        <span>GUIDELINES<small>SITE GUIDELINES</small></span>
+        <span>GUIDELINES<small>ルール</small></span>
         <span class="vector-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6 M8 6h10v10"/></svg></span>
       </button>
     </div>
@@ -13641,6 +14060,20 @@ restoreAdminSession();
     if(novelIndex>=0) openEditNovel(novelIndex);
   });
 })();
+</script>
+<script>
+document.addEventListener("pointerdown",function(e){
+  if(e.target.closest("input,textarea,select"))return;
+  var glyphs=["★","✦","♥","♪"];
+  for(var i=0;i<7;i++){
+    var s=document.createElement("span");
+    s.textContent=glyphs[i%glyphs.length];
+    s.style.cssText="position:fixed;left:"+e.clientX+"px;top:"+e.clientY+"px;z-index:9999;pointer-events:none;font-size:"+(11+Math.random()*10)+"px;color:hsl("+(Math.random()*360|0)+",95%,55%)";
+    document.body.appendChild(s);
+    var a=Math.random()*Math.PI*2,d=26+Math.random()*38;
+    s.animate([{transform:"translate(-50%,-50%)",opacity:1},{transform:"translate("+(Math.cos(a)*d-8)+"px,"+(Math.sin(a)*d-14)+"px)",opacity:0}],{duration:520+Math.random()*260,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=(function(el){return function(){el.remove()}})(s);
+  }
+});
 </script>
 </body>
 </html>
