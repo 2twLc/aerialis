@@ -2649,6 +2649,17 @@ input:focus,textarea:focus{outline:3px solid #00ff00;outline-offset:1px}
 .hf-tools{flex-wrap:wrap}
 .hf-tools button{flex:1 1 110px}
 .hf-pos-label{font:12px "DotGothic16",sans-serif;white-space:nowrap}
+
+/* ===== v144 ===== */
+/* 編集モードは元の見え方に戻す：画像は通常時の大きさのまま、
+   編集パネルは下に続いてページごとスクロールする。
+   スライダーとドラッグの操作を滑らかにした。 */
+#home.hf-open{overflow-y:auto}
+#home.hf-open .h90-frames{flex:0 0 auto}
+#home.hf-open .h90-main{display:block;overflow:visible}
+#home.hf-open #homeFrames{display:block}
+#home.hf-open .home-frame{flex:none;width:100%;height:min(520px,62vh)}
+.hf-item input[type="range"]{touch-action:none}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -10324,14 +10335,29 @@ function renderHomeFrames(){
     let drag=null;
     d.addEventListener("pointerdown",e=>{
       if(e.target.closest("button"))return;
-      drag={x:e.clientX,y:e.clientY,px:f.posX,py:f.posY};
+      drag={x:e.clientX,y:e.clientY,px:f.posX,py:f.posY,kx:null,ky:null};
+      const img0=d.querySelector("img");
+      if(img0&&img0.naturalWidth&&f.fit!=="fill"){
+        const r0=d.getBoundingClientRect();
+        const sc=f.fit==="contain"
+          ?Math.min(r0.width/img0.naturalWidth,r0.height/img0.naturalHeight)
+          :Math.max(r0.width/img0.naturalWidth,r0.height/img0.naturalHeight);
+        const ox=img0.naturalWidth*sc-r0.width;
+        const oy=img0.naturalHeight*sc-r0.height;
+        if(Math.abs(ox)>1)drag.kx=-100/ox;
+        if(Math.abs(oy)>1)drag.ky=-100/oy;
+      }
       try{ d.setPointerCapture(e.pointerId); }catch(_){}
     });
     d.addEventListener("pointermove",e=>{
       if(!drag)return;
       const r=d.getBoundingClientRect();
-      f.posX=Math.min(100,Math.max(0,drag.px+(e.clientX-drag.x)/r.width*100));
-      f.posY=Math.min(100,Math.max(0,drag.py+(e.clientY-drag.y)/r.height*100));
+      f.posX=Math.min(100,Math.max(0,drag.kx==null
+        ?drag.px+(e.clientX-drag.x)/r.width*100
+        :drag.px+(e.clientX-drag.x)*drag.kx));
+      f.posY=Math.min(100,Math.max(0,drag.ky==null
+        ?drag.py+(e.clientY-drag.y)/r.height*100
+        :drag.py+(e.clientY-drag.y)*drag.ky));
       const img=d.querySelector("img");
       if(img)img.style.objectPosition=f.posX+"% "+f.posY+"%";
       const sx=wrap.querySelector('input[data-hfpos="x"]');
