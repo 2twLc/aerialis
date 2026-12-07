@@ -2660,6 +2660,12 @@ input:focus,textarea:focus{outline:3px solid #00ff00;outline-offset:1px}
 #home.hf-open #homeFrames{display:block}
 #home.hf-open .home-frame{flex:none;width:100%;height:min(520px,62vh)}
 .hf-item input[type="range"]{touch-action:none}
+
+/* ===== v145 ===== */
+/* お知らせの帯をタイトル直下（画面の上の方）へ移動し、
+   流れる速さを元の計算に戻して滑らかにした。 */
+#home>.notice-bar{position:static;top:auto;left:auto;right:auto;flex:none;width:100%}
+#noticeTrack{animation-duration:var(--notice-duration,26s)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=VT323&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
@@ -2672,6 +2678,12 @@ input:focus,textarea:focus{outline:3px solid #00ff00;outline-offset:1px}
   <div class="h90-top">
     <div class="h90-title"><span style="color:#ff5f9e">T</span><span style="color:#ffb300">I</span><span style="color:#ffee00">D</span><span style="color:#37d67a">E</span><span style="color:#4fc3f7">L</span><span style="color:#ba68c8">I</span><span style="color:#ff5f9e">N</span><span style="color:#ffb300">E</span></div>
     <div class="h90-topsub">〜 PLOT ARCHIVE 〜</div>
+  </div>
+
+<div class="notice-bar" aria-label="お知らせ">
+    <div class="notice-window" aria-hidden="true">
+      <div class="notice-track" id="noticeTrack"></div>
+    </div>
   </div>
 
   <div class="h90-frames">
@@ -2795,11 +2807,6 @@ input:focus,textarea:focus{outline:3px solid #00ff00;outline-offset:1px}
     </aside>
 
     <div class="h90-main">
-<div class="notice-bar" aria-label="お知らせ">
-    <div class="notice-window" aria-hidden="true">
-      <div class="notice-track" id="noticeTrack"></div>
-    </div>
-  </div>
       <p class="h90-welcome">ようこそ、TIDELINEへ！<br>プロットと小説のアーカイブです。ゆっくり見ていってね☆</p>
       <div class="h90-tape"><span>ただいま工事中</span></div>
       <p class="h90-sougo">★ 相互リンク大募集中 ★<br>キリ番を踏んだら報告してね！</p>
